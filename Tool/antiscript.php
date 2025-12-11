@@ -1,65 +1,59 @@
 <?php 
 
-
-
 $cmd = Command($message);
-if (strtolower($cmd['command']) == "ge") {
-    $cols = array("timedate", "userid");
-    $users = $db->get("prmiumtime", null, $cols);
-
+if (strtolower($cmd['command']) == "ge" || strtolower($cmd['command']) == "premium" || strtolower($cmd['command']) == "listpremium") {
+    is_duro();
+    
+    $conn = getDbConnection();
+    $result = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime ORDER BY timedate DESC");
+    
     $mensajeCompleto = "";
+    $count = 0;
 
-    // Verificar si hay usuarios en la base de datos
-    if ($db->count > 0) {
-        foreach ($users as $user) {
-            // Obtener la fecha de la base de datos
-            $timedate = $user['timedate'];
+    if ($result && pg_num_rows($result) > 0) {
+        while ($user = pg_fetch_assoc($result)) {
+            $timedate = (int)$user['timedate'];
             $userid = $user['userid'];
-
-            // Obtener el tiempo actual
+            $apodo = $user['apodo'] ?? 'Premium';
             $currentTime = time();
             
             if ($timedate > $currentTime) {
-                // Calcular el tiempo restante
-                $timeElapsed = $timedate - $currentTime; // Tiempo restante en segundos
-
-                // Convertir segundos en días, horas, minutos y segundos
+                $timeElapsed = $timedate - $currentTime;
                 $days = floor($timeElapsed / (60 * 60 * 24));
                 $hours = floor(($timeElapsed % (60 * 60 * 24)) / (60 * 60));
                 $minutes = floor(($timeElapsed % (60 * 60)) / 60);
-                $seconds = $timeElapsed % 60;
-
-                $timeRemaining = "Días restantes: $days, Horas: $hours, Minutos: $minutes, Segundos: $seconds";
+                $timeRemaining = "{$days}d {$hours}h {$minutes}m";
+                $status = "ACTIVO";
             } else {
-                // Convertir el timestamp a una fecha legible
-                $expirationDate = date('Y-m-d H:i:s', $timedate);
-                $timeRemaining = "La fecha venció el: $expirationDate";
+                $expirationDate = date('d/m/Y H:i', $timedate);
+                $timeRemaining = "Vencio: $expirationDate";
+                $status = "EXPIRADO";
             }
 
-            // Acumula el mensaje para cada usuario
-            $mensajeCompleto .= "Usuario ID: $userid\n";
-            $mensajeCompleto .= "Tiempo restante: $timeRemaining\n\n";
+            $mensajeCompleto .= "ID: $userid\n";
+            $mensajeCompleto .= "Apodo: $apodo\n";
+            $mensajeCompleto .= "Estado: $status\n";
+            $mensajeCompleto .= "Tiempo: $timeRemaining\n";
+            $mensajeCompleto .= "------------------------\n";
+            $count++;
         }
 
-        $fileName = 'usuarios_tiempos.txt';
-        file_put_contents($fileName, $mensajeCompleto);
-
+        $fileName = '/tmp/premium_users.txt';
+        file_put_contents($fileName, "=== USUARIOS PREMIUM ===\nTotal: $count usuarios\n========================\n\n" . $mensajeCompleto);
 
         bot('sendDocument', [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
             'document' => new CURLFile(realpath($fileName)),
-            'caption' => 'Detalles de fechas y tiempos de usuarios'
+            'caption' => "Lista de usuarios Premium ($count total)"
         ]);
-        
-        // Opcional: Eliminar el archivo después de enviarlo
 
     } else {
         bot('sendMessage', [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
             'parse_mode' => 'HTML',
-            'text' => 'No hay usuarios con fechas de vencimiento.'
+            'text' => '<b>No hay usuarios premium registrados.</b>'
         ]);
     }
 }

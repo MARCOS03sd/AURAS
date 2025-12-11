@@ -54,7 +54,7 @@ if ($dbUserCount <= 1 && file_exists($usersFile)) {
 }
 
 $currentTime = time();
-$dbPremiumResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM prmiumtime WHERE timedate > $currentTime");
+$dbPremiumResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM prmiumtime WHERE CAST(timedate AS BIGINT) > $currentTime");
 $dbPremiumCount = 0;
 if ($dbPremiumResult) {
     $row = pg_fetch_assoc($dbPremiumResult);
@@ -139,7 +139,7 @@ if ($dbKeysCount == 0 && file_exists($keysFile)) {
     }
 }
 
-$premiumResult = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime WHERE timedate > $currentTime");
+$premiumResult = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime WHERE CAST(timedate AS BIGINT) > $currentTime");
 $premiumUsers = [];
 $premiumData = [];
 if ($premiumResult) {
