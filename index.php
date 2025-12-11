@@ -124,7 +124,7 @@ Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
 return $template;
 }
 
-$db = new MysqliDb (getenv('DB_HOST') ?: 'mysql-arturo.alwaysdata.net', getenv('DB_USERNAME') ?: 'arturo', getenv('DB_PASSWORD') ?: '', getenv('DB_NAME') ?: 'arturo_dior');
+$db = null;
 
 $telegram = new Telegram(getenv('TELEGRAM_BOT_TOKEN') ?: '');
 
@@ -204,16 +204,17 @@ function CorreLatidBraintre($num) {
 
 
 
-$roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
+$pg_conn_string = "host=" . DB_HOST . " port=" . (defined('DB_PORT') ? DB_PORT : '5432') . " dbname=" . DB_NAME . " user=" . DB_USERNAME . " password=" . DB_PASSWORD;
+$roles = @pg_connect($pg_conn_string);
 
 function obtenerTodosLosValores() {
     global $roles;
     $sql = "SELECT * FROM Contador";
-    $result = $roles->query($sql);
+    $result = @pg_query($roles, $sql);
     $values = array();
 
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
+    if ($result && pg_num_rows($result) > 0) {
+        while ($row = pg_fetch_assoc($result)) {
             $values[] = $row;
         }
     }
@@ -223,13 +224,12 @@ function obtenerTodosLosValores() {
 function IdiomaUser($user){ 
         global $roles;
         $veripremium = "SELECT Idioma FROM prmiumtime WHERE userid='$user'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = @pg_query($roles, $veripremium); 
+        if ($res && pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array($res)) { 
                 return $fila['Idioma']; 
         } 
     }else{
-        #logsummary("ERROR");
         return False;
     }}
 
@@ -284,10 +284,10 @@ function deleteIdFromFile($id) {
 
 function verificarDisponible($conexion, $userid) {
     $sql = "SELECT COUNT(*) as disponible FROM Amx_cookie WHERE userid='$userid';";
-    $resultado = mysqli_query($conexion, $sql);
+    $resultado = pg_query($conexion, $sql);
 
     if ($resultado) {
-        $fila = mysqli_fetch_assoc($resultado);
+        $fila = pg_fetch_assoc($resultado);
         return $fila['disponible'];
     } else {
         return -1;
@@ -299,21 +299,20 @@ function eliminarRegistrosAntiguos() {
     global $roles;
     $tiempoActual = time();
 
-    // Obtener todos los registros de la tabla prmiumtime que incluyen timedate y userid.
     $sql = "SELECT timedate, userid FROM prmiumtime";
-    $result = $roles->query($sql);
+    $result = @pg_query($roles, $sql);
 
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
+    if ($result && pg_num_rows($result) > 0) {
+        while ($row = pg_fetch_assoc($result)) {
             $timedate = $row["timedate"];
             $userid = $row["userid"];
 
-            // Verificar si timedate es menor que el tiempo actual.
             if ($timedate < $tiempoActual) {
                 file_get_contents("https://api.telegram.org/bot" . getBotToken() . "/kickChatMember?chat_id=-1001711130201&user_id=$userid");
                 $sqlDelete = "DELETE FROM prmiumtime WHERE userid = '$userid'";
-                if ($roles->query($sqlDelete) !== TRUE) {
-                    logsummary("Error al eliminar registro para el usuario con ID $userid: " . $conn->error);
+                $deleteResult = @pg_query($roles, $sqlDelete);
+                if (!$deleteResult) {
+                    logsummary("Error al eliminar registro para el usuario con ID $userid");
                 }                
                 logsummary("Registro antiguo eliminado y usuario expulsado con éxito para el usuario con ID $userid.");
             }
@@ -328,24 +327,18 @@ function eliminarRegistrosAntiguos() {
 
 function Contador($gateway) {
     global $roles;
-    $sql = "SELECT * FROM Contador WHERE Gateway = ?";
-    $stmt = $roles->prepare($sql);
-    $stmt->bind_param("s", $gateway); // Usar "s" para enlazar una cadena
-    $stmt->execute();
-    $result = $stmt->get_result();
+    $gateway_escaped = pg_escape_string($roles, $gateway);
+    $sql = "SELECT * FROM Contador WHERE Gateway = '$gateway_escaped'";
+    $result = @pg_query($roles, $sql);
     
-    if ($result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-        $utlz = $row['Utlz'] + 1;
-        $sql = "UPDATE Contador SET Utlz = ? WHERE Gateway = ?";
-        $stmt = $roles->prepare($sql);
-        $stmt->bind_param("is", $utlz, $gateway); // Usar "is" para enlazar un entero y una cadena
-        $stmt->execute();
+    if ($result && pg_num_rows($result) > 0) {
+        $row = pg_fetch_assoc($result);
+        $utlz = $row['utlz'] + 1;
+        $sql = "UPDATE Contador SET Utlz = $utlz WHERE Gateway = '$gateway_escaped'";
+        @pg_query($roles, $sql);
     } else {
-        $sql = "INSERT INTO Contador (Gateway, Utlz) VALUES (?, 1)";
-        $stmt = $roles->prepare($sql);
-        $stmt->bind_param("s", $gateway); // Usar "s" para enlazar una cadena
-        $stmt->execute();
+        $sql = "INSERT INTO Contador (Gateway, Utlz) VALUES ('$gateway_escaped', 1)";
+        @pg_query($roles, $sql);
     }
     
 }
@@ -1214,19 +1207,18 @@ function forward_message_to_all_groups($message_id) {
     global $roles;
 
     $query = "SELECT iduser FROM userpublic";
-    $result = $roles->query($query);
+    $result = @pg_query($roles, $query);
 
-    // Loop through the result and forward the message to each group
-    while ($row = $result->fetch_assoc()) {
-        $chatId = $row['iduser'];
-        bot('forwardMessage', [
-            'chat_id' => $chatId,
-            'from_chat_id' => -1001963171571, // assumes the original message was sent in the same group
-            'message_id' => $message_id,
-        ]);
+    if ($result) {
+        while ($row = pg_fetch_assoc($result)) {
+            $chatId = $row['iduser'];
+            bot('forwardMessage', [
+                'chat_id' => $chatId,
+                'from_chat_id' => -1001963171571,
+                'message_id' => $message_id,
+            ]);
+        }
     }
-
-    // Close the database connection
 }
 function generar_correo_aleatorio() {
   $nombre = generar_nombre_aleatorio();
@@ -1271,7 +1263,7 @@ function restarCredito($userId) {
     $cre = $ress['creditos'];
     $restacredi = $cre - 3;
     $sql = "UPDATE creditos set creditos = '$restacredi' WHERE userdid = '$userId'";
-    $result21 = mysqli_query($roles, $sql);
+    $result21 = pg_query($roles, $sql);
     $ress = Credis($userId);
     $creditosRestantes = $ress['creditos'];
     return $creditosRestantes;
@@ -1283,7 +1275,7 @@ function p_rce($userId, $num) {
     $cre = $ress['creditos'];
     $restacredi = $cre - $num;
     $sql = "UPDATE creditos set creditos = '$restacredi' WHERE userdid = '$userId'";
-    $result21 = mysqli_query($roles, $sql);
+    $result21 = pg_query($roles, $sql);
     $ress = Credis($userId);
     $creditosRestantes = $ress['creditos'];
     return $creditosRestantes;
@@ -1297,7 +1289,7 @@ function resdead($userId) {
     $cre = $ress['creditos'];
     $restacredi = $cre - 1;
     $sql = "UPDATE creditos set creditos = '$restacredi' WHERE userdid = '$userId'";
-    $result21 = mysqli_query($roles, $sql);
+    $result21 = pg_query($roles, $sql);
     $ress = Credis($userId);
     $creditosRestantes = $ress['creditos'];
     return $creditosRestantes;
@@ -1328,10 +1320,10 @@ function generar_nombre_aleatorio() {
   }
 function roles($user){ 
     global $roles; 
-    $rolesu = "SELECT `roles` FROM `userrita` WHERE `useid`= '$user'"; 
-    $res = mysqli_query($roles, $rolesu); 
-    if (mysqli_num_rows($res) != 0) { 
-        while ($fila = mysqli_fetch_array ($res)) { 
+    $rolesu = "SELECT roles FROM userrita WHERE useid= '$user'"; 
+    $res = pg_query($roles, $rolesu); 
+    if (pg_num_rows($res) != 0) { 
+        while ($fila = pg_fetch_array ($res)) { 
             return $fila['roles'];
         }
     }else{
@@ -1567,9 +1559,9 @@ function Credis($userId)
 {
     global $roles;
     $veripremium = "SELECT * FROM creditos WHERE userdid='$userId'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
-        while ($fila = mysqli_fetch_array($res)) {
+    $res = pg_query($roles, $veripremium);
+    if (pg_num_rows($res) != 0) {
+        while ($fila = pg_fetch_array($res)) {
             $row = array();
             $fila[$row];
             return $fila;
@@ -1649,10 +1641,10 @@ function CookieMx($userId) {
     global $roles;
 
     $query = "SELECT * FROM Amx_cookie WHERE userid= $userId LIMIT 1";
-    $result = mysqli_query($roles, $query);
+    $result = pg_query($roles, $query);
 
-    if ($result && mysqli_num_rows($result) > 0) {
-        return mysqli_fetch_assoc($result);
+    if ($result && pg_num_rows($result) > 0) {
+        return pg_fetch_assoc($result);
     }
 
     return false;
@@ -1691,9 +1683,9 @@ Function deltecred($id){
 
 function USERCRED($userID){
         global $roles;
-        $veripremium = "SELECT * FROM `creditos` WHERE `userdid`='$userID'";
-        $res = mysqli_query($roles, $veripremium);
-        if (mysqli_num_rows($res) != 0) {
+        $veripremium = "SELECT * FROM creditos WHERE userdid='$userID'";
+        $res = pg_query($roles, $veripremium);
+        if (pg_num_rows($res) != 0) {
             return true;
         }else{
             #logsummary("ERROR");
@@ -1705,13 +1697,13 @@ function USERCRED($userID){
 function antispFree($userID){
         global $roles;
          $sql = "UPDATE antispam set last_checked_on = '".time()."' WHERE userid = '$userID'";
-         $result21 = mysqli_query($roles, $sql);
+         $result21 = pg_query($roles, $sql);
         }
     
 function antisppre($userID){
         global $roles;
          $sql = "UPDATE antispampremiun set last_checked_on = '".time()."' WHERE userid = '$userID'";
-         $result21 = mysqli_query($roles, $sql);
+         $result21 = pg_query($roles, $sql);
         }
         
 function bininfo($bin) {
@@ -1727,9 +1719,9 @@ function bininfo($bin) {
 #..... Verifcador Chat...#
 function verifiCharAdmin($userID){
         global $roles;
-        $chatidd = "SELECT * FROM `gruoptime` WHERE `gruopid`='$userID'";
-        $res = mysqli_query($roles, $chatidd);
-        if (mysqli_num_rows($res) != 0) {
+        $chatidd = "SELECT * FROM gruoptime WHERE gruopid='$userID'";
+        $res = pg_query($roles, $chatidd);
+        if (pg_num_rows($res) != 0) {
             return true;
         }else{
             #logsummary("ERROR");
@@ -1740,7 +1732,7 @@ function verifiCharAdmin($userID){
 function griuppremi($bin){ 
     global $base_bot;
     $base_bot->conectar();
-    $query = "SELECT `timedate` FROM `gruoptime` WHERE gruopid=$bin";
+    $query = "SELECT timedate FROM gruoptime WHERE gruopid=$bin";
     $query = $base_bot->consulta($query);
     
 
@@ -1786,7 +1778,7 @@ function deletegroup($userId)
 
     if ($remainingTime <= 0){
         $sql = "DELETE FROM gruoptime WHERE gruopid=$userId";
-        if (mysqli_query($roles, $sql)) {
+        if (pg_query($roles, $sql)) {
             logsummary("<b>El Chat Id = <code>$userId </code>ha sido eliminado de Grupo.</b>");
         } else {
             #logsummary("<b>Ha ocurrido un error al eliminar el usuario $userId de Premium: " . mysqli_error($roles) . "</b>");
@@ -1805,9 +1797,9 @@ function editMessageCaption($cchatid2,$keyboard,$message,$message_id2) {
 
 function Gater($Gaterr){
     global $roles;
-    $veripremium = "SELECT * FROM `gateroff` WHERE `Gater`='$Gaterr'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
+    $veripremium = "SELECT * FROM gateroff WHERE Gater='$Gaterr'";
+    $res = pg_query($roles, $veripremium);
+    if (pg_num_rows($res) != 0) {
         return true;
     }else{
         #logsummary("ERROR");
@@ -2369,10 +2361,10 @@ $free = json_encode($keyboard);
 
 function razon($Gaterr){
             global $roles;
-            $veripremium = "SELECT `razon` FROM `gateroff` WHERE `Gater`='$Gaterr'";
-            $res = mysqli_query($roles, $veripremium);
-            if (mysqli_num_rows($res) != 0) {
-                while ($fila = mysqli_fetch_array ($res)) {
+            $veripremium = "SELECT razon FROM gateroff WHERE Gater='$Gaterr'";
+            $res = pg_query($roles, $veripremium);
+            if (pg_num_rows($res) != 0) {
+                while ($fila = pg_fetch_array ($res)) {
                     return $fila['razon'];
                 }
             }else{
@@ -2383,10 +2375,10 @@ function razon($Gaterr){
 
 function fecha($Gaterr){
             global $roles;
-            $veripremium = "SELECT `date` FROM `gateroff` WHERE `Gater`='$Gaterr'";
-            $res = mysqli_query($roles, $veripremium);
-            if (mysqli_num_rows($res) != 0) {
-                while ($fila = mysqli_fetch_array ($res)) {
+            $veripremium = "SELECT date FROM gateroff WHERE Gater='$Gaterr'";
+            $res = pg_query($roles, $veripremium);
+            if (pg_num_rows($res) != 0) {
+                while ($fila = pg_fetch_array ($res)) {
                     return $fila['date'];
             }
         }else{
@@ -2837,10 +2829,10 @@ function Zoura_Encr($Data, $fieldKey)
 
 function razon2($Gaterr){
     global $roles;
-    $veripremium = "SELECT `razon` FROM `gateroff` WHERE `Gater`='$Gaterr'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
-        while ($fila = mysqli_fetch_array ($res)) {
+    $veripremium = "SELECT razon FROM gateroff WHERE Gater='$Gaterr'";
+    $res = pg_query($roles, $veripremium);
+    if (pg_num_rows($res) != 0) {
+        while ($fila = pg_fetch_array ($res)) {
             return $fila['razon'];
         }
     }else{
@@ -2851,12 +2843,12 @@ function razon2($Gaterr){
 
 function verifiAdmin($userID){
     global $roles;
-    $stmt = mysqli_prepare($roles, "SELECT * FROM `admin` WHERE `iduser`=?");
+    $stmt = mysqli_prepare($roles, "SELECT * FROM admin WHERE iduser=?");
     mysqli_stmt_bind_param($stmt, 'i', $userID);
     mysqli_stmt_execute($stmt);
     $res = mysqli_stmt_get_result($stmt);
     mysqli_stmt_close($stmt);
-    if (mysqli_num_rows($res) != 0) {
+    if (pg_num_rows($res) != 0) {
         return true;
     } else {
         #logsummary("ERROR");
@@ -2867,7 +2859,7 @@ function verifiAdmin($userID){
 function FreeUserRegister($str) {
     global $roles;
 
-    $query = "SELECT COUNT(*) FROM `userpublic` WHERE `iduser`=?";
+    $query = "SELECT COUNT(*) FROM userpublic WHERE iduser=?";
     $stmt = mysqli_prepare($roles, $query);
     mysqli_stmt_bind_param($stmt, 'i', $str);
     mysqli_stmt_execute($stmt);
@@ -2884,7 +2876,7 @@ function FreeUserRegister($str) {
 function verifiPremium($userID) {
     global $roles;
 
-    $query = "SELECT COUNT(*) FROM `premium` WHERE `iduser`=?";
+    $query = "SELECT COUNT(*) FROM premium WHERE iduser=?";
     $stmt = mysqli_prepare($roles, $query);
     mysqli_stmt_bind_param($stmt, 'i', $userID);
     mysqli_stmt_execute($stmt);
@@ -2905,9 +2897,9 @@ function verifiPremium($userID) {
     function country($bin){ 
         global $roles; 
         $veripremium = "SELECT country FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['country']; 
         } 
     }else{
@@ -2919,9 +2911,9 @@ function verifiPremium($userID) {
     function brannd($bin){ 
         global $roles; 
         $veripremium = "SELECT brand FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['brand']; 
         } 
     }else{
@@ -2932,9 +2924,9 @@ function verifiPremium($userID) {
     function Emoji($bin){ 
         global $roles; 
         $veripremium = "SELECT Emoji FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['Emoji']; 
         } 
     }else{
@@ -2945,9 +2937,9 @@ function verifiPremium($userID) {
     function type($bin){ 
         global $roles; 
         $veripremium = "SELECT type FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['type']; 
         } 
     } else{
@@ -2958,9 +2950,9 @@ function verifiPremium($userID) {
     function level($bin){ 
         global $roles; 
         $veripremium = "SELECT level FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['level']; 
         } 
     }else{
@@ -2974,10 +2966,10 @@ function verifiPremium($userID) {
 
     function bank($bin){ 
         global $roles; 
-        $veripremium = "SELECT `bank` FROM `bins` WHERE `bin`='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $veripremium = "SELECT bank FROM bins WHERE bin='$bin'"; 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['bank']; 
         } 
     }else{
@@ -2988,9 +2980,9 @@ function verifiPremium($userID) {
     function binnumber($bin){ 
         global $roles; 
         $veripremium = "SELECT bin FROM bins WHERE bin='$bin'"; 
-        $res = mysqli_query($roles, $veripremium); 
-        if (mysqli_num_rows($res) != 0) { 
-            while ($fila = mysqli_fetch_array ($res)) { 
+        $res = pg_query($roles, $veripremium); 
+        if (pg_num_rows($res) != 0) { 
+            while ($fila = pg_fetch_array ($res)) { 
                 return $fila['bin']; 
         } 
     }else{
@@ -3000,11 +2992,11 @@ function verifiPremium($userID) {
 }
 function verifiUser($userID){
     global $roles;
-    $veripremium = "SELECT * FROM `users` WHERE `iduser`='$userID'";
-    $res = mysqli_query($roles, $veripremium);
+    $veripremium = "SELECT * FROM users WHERE iduser='$userID'";
+    $res = pg_query($roles, $veripremium);
     
     if ($res) {
-        if (mysqli_num_rows($res) != 0) {
+        if (pg_num_rows($res) != 0) {
             return true;
         } else {
             return false;
@@ -3019,9 +3011,9 @@ function verifiUser($userID){
 
 function verifniBan($userId){
         global $roles;
-        $banus = "SELECT * FROM `ban` WHERE `iduser`='$userId'";
-        $res = mysqli_query($roles, $banus);
-        if (mysqli_num_rows($res) != 0) {
+        $banus = "SELECT * FROM ban WHERE iduser='$userId'";
+        $res = pg_query($roles, $banus);
+        if (pg_num_rows($res) != 0) {
             return true;
         }else{
             #logsummary("ERROR");
@@ -3052,7 +3044,7 @@ function existsLastCheckedpremium($userID){
     global $roles;
     $dataf = mysqli_query($roles,"SELECT * FROM antispampremiun WHERE userid='$userID'");
 
-    if(mysqli_num_rows($dataf) == 0){
+    if(pg_num_rows($dataf) == 0){
         return False;
     }
 
@@ -3066,7 +3058,7 @@ function pc($userID){
     global $roles;
     $dataf = mysqli_query($roles,"SELECT * FROM antispampremiun WHERE userid='$userID'");
 
-    if(mysqli_num_rows($dataf) == 0){
+    if(pg_num_rows($dataf) == 0){
         return False;
     }
 
@@ -3110,7 +3102,7 @@ function existsLastChecked($userID){
     global $roles;
     $dataf = mysqli_query($roles,"SELECT * FROM antispam WHERE userid='$userID'");
 
-    if(mysqli_num_rows($dataf) == 0){
+    if(pg_num_rows($dataf) == 0){
         return False;
     }
 
@@ -3159,8 +3151,8 @@ function fetchAPIKey($userID){
 
 function updateAPIKey($userID,$key){
     global $roles;
-    $key2 = mysqli_query($roles,"UPDATE `users` SET sk_live = '$key' WHERE iduser = $userID");
-    if (mysqli_num_rows($key2) > 0) {
+    $key2 = mysqli_query($roles,"UPDATE users SET sk_live = '$key' WHERE iduser = $userID");
+    if (pg_num_rows($key2) > 0) {
         logsummary ("se guardo el sk");
     }else{
         logsummary("Erro");
@@ -3296,9 +3288,9 @@ function sendPhoto($chat_id,$text,$photo,$keyboard,$message_id){
 
    function verificadroCrdediuser($userID){
     global $roles;
-    $veripremium = "SELECT * FROM `creditos` WHERE `userdid`='$userID'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
+    $veripremium = "SELECT * FROM creditos WHERE userdid='$userID'";
+    $res = pg_query($roles, $veripremium);
+    if (pg_num_rows($res) != 0) {
         return true;
     }else{
         #logsummary("ERROR");
@@ -3308,9 +3300,9 @@ function sendPhoto($chat_id,$text,$photo,$keyboard,$message_id){
 
 function veritimepremium($userID){
     global $roles;
-    $veripremium = "SELECT * FROM `prmiumtime` WHERE `userid`='$userID'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
+    $veripremium = "SELECT * FROM prmiumtime WHERE userid='$userID'";
+    $res = pg_query($roles, $veripremium);
+    if (pg_num_rows($res) != 0) {
         return true;
     }else{
         #logsummary("ERROR");
@@ -3320,10 +3312,10 @@ function veritimepremium($userID){
 
 function timepremi($bin){ 
     global $roles; 
-    $verivum = "SELECT `timedate` FROM `prmiumtime` WHERE userid=$bin"; 
-    $res = mysqli_query($roles, $verivum); 
-    if (mysqli_num_rows($res) != 0) { 
-        while ($fila = mysqli_fetch_array ($res)) { 
+    $verivum = "SELECT timedate FROM prmiumtime WHERE userid=$bin"; 
+    $res = pg_query($roles, $verivum); 
+    if (pg_num_rows($res) != 0) { 
+        while ($fila = pg_fetch_array ($res)) { 
             return $fila['timedate']; 
     } 
 }else{
