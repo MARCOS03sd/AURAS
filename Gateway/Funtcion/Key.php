@@ -201,26 +201,57 @@ reply_to($chatId, $message_id,$keyboard,"<b>NO EXISTE LA KEY INGRESADA[INVALIDA]
         $DateAndTime = date('d-m-Y h:i:s a', $timede);
         
 
+        $conn = getDbConnection();
+        $userId_escaped = pg_escape_string($conn, $userId);
+        $username_escaped = pg_escape_string($conn, $username ?? '');
+        $firstname_escaped = pg_escape_string($conn, $firstname ?? 'User');
+        
+        $checkUser = @pg_query($conn, "SELECT COUNT(*) as cnt FROM userpublic WHERE iduser='$userId_escaped'");
+        $userExists = false;
+        if ($checkUser) {
+            $row = pg_fetch_assoc($checkUser);
+            $userExists = ($row['cnt'] > 0);
+        }
+        
+        if (!$userExists) {
+            $username_with_at = '@' . $username_escaped;
+            @pg_query($conn, "INSERT INTO userpublic (iduser, username, name) VALUES ('$userId_escaped', '$username_with_at', '$firstname_escaped')");
+        }
+        
+        $checkPremium = @pg_query($conn, "SELECT COUNT(*) as cnt FROM prmiumtime WHERE userid='$userId_escaped'");
+        $premiumExists = false;
+        if ($checkPremium) {
+            $row = pg_fetch_assoc($checkPremium);
+            $premiumExists = ($row['cnt'] > 0);
+        }
+        
+        if ($premiumExists) {
+            $sql = "UPDATE prmiumtime SET timedate='$timede', apodo='Premium', antispma=20 WHERE userid='$userId_escaped'";
+        } else {
+            $sql = "INSERT INTO prmiumtime (userid, timedate, apodo, antispma, idioma) VALUES ('$userId_escaped', '$timede', 'Premium', 20, 'es')";
+        }
+
         bot('sendMessage', [
             'chat_id' =>$chatId,
             'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] KEY CANJEADA CON EXITO : >_ $-Security System ⚠️
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$keye</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] UserID: <code>$userId</code> | Plan: <code>Premium</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Exp: <code>$DateAndTime</code>
-━━━━━━━━━━━━━━━━</b>",
+            'text' =>"<b>
+╔══════════════════════════════╗
+║      ✅ 𝐊𝐄𝐘 𝐂𝐀𝐍𝐉𝐄𝐀𝐃𝐀 ✅      
+╠══════════════════════════════╣
+║  🔑 Key: <code>$keye</code>
+║  🆔 UserID: <code>$userId</code>
+║  👑 Plan: <code>Premium</code>
+╠══════════════════════════════╣
+║  📅 Expira: <code>$DateAndTime</code>
+║  ⏳ Usa /myid para ver tu tiempo
+╚══════════════════════════════╝</b>",
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"👺 Grupo Premium",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
-            ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
+            [['text'=>'👺 Grupo Premium','url'=>'https://t.me/+nRc3oRuMWLMxNzkx'],
+            ['text'=>'📢 Canal','url'=>'https://t.me/+GlywyMVHJbMzYzgx']],
             ],'resize_keyboard'=>true])
 ]);
-        
-        $conn = getDbConnection();
-        $userId_escaped = pg_escape_string($conn, $userId);
-        $sql = "INSERT INTO prmiumtime (userid, timedate, apodo, antispma, idioma) VALUES ('$userId_escaped', '$timede', 'Premium', 20, 'es')";
         
 bot('sendMessage', [
             'chat_id' =>'-1002025503615',
@@ -231,9 +262,53 @@ bot('sendMessage', [
 <b>🝂 -Userid:</b> [<code>$userId</code>]</b>"
         ]);
     if(pg_query($conn, $sql)){
+        if (function_exists('updateUserState')) {
+            updateUserState($conn);
+        }
         
+        $currentTime = time();
+        $premiumUsers = [];
+        $freeUsers = [];
+        $adminUsers = [];
+        
+        $premiumResult = @pg_query($conn, "SELECT userid FROM prmiumtime WHERE CAST(timedate AS BIGINT) > $currentTime");
+        if ($premiumResult) {
+            while ($row = pg_fetch_assoc($premiumResult)) {
+                $premiumUsers[] = $row['userid'];
+            }
+        }
+        
+        $freeResult = @pg_query($conn, "SELECT iduser FROM userpublic");
+        if ($freeResult) {
+            while ($row = pg_fetch_assoc($freeResult)) {
+                $freeUsers[] = $row['iduser'];
+            }
+        }
+        
+        $adminResult = @pg_query($conn, "SELECT userid FROM admin");
+        if ($adminResult) {
+            while ($row = pg_fetch_assoc($adminResult)) {
+                $adminUsers[] = $row['userid'];
+            }
+        }
+        
+        $userState = [
+            'last_load' => date('Y-m-d H:i:s'),
+            'premium_count' => count($premiumUsers),
+            'premium_users' => $premiumUsers,
+            'free_count' => count($freeUsers),
+            'free_users' => $freeUsers,
+            'admin_count' => count($adminUsers),
+            'admin_users' => $adminUsers
+        ];
+        @file_put_contents(__DIR__ . '/../../user_state.json', json_encode($userState, JSON_PRETTY_PRINT));
     } else {
-        
+        bot('sendMessage', [
+            'chat_id' => $chatId,
+            'reply_to_message_id' => $message_id,
+            'parse_mode' => 'HTML',
+            'text' => "<b>Error al activar premium. Intenta nuevamente.</b>"
+        ]);
     }
 
     $keye_escaped = pg_escape_string($conn, $keye);

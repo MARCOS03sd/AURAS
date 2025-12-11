@@ -3,6 +3,13 @@
 ## Overview
 A PHP Telegram bot designed for educational purposes. This bot interacts with users through Telegram messages and provides various card validation functionalities.
 
+## Recent Changes (Dec 2024)
+- **UI Premium Redesign**: Completely redesigned interface with box-drawing characters and premium styling
+- **New UIHelper.php**: Helper class for generating premium formatted messages
+- **Improved buttons**: Better inline keyboard layouts with emojis
+- **Processing indicators**: Visual progress indicators during card verification
+- **Profile callback**: New "myprofile" callback for user profile viewing
+
 ## Project Architecture
 - **Language**: PHP 8.2
 - **Framework**: Custom (using Telegram Bot API)
@@ -17,6 +24,7 @@ A PHP Telegram bot designed for educational purposes. This bot interacts with us
 ├── auto_setup.php         # Auto webhook configuration
 ├── setup_webhook.php      # Manual webhook setup
 ├── Telegram.php           # Telegram API wrapper
+├── UIHelper.php           # UI helper for premium messages
 ├── database/              # Database documentation
 │   └── database_structure.sql # SQL schema (PostgreSQL)
 ├── Gateway/               # Payment gateway integrations

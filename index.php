@@ -39,6 +39,7 @@ if (!headers_sent()) {
 require __DIR__ . "/MultiHilos/CardProcessor.php";
 require __DIR__ . "/Encryptions/Encryptions_Adyen.php";
 require __DIR__ . '/Telegram.php';
+require __DIR__ . '/UIHelper.php';
 require __DIR__ . '/n9va.php';
 require __DIR__ . '/CurlX.php';
 require __DIR__ . '/userAgent.php';
@@ -2707,21 +2708,21 @@ if ($queryOriginId != $queryUserId) {
     exit;
 }    
 
-
  $keyboard = [
     'inline_keyboard' => [
         [
-            ['text' => "Auth", 'callback_data' => "auth"],
-            ['text' => "Charged", 'callback_data' => "gcharg"],
-            ['text' => "VBV", 'callback_data' => "Vbv"],
+            ['text' => "🔥 Auth", 'callback_data' => "auth"],
+            ['text' => "💰 Charged", 'callback_data' => "gcharg"],
+            ['text' => "🔐 VBV", 'callback_data' => "Vbv"],
         ],
         [
-            ['text' => "Mass Checking", 'callback_data' => "mass"],
-            ['text' => "CCN", 'callback_data' => "cchargs"],
-            ['text' => "CVV", 'callback_data' => "CvvChage"],
+            ['text' => "📦 Mass Check", 'callback_data' => "mass"],
+            ['text' => "🔶 CCN", 'callback_data' => "cchargs"],
+            ['text' => "💳 CVV", 'callback_data' => "CvvChage"],
         ],
         [
-            ['text' => "Return", 'callback_data' => "return"],
+            ['text' => "🛠️ Tools", 'callback_data' => "tool"],
+            ['text' => "🏠 Menú", 'callback_data' => "return"],
         ],
     ],
     'resize_keyboard' => true
@@ -2732,7 +2733,6 @@ if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
 
-// Usar PostgreSQL en lugar de MySQL
 $gate_result = @pg_query($roles, "SELECT status FROM gater_status");
 $onlineCount = 0;
 $offlineCount = 0;
@@ -2747,7 +2747,15 @@ if ($gate_result) {
     }
 }
 
-$freecommands = urlencode(traducir("<b>👋Hello You can navigate through my commands just by pressing on my buttons.\nGateway ON! ✅: $onlineCount \nGateway Mant! ⚠️: $offlineCount</b> " ,$idioma_cambiar));
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      ⚡ 𝐆𝐀𝐓𝐄𝐖𝐀𝐘𝐒 ⚡      
+╠══════════════════════════════╣
+║  ✅ Online: <code>$onlineCount</code>
+║  ⚠️ Mantenimiento: <code>$offlineCount</code>
+╠══════════════════════════════╣
+║  Selecciona una categoría
+╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
         file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
@@ -2766,14 +2774,20 @@ if(empty($idioma_cambiar)){
 }
 
 $keyboard = ['inline_keyboard'=>[
-     [['text'=>'«'.traducir("Gateway",$idioma_cambiar).'»','callback_data'=>"tpgate"],
-                ['text'=> '«'.traducir("tools",$idioma_cambiar).'»','callback_data'=>"tool"]],
-                [['text'=>"«Language»",'callback_data'=>"Language"]],
-        ],'resize_keyboard'=>true];
-        
+     [
+        ['text'=>'⚡ Gateway','callback_data'=>"tpgate"],
+        ['text'=> '🛠️ Tools','callback_data'=>"tool"]
+     ],
+     [
+        ['text'=>'👤 Mi Perfil','callback_data'=>"myprofile"],
+        ['text'=>"🌐 Idioma",'callback_data'=>"Language"]
+     ],
+     [
+        ['text' => '📢 Canal', 'url' => 'https://t.me/+GlywyMVHJbMzYzgx'],
+        ['text' => '👺 Grupo', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']
+     ]
+],'resize_keyboard'=>true];
 
-
-// Usar PostgreSQL en lugar de MySQL
 $gd_result = @pg_query($roles, "SELECT COUNT(*) as total FROM gater_status");
 $gd = 0;
 if ($gd_result) {
@@ -2781,14 +2795,24 @@ if ($gd_result) {
     $gd = $row['total'] ?? 0;
 }
 
-$freecommands = urlencode(traducir("<b>👋Hello You can navigate through my commands just by pressing on my buttons.\n Gateway Total Disponibles : $gd </b>",$idioma_cambiar));
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      👺 𝐉𝐑𝐔𝐌𝐀 𝐂𝐇𝐊 𝐁𝐎𝐓 👺      
+╠══════════════════════════════╣
+║  🔥 Premium CC Checker Bot
+║  ⚡ Fast & Reliable Gates
+║  💎 Multiple Payment Gateways
+╠══════════════════════════════╣
+║  📊 Gateways: <code>$gd</code>
+║  👋 Usa los botones para navegar
+╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
         file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 #Tool
 if ($cdata2 == "tool"){
     if ($queryOriginId != $queryUserId) {
-        $response = "AAccess denied, use your own buttons";
+        $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
@@ -2796,53 +2820,49 @@ if ($cdata2 == "tool"){
     $keyboard = [
     'inline_keyboard' => [
         [
-            ['text' => 'Back', 'callback_data' => 'return'],
-             ['text' => 'Next', 'callback_data' => 'tool2'],
-            ['text' => '«'.traducir("Gateway",$idioma_cambiar).'»', 'callback_data' => 'tpgate']
-           
-           
+            ['text' => '📍 Address', 'callback_data' => 'addr_info'],
+            ['text' => '🔍 BIN Info', 'callback_data' => 'bin_info'],
+        ],
+        [
+            ['text' => '📇 Generador', 'callback_data' => 'gen_info'],
+            ['text' => '📦 Extra', 'callback_data' => 'extra_info'],
+        ],
+        [
+            ['text' => '◀️ Atrás', 'callback_data' => 'return'],
+            ['text' => '➡️ Siguiente', 'callback_data' => 'tool2'],
+        ],
+        [
+            ['text' => '⚡ Gateway', 'callback_data' => 'tpgate']
         ]
-        ]];
+    ]];
         
 $idioma_cambiar = trim(IdiomaUser($queryOriginId));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
 
-$freecommands = urlencode(traducir("<b>Commands: >_$-Tools! = Page: (1/2)
-━ • ━━━━━━━━━━ • ━
-Name: <code>Fake Address!</code>
-- Format: <code>/Addr US</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Country addr!</code>
-- Format: <code>/Country</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Bin Loockup!</code>
-- Format: <code>/Bin 456789</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Gen Card!</code>
-- Format: <code>/Gen 456789</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Tool Extra!</code>
-- Format: <code>/extra bin</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      🛠️ 𝐇𝐄𝐑𝐑𝐀𝐌𝐈𝐄𝐍𝐓𝐀𝐒 🛠️      
+╠══════════════════════════════╣
+║  📍 <code>/addr US</code> → Direcciones
+║  🌍 <code>/country</code> → Lista países
+║  🔍 <code>/bin 456789</code> → Info BIN
+║  📇 <code>/gen 456789</code> → Generar CCs
+║  📦 <code>/extra bin</code> → Extras
+╠══════════════════════════════╣
+║  📄 Página 1/2
+╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
         file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 
 }
 if ($cdata2 == "tool2"){
     if ($queryOriginId != $queryUserId) {
-        $response = "AAccess denied, use your own buttons";
+        $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-
-        
             
 $idioma_cambiar = trim(IdiomaUser($queryOriginId));
 if(empty($idioma_cambiar)){
@@ -2852,25 +2872,30 @@ if(empty($idioma_cambiar)){
     $keyboard = [
     'inline_keyboard' => [
         [
-            ['text' => ''.traducir("Gateway",$idioma_cambiar).'', 'callback_data' => 'tpgate'], 
-            ['text' => 'Back', 'callback_data' => 'tool'],
+            ['text' => '🎵 Spotify', 'callback_data' => 'spotify_info'],
+            ['text' => '💳 CC Random', 'callback_data' => 'cc_info'],
+        ],
+        [
+            ['text' => '🌐 Traductor', 'callback_data' => 'trad_info'],
+            ['text' => '📧 Mail Gen', 'callback_data' => 'mail_info'],
+        ],
+        [
+            ['text' => '◀️ Atrás', 'callback_data' => 'tool'],
+            ['text' => '⚡ Gateway', 'callback_data' => 'tpgate'],
         ]
-        ]];
+    ]];
 
-$freecommands = urlencode(traducir("<b>Commands: >_$-Tools! = Page: (1/2)
-━ • ━━━━━━━━━━ • ━
-Name: <code>Spotify Generador!</code>
-- Format: <code>/spotify</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Card Aleatoria!</code>
-- Format: <code>/cc</code>
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━
-Name: <code>Traductor!</code>
-- Format: <code>/trad es Hello!</code>  
-- Rank: <code>Free</code> | Status: <code>ON! ✅</code>
-━ • ━━━━━━━━━━ • ━</b>", $idioma_actual,$idioma_cambiar));
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      🛠️ 𝐇𝐄𝐑𝐑𝐀𝐌𝐈𝐄𝐍𝐓𝐀𝐒 🛠️      
+╠══════════════════════════════╣
+║  🎵 <code>/spotify</code> → Cuentas Spotify
+║  💳 <code>/cc</code> → Tarjeta aleatoria
+║  🌐 <code>/trad es Hello</code> → Traductor
+║  📧 <code>/mail</code> → Generar correos
+╠══════════════════════════════╣
+║  📄 Página 2/2
+╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
         file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 
@@ -2879,7 +2904,7 @@ $free = json_encode($keyboard);
 
 if ($cdata2 == "Language"){ 
     if ($queryOriginId != $queryUserId) {
-        $response = "ACESSO DENEGADO";
+        $response = "Access denied";
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
@@ -2887,19 +2912,103 @@ if ($cdata2 == "Language"){
 $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => 'Español 🇪🇸', 'callback_data' => 'es'],
-                ['text' => 'English 🇺🇸', 'callback_data' => 'en'],
+                ['text' => '🇪🇸 Español', 'callback_data' => 'es'],
+                ['text' => '🇺🇸 English', 'callback_data' => 'en'],
             ],
             [
-                ['text' => 'Русский 🇷🇺', 'callback_data' => 'ru'],
-                ['text' => 'Português 🇧🇷', 'callback_data' => 'pt'],
+                ['text' => '🇷🇺 Русский', 'callback_data' => 'ru'],
+                ['text' => '🇧🇷 Português', 'callback_data' => 'pt'],
             ],
             [
-            ['text' => '«-', 'callback_data' => 'return'],
+            ['text' => '◀️ Volver', 'callback_data' => 'return'],
             ],
         ]
     ];
-$freecommands = urlencode("<b>We have 4 languages, you can choose the one you prefer</b>");
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      🌐 𝐈𝐃𝐈𝐎𝐌𝐀 🌐      
+╠══════════════════════════════╣
+║  Selecciona tu idioma preferido
+║  
+║  🇪🇸 🇺🇸 🇷🇺 🇧🇷
+╚══════════════════════════════╝</b>");
+$free = json_encode($keyboard);
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+}
+
+if ($cdata2 == "myprofile"){ 
+    if ($queryOriginId != $queryUserId) {
+        $response = "Access denied";
+        answerCallbackQuery($queryId, $response, true);
+        exit;
+    }
+    
+    $userInfo = getUserInfo($queryUserId);
+    $role = $userInfo['role'] ?? 'Free';
+    $apodo = $userInfo['apodo'] ?? '';
+    $premiumExpires = '';
+    $premiumStatus = '🔴 Inactive';
+    
+    if (!empty($userInfo['premium_expires'])) {
+        $expireTime = (int)$userInfo['premium_expires'];
+        $currentTime = time();
+        if ($expireTime > $currentTime) {
+            $timeRemaining = $expireTime - $currentTime;
+            $days = floor($timeRemaining / 86400);
+            $hours = floor(($timeRemaining % 86400) / 3600);
+            $minutes = floor(($timeRemaining % 3600) / 60);
+            
+            $timeText = '';
+            if ($days > 0) $timeText .= "{$days}d ";
+            if ($hours > 0) $timeText .= "{$hours}h ";
+            if ($minutes > 0) $timeText .= "{$minutes}m";
+            
+            $expireDate = date('d/m/Y H:i', $expireTime);
+            $premiumExpires = "║  ⏳ Expira: {$expireDate}\n║  ⌛ Tiempo: " . trim($timeText);
+            $premiumStatus = '🟢 Active';
+        } else {
+            $expiredDate = date('d/m/Y H:i', $expireTime);
+            $premiumExpires = "║  ❌ Expiró: {$expiredDate}";
+            $premiumStatus = '🔴 Expired';
+        }
+    }
+    
+    $rankText = $role;
+    $rankEmoji = '👤';
+    if ($role == 'Premium' || $role == 'Admin' || $role == 'Owner') {
+        $rankEmoji = '👑';
+    }
+    if (!empty($apodo) && $role == 'Premium') {
+        $rankText = $apodo;
+    }
+    
+    $queryUsername = $userInfo['username'] ?? '@unknown';
+    $queryName = $userInfo['name'] ?? 'Usuario';
+
+    $keyboard = [
+        'inline_keyboard' => [
+            [
+                ['text' => '⚡ Gateway', 'callback_data' => 'tpgate'],
+                ['text' => '🛠️ Tools', 'callback_data' => 'tool']
+            ],
+            [
+                ['text' => '◀️ Volver', 'callback_data' => 'return']
+            ]
+        ]
+    ];
+
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      👺 𝐔𝐒𝐄𝐑 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 👺      
+╠══════════════════════════════╣
+║  🆔 User ID: <code>$queryUserId</code>
+║  👤 Username: $queryUsername
+║  📛 Nombre: $queryName
+╠══════════════════════════════╣
+║  $rankEmoji Rango: <code>$rankText</code>
+║  📊 Estado: $premiumStatus
+$premiumExpires
+╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
         file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 }

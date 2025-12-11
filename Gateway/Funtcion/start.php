@@ -27,31 +27,50 @@ $imagenes = array();
     if (strpos($message, "/start")===0 or strpos($message, "!start")===0 or strpos($message, ".start")===0){
     sendaction($chatId, typing);
   
-    date_default_timezone_set('America/New_York'); // Set the default timezone to America/New_York
-    $currentTime = date("h:i A"); // Get the current time in the default timezone
-    $flag = "🇺🇸"; // Flag of the United States
+    date_default_timezone_set('America/New_York');
+    $currentTime = date("h:i A");
+    $flag = "🇺🇸";
+    
+    $startMessage = "<b>
+╔══════════════════════════════╗
+║      👺 𝐉𝐑𝐔𝐌𝐀 𝐂𝐇𝐊 𝐁𝐎𝐓 👺      
+╠══════════════════════════════╣
+║ 
+║  ¡Yahallo~! <a href='tg://user?id=$gId'>$firstname</a>-kun!
+║  
+║  🆔 <code>$userId</code>
+║ 
+╠══════════════════════════════╣
+║  🎯 Bot de verificación premium
+║  ⚡ Rápido y confiable
+║  💎 Múltiples pasarelas
+╠══════════════════════════════╣
+║  🕐 $currentTime $flag
+║  📢 @DEVAST503SV
+╚══════════════════════════════╝</b>";
+
+    $startKeyboard = json_encode([
+        'inline_keyboard' => [
+            [
+                ['text' => '📋 Ver Comandos (/cmds)', 'url' => 'https://t.me/JRUMACHK_BOT?start=cmds']
+            ],
+            [
+                ['text' => '👺 Grupo Principal', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']
+            ],
+            [
+                ['text' => '📢 Canal @DEVAST503SV', 'url' => 'https://t.me/+GlywyMVHJbMzYzgx']
+            ]
+        ],
+        'resize_keyboard' => true
+    ]);
     
     bot('sendMessage', [
-        'chat_id' =>$chatId,
-        'reply_to_message_id'=>$message_id,
-        'text' =>"<b>👺 IRUMA CHK BOT 👺
-━━━━━━━━━━━━━━━━━━
-¡Yahallo~! <a href='tg://user?id=$gId'>$firstname</a>-kun! [<code>$userId</code>]
-
-Soy Iruma, tu demonio favorito del Netherworld~
-¡Listo para verificar tus tarjetas con estilo!
-
-Usa /cmds para ver todos mis comandos~
-━━━━━━━━━━━━━━━━━━
-🕐 Hora actual: $currentTime $flag
-👹 @DEVAST503SV</b>",
-        'parse_mode'=>'HTML',
-        'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"👺 Grupo Principal",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"]],
-            [['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
-            [['text'=>"📋 Comandos",'callback_data'=>"return"]]
-            ],'resize_keyboard'=>true])
-        ]);    
+        'chat_id' => $chatId,
+        'reply_to_message_id' => $message_id,
+        'text' => $startMessage,
+        'parse_mode' => 'HTML',
+        'reply_markup' => $startKeyboard
+    ]);    
 }
 
 if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0){
@@ -96,20 +115,39 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
         $rankText = $apodo;
     }
     
+    $profileMessage = "<b>
+╔══════════════════════════════╗
+║      👺 𝐔𝐒𝐄𝐑 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 👺      
+╠══════════════════════════════╣
+║  🆔 User ID: <code>$userId</code>
+║  👤 Username: @$username
+║  📛 Nombre: $firstname
+╠══════════════════════════════╣
+║  $rankEmoji Rango: <code>$rankText</code>
+║  📊 Estado: $premiumStatus$premiumExpires
+╠══════════════════════════════╣
+║  📋 Toca tu ID para copiarlo!
+╚══════════════════════════════╝</b>";
+
+    $profileKeyboard = json_encode([
+        'inline_keyboard' => [
+            [
+                ['text' => '⚡ Gateways', 'callback_data' => 'tpgate'],
+                ['text' => '🛠️ Tools', 'callback_data' => 'tool']
+            ],
+            [
+                ['text' => '📋 Comandos', 'callback_data' => 'return']
+            ]
+        ],
+        'resize_keyboard' => true
+    ]);
+
     bot('sendMessage', [
         'chat_id' => $chatId,
         'reply_to_message_id' => $message_id,
         'parse_mode' => 'HTML',
-        'text' => "<b>👺 USER PROFILE 👺
-━━━━━━━━━━━━━━━━━━
-🆔 <b>User ID:</b> <code>$userId</code>
-👤 <b>Username:</b> @$username
-📛 <b>Name:</b> $firstname
-━━━━━━━━━━━━━━━━━━
-$rankEmoji <b>Rank:</b> $rankText
-📊 <b>Premium Status:</b> $premiumStatus$premiumExpires
-━━━━━━━━━━━━━━━━━━
-📋 <i>Tap your ID to copy it!</i></b>"
+        'text' => $profileMessage,
+        'reply_markup' => $profileKeyboard
     ]);
 }
 
@@ -132,30 +170,41 @@ if (strpos($message, "/info ")===0 or strpos($message, "!info ")===0 or strpos($
         $role = $foundUser['role'] ?? 'Free';
         $apodo = $foundUser['apodo'] ?? '';
         $rankText = $role;
+        $rankEmoji = ($role == 'Premium' || $role == 'Admin' || $role == 'Owner') ? '👑' : '👤';
         if (!empty($apodo) && $role == 'Premium') {
             $rankText = $apodo;
         }
+        
+        $infoMessage = "<b>
+╔══════════════════════════════╗
+║      👤 𝐔𝐒𝐔𝐀𝐑𝐈𝐎 𝐄𝐍𝐂𝐎𝐍𝐓𝐑𝐀𝐃𝐎 👤      
+╠══════════════════════════════╣
+║  🆔 User ID: <code>{$foundUser['iduser']}</code>
+║  👤 Username: {$foundUser['username']}
+║  📛 Nombre: {$foundUser['name']}
+║  $rankEmoji Rango: <code>$rankText</code>
+╚══════════════════════════════╝</b>";
         
         bot('sendMessage', [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
             'parse_mode' => 'HTML',
-            'text' => "<b>👤 User Found
-━━━━━━━━━━━━━━━━━━
-🆔 User ID: <code>{$foundUser['iduser']}</code>
-👤 Username: {$foundUser['username']}
-📛 Name: {$foundUser['name']}
-🎖️ Rank: $rankText
-━━━━━━━━━━━━━━━━━━</b>"
+            'text' => $infoMessage
         ]);
     } else {
+        $errorMessage = "<b>
+╔══════════════════════════════╗
+║      ❌ 𝐔𝐒𝐔𝐀𝐑𝐈𝐎 𝐍𝐎 𝐄𝐍𝐂𝐎𝐍𝐓𝐑𝐀𝐃𝐎 ❌      
+╠══════════════════════════════╣
+║  Uso: /info @username
+║  O: /info 123456789
+╚══════════════════════════════╝</b>";
+        
         bot('sendMessage', [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
             'parse_mode' => 'HTML',
-            'text' => "<b>❌ User not found
-━━━━━━━━━━━━━━━━━━
-Use: /info @username or /info 123456789</b>"
+            'text' => $errorMessage
         ]);
     }
 }
@@ -184,20 +233,35 @@ error_log("DEBUG: Sending cmds photo to chat $chatId");
             $photo_path = __DIR__ . '/../../jruma_banner_new.png';
         }
         
-        $caption = "<b>👺 JRUMA CHK BOT 👺
-━━━━━━━━━━━━━━━━━━
-🔥 Premium CC Checker Bot
-⚡ Fast & Reliable Gates
-💎 Multiple Payment Gateways
-━━━━━━━━━━━━━━━━━━
-📊 Gateways Activos: $gd
-👋 Bienvenido! Usa los botones para navegar.</b>";
+        $caption = "<b>
+╔══════════════════════════════╗
+║      👺 𝐉𝐑𝐔𝐌𝐀 𝐂𝐇𝐊 𝐁𝐎𝐓 👺      
+╠══════════════════════════════╣
+║  🔥 Premium CC Checker Bot
+║  ⚡ Fast & Reliable Gates
+║  💎 Multiple Payment Gateways
+╠══════════════════════════════╣
+║  📊 Gateways Activos: <code>$gd</code>
+║  👋 Usa los botones para navegar
+╚══════════════════════════════╝</b>";
 
-        $keyboard = json_encode(['inline_keyboard'=>[
-            [['text'=>'«Gateway»','callback_data'=>"tpgate"],
-            ['text'=> '«Tools»','callback_data'=>"tool"]],
-            [['text'=>"«Language»",'callback_data'=>"Language"]],
-        ],'resize_keyboard'=>true]);
+        $keyboard = json_encode([
+            'inline_keyboard' => [
+                [
+                    ['text' => '⚡ Gateway', 'callback_data' => 'tpgate'],
+                    ['text' => '🛠️ Tools', 'callback_data' => 'tool']
+                ],
+                [
+                    ['text' => '👤 Mi Perfil', 'callback_data' => 'myprofile'],
+                    ['text' => '🌐 Idioma', 'callback_data' => 'Language']
+                ],
+                [
+                    ['text' => '📢 Canal', 'url' => 'https://t.me/+GlywyMVHJbMzYzgx'],
+                    ['text' => '👺 Grupo', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']
+                ]
+            ],
+            'resize_keyboard' => true
+        ]);
         
         $result = botSendLocalPhoto($chatId, $photo_path, $caption, $message_id, $keyboard);
         error_log("DEBUG: sendPhoto result: " . json_encode($result));
