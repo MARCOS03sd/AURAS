@@ -235,6 +235,10 @@ if (!empty($userId) && !empty($message)) {
 }
 //------------------------------- Finish -------------------------------
 
+//------------------------------- Comandos Extra (Premium list, etc) -------------------------------
+require __DIR__ . '/Tool/antiscript.php';
+//------------------------------- Finish -------------------------------
+
 function obtenerTodosLosValores() {
     global $roles;
     $sql = "SELECT * FROM Contador";

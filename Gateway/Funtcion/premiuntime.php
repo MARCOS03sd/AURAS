@@ -7,7 +7,7 @@ if (strtolower($cmd['command']) == "padd") {
 $data = $cmd['data'];
  
     global $Mi_Id;
-    if ($gId != $Mi_Id){
+    if (!isOwner($userId)){
             die();
         }
     $args = explode("|", $data);
