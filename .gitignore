@@ -56,8 +56,6 @@ Thumbs.db
 vendor/
 Capsolver/vendor/
 V2SOLVER/vendor/
-traductor/vendor/
-traductor/Dector/vendor/
 composer.lock
 *.lock
 

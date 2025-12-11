@@ -24,7 +24,6 @@ A PHP Telegram bot designed for educational purposes. This bot interacts with us
 ├── Encryptions/           # Adyen encryption modules
 ├── Tool/                  # Utility tools
 ├── Capsolver/             # CAPTCHA solving
-├── traductor/             # Translation services
 └── vendor/                # Composer dependencies
 ```
 
@@ -40,27 +39,20 @@ Set these in Replit Secrets:
 - `TELEGRAM_BOT_TOKEN` - Bot token from @BotFather
 - `TELEGRAM_OWNER_ID` - Your Telegram user ID
 
-Optional:
-- `GOOGLE_TRANSLATE_API_KEY` - For translation features
-
 ## Database Setup
 Run the SQL commands from `database/database_structure.sql` on your MySQL/MariaDB server.
 
 ## Dependencies
-All PHP dependencies are managed through Composer in subdirectories:
+PHP dependencies (Composer):
 - `Capsolver/` - CAPTCHA solving
-- `V2SOLVER/` - CAPTCHA solving
-- `traductor/` - Google Translate integration
-- `traductor/Dector/` - Language detection
 
-Node.js dependencies (for encryption) are in:
+Node.js dependencies (for encryption):
 - `Encryptions/` - Adyen encryption
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes
 - Fixed hardcoded paths to use `__DIR__` for portability
 - Updated config.php to support environment variables
-- Created vendor/vendor/autoload.php bridge file
 - Installed all composer and npm dependencies
 
 ## Notes

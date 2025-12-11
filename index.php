@@ -24,8 +24,6 @@ require __DIR__ . "/MultiHilos/CardProcessor.php";
 require __DIR__ . "/Encryptions/Encryptions_Adyen.php";
 require __DIR__ . '/Telegram.php';
 require __DIR__ . '/MysqliDb.php';
-require __DIR__ . '/traductor/vendor/autoload.php';
-require __DIR__ . '/traductor/Dector/vendor/autoload.php';
 require __DIR__ . '/n9va.php';
 require __DIR__ . '/CurlX.php';
 require __DIR__ . '/userAgent.php';
