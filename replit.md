@@ -88,12 +88,18 @@ Node.js dependencies (for encryption):
 ## Recent Changes (December 2025)
 - **Added auto webhook configuration** - Webhook configures automatically on startup
 - **Dynamic image URLs** - Banner images use current domain
-- **MAJOR: Migrated from external MySQL to Replit PostgreSQL**
-  - All mysqli_* functions converted to pg_* functions
-  - Database connection now uses PGHOST, PGUSER, PGPASSWORD, PGDATABASE, PGPORT
-  - Eliminated external database dependency (mysql-arturo.alwaysdata.net)
-- Updated config.php for PostgreSQL connection
-- Bot now runs without database connection errors
+- **COMPLETE PostgreSQL Migration** - All files migrated from MySQL to PostgreSQL:
+  - Gateway/Funtcion/Key.php - Key generation and claiming
+  - Gateway/Funtcion/Premium.php - Admin/ban management
+  - Gateway/Funtcion/premiuntime.php - Premium user management
+  - Gateway/Funtcion/grouptime.php - Group time management
+  - Tool/army.php - Antispam system
+  - Tool/creditos.php - Credits management
+  - Tool/register.php - User registration
+  - Fucnew.php - Core functions
+- **Owner ID Centralization** - All commands use centralized $Mi_Id from config.php
+- **Token hardcoded** - Bot token stored directly in config.php as requested
+- Eliminated ALL external MySQL dependencies (mysql-arturo.alwaysdata.net, mysql-liam.alwaysdata.net)
 
 ## Notes
 - This is a Telegram bot webhook receiver

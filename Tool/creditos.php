@@ -22,48 +22,49 @@ if(cmd($message, "cred")){
     }
     if (empty($tiem)){
         $tiem = 'NULL';
+        $ddd = null;
     }
     if (empty($crrditos)){
         reply_to($chatId, $message_id,$keyboard,'<b>No esta ingresando un la Cantidad de creditos</b>');
         die();
     }
     
-    $timeCre = date('d-m-Y h:i:s', $ddd);
-    $db->where("userdid", $useid);
-    $xi = $db->getOne("creditos");
-    $cred = $xi['creditos'];
-if($cred >= '0'){
-        $ttl = $cred +$crrditos;
-if(empty($ddd)){
-    $ddd = $xi['Tiempo'];
-    $timeCre = date('d-m-Y h:i:s', $ddd);
-};
-if(empty($ddd)){
-    $ddd = null;
-    $timeCre = 'null';
-};
-$data = Array (
-"creditos" => $ttl,
-'Tiempo' => $ddd,
-);
-$db->where("userdid", $useid);
-$db->update ('creditos', $data);
-
-
-bot('sendMessage', [
-        'chat_id' =>$chatId,
-'reply_to_message_id'=>$message_id,
-'parse_mode'=>'HTML',
-        'text' =>"<b>Your credits are updated
+    $timeCre = $ddd ? date('d-m-Y h:i:s', $ddd) : 'null';
+    
+    $conn = getDbConnection();
+    $useid_escaped = pg_escape_string($conn, $useid);
+    
+    $check_sql = "SELECT creditos, tiempo FROM creditos WHERE userdid = '$useid_escaped'";
+    $check_result = pg_query($conn, $check_sql);
+    
+    if ($check_result && pg_num_rows($check_result) > 0) {
+        $xi = pg_fetch_assoc($check_result);
+        $cred = $xi['creditos'];
+        $ttl = $cred + $crrditos;
+        
+        if(empty($ddd)){
+            $ddd = $xi['tiempo'];
+            $timeCre = $ddd ? date('d-m-Y h:i:s', $ddd) : 'null';
+        }
+        
+        $ddd_val = $ddd ? "'$ddd'" : "NULL";
+        $update_sql = "UPDATE creditos SET creditos = '$ttl', tiempo = $ddd_val WHERE userdid = '$useid_escaped'";
+        pg_query($conn, $update_sql);
+        
+        bot('sendMessage', [
+            'chat_id' =>$chatId,
+            'reply_to_message_id'=>$message_id,
+            'parse_mode'=>'HTML',
+            'text' =>"<b>Your credits are updated
 －－－－－－－－－－－－－－－－
 Tenia Creditos Diponible : <code>$cred + $crrditos = $ttl</code>
 UserId : <code>$useid</code> 
 Time : <code>$timeCre</code> </b>"
-]);
+        ]);
 
-bot('sendMessage', [
+        bot('sendMessage', [
             'chat_id' =>'-1001963171571',
-'parse_mode'=>'HTML',
+            'parse_mode'=>'HTML',
             'text' =>"New Register
 Creditos : $ttl
 UserId : <code>$useid</code> 
@@ -71,36 +72,33 @@ Time : <code>$timeCre</code>
 <b>User:</b> @$username
 <b>ID :</b><code>$userId</code>"
         ]);
+        
+        return;
+    }
 
-return;
+    if(empty($ddd)){
+        $timeCre = 'null';
+    }
 
-};
-
-
-if(empty($ddd)){
-    $timeCre = 'null';
-};
-
-$conn = getDbConnection();
-$useid_escaped = pg_escape_string($conn, $useid);
-$crrditos_escaped = pg_escape_string($conn, $crrditos);
-$sql = "INSERT INTO creditos (userdid, creditos, tiempo) VALUES ('$useid_escaped', '$crrditos_escaped', '$ddd')";
-if(pg_query($conn, $sql)){
+    $crrditos_escaped = pg_escape_string($conn, $crrditos);
+    $ddd_val = $ddd ? "'$ddd'" : "NULL";
+    $sql = "INSERT INTO creditos (userdid, creditos, tiempo) VALUES ('$useid_escaped', '$crrditos_escaped', $ddd_val)";
     
-    bot('sendMessage', [
-        'chat_id' =>$chatId,
-'reply_to_message_id'=>$message_id,
-'parse_mode'=>'HTML',
-        'text' =>"<b>Your credits are updated
+    if(pg_query($conn, $sql)){
+        bot('sendMessage', [
+            'chat_id' =>$chatId,
+            'reply_to_message_id'=>$message_id,
+            'parse_mode'=>'HTML',
+            'text' =>"<b>Your credits are updated
 －－－－－－－－－－－－－－－－
 Creditos : $crrditos
 UserId : <code>$useid</code> 
 Time : <code>$timeCre</code> </b>"
-]);
+        ]);
 
-bot('sendMessage', [
+        bot('sendMessage', [
             'chat_id' =>'-1001963171571',
-'parse_mode'=>'HTML',
+            'parse_mode'=>'HTML',
             'text' =>"New Register
 Creditos : $crrditos
 UserId : <code>$useid</code> 
@@ -112,8 +110,8 @@ Time : <code>$timeCre</code>
     }else{
         bot('sendMessage', [
             'chat_id' =>$chatId,
-'reply_to_message_id'=>$message_id,
-'parse_mode'=>'HTML',
+            'reply_to_message_id'=>$message_id,
+            'parse_mode'=>'HTML',
             'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>"
         ]);
     }
