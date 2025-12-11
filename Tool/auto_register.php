@@ -1,5 +1,6 @@
 <?php
 
+if (!function_exists('autoRegisterUser')) {
 function autoRegisterUser() {
     global $userId, $username, $firstname;
     
@@ -34,4 +35,5 @@ function autoRegisterUser() {
     }
     
     return false;
+}
 }

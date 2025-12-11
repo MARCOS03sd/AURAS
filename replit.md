@@ -90,7 +90,15 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Branding Update: Iruma Theme** - Complete rebranding from "Rita" to "Iruma" (anime character theme)
+  - All references to "Rita" changed to "IRUMA" or "Iruma" across 15+ files
+  - Updated bot handle from @MLIOCH_BOT to @DEVAST503SV
+  - Updated all Telegram group URLs to:
+    - Main group: https://t.me/+nRc3oRuMWLMxNzkx
+    - Channel: https://t.me/+GlywyMVHJbMzYzgx
+  - New anime-themed /start greeting with Iruma personality
 - **Bug Fix: Auto Registration** - Fixed user auto-registration to properly save users when they interact with the bot
+  - Added function_exists check to prevent duplicate function declaration
   - Moved require_once to correct position after database connection
   - Function now executes properly when userId and message are available
 - **Bug Fix: Fake Address Command** - Fixed /addr command error (removed undefined $nb variable)
