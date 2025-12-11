@@ -76,6 +76,8 @@ Tables: usuarios, prmiumtime, grupos, antispam, antispampremiun, gruoptime, bins
 ## Commands
 - `/start` - Welcome message
 - `/cmds` - Show all available commands with menu
+- `/myid` - Show your user ID, username, name and rank
+- `/info @username` or `/info 123456789` - Search for a user's info
 - `/cc` - Random card generator
 - `/gen` - Generate cards
 - `/bin` - BIN lookup
@@ -90,6 +92,18 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Extra Whitespace** - Fixed command parser to handle multiple spaces in messages
+  - Added `preg_replace('/\s+/', ' ', trim($text))` to normalize whitespace
+- **Bug Fix: Gateway Empty Response** - Fixed /br, /ali, /inu commands with empty status/response
+  - Added null coalescing operators and json_decode validation
+  - Added fallback values when gateway doesn't respond
+- **User ID Memory System** - Improved auto_register.php
+  - Now updates username/name when user changes them
+  - Added `getUserInfo()` function to get user details with premium status
+  - Added `findUserByUsername()` function to search users by @username
+- **New Commands: /myid and /info** - Users can now see their ID and search for others
+  - `/myid` - Shows user ID, username, name, rank and premium expiration
+  - `/info @username` or `/info 123456789` - Search for any registered user
 - **Bug Fix: NKS Gateway Response** - Fixed empty status/response in Gateway/Free/nks.php
   - Added default values for $status and $response
   - Improved response parsing with multiple fallback fields
