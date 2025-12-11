@@ -105,6 +105,43 @@ if ($webhookResult) {
     echo "   Ejecuta setup_webhook.php manualmente cuando el servidor esté listo\n";
 }
 
+echo "\n6. Cargando usuarios premium y free...\n";
+$premiumCount = 0;
+$freeCount = 0;
+$expiredCount = 0;
+
+$currentTime = time();
+$premiumResult = @pg_query($conn, "SELECT userid, timedate FROM prmiumtime");
+if ($premiumResult) {
+    while ($row = pg_fetch_assoc($premiumResult)) {
+        $timedate = (int)$row['timedate'];
+        if ($timedate > $currentTime) {
+            $premiumCount++;
+        } else {
+            $expiredCount++;
+        }
+    }
+}
+echo "   - Usuarios Premium activos: $premiumCount\n";
+if ($expiredCount > 0) {
+    echo "   - Usuarios Premium expirados: $expiredCount\n";
+}
+
+$freeResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM userpublic");
+if ($freeResult) {
+    $row = pg_fetch_assoc($freeResult);
+    $freeCount = $row['cnt'] ?? 0;
+}
+echo "   - Usuarios Free registrados: $freeCount\n";
+
+$adminResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM admin");
+$adminCount = 0;
+if ($adminResult) {
+    $row = pg_fetch_assoc($adminResult);
+    $adminCount = $row['cnt'] ?? 0;
+}
+echo "   - Administradores: $adminCount\n";
+
 echo "\n=== Configuración completada ===\n";
 echo "El bot está listo para funcionar.\n";
 ?>

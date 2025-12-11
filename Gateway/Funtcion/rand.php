@@ -15,50 +15,28 @@ if (empty($Comu)){
     
 
 $countryCodes = [
-    'ar', // Argentina
     'au', // Australia
-    'bd', // Bangladesh
-    'be', // Belgium
     'br', // Brazil
     'ca', // Canada
-    'cn', // China
-    'cz', // Czech Republic
-    'fr', // France
+    'ch', // Switzerland
     'de', // Germany
-    'gr', // Greece
-    'hu', // Hungary
-    'in', // India
-    'id', // Indonesia
-    'ir', // Iran
-    'it', // Italy
-    'jp', // Japan
-    'my', // Malaysia
-    'mx', // Mexico
-    'np', // Nepal
-    'nl', // Netherlands
-    'ng', // Nigeria
-    'pe', // Peru
-    'ph', // Philippines
-    'pl', // Poland
-    'pt', // Portugal
-    'ro', // Romania
-    'ru', // Russia
-    'sa', // Saudi Arabia
-    'sg', // Singapore
-    'za', // South Africa
-    'kr', // South Korea
+    'dk', // Denmark
     'es', // Spain
-    'se', // Sweden
-    'th', // Thailand
+    'fi', // Finland
+    'fr', // France
+    'gb', // United Kingdom
+    'ie', // Ireland
+    'in', // India
+    'ir', // Iran
+    'mx', // Mexico
+    'nl', // Netherlands
+    'no', // Norway
+    'nz', // New Zealand
+    'rs', // Serbia
     'tr', // Turkey
-    'ug', // Uganda
     'ua', // Ukraine
-    'uk', // United Kingdom
     'us', // United States
-    'vn'  // Vietnam
 ];
-
-$randomUserNats = ['au', 'br', 'ca', 'ch', 'de', 'dk', 'es', 'fi', 'fr', 'gb', 'ie', 'in', 'ir', 'mx', 'nl', 'no', 'nz', 'rs', 'tr', 'ua', 'us'];
     
 if (strlen($Comu) > 2 || !in_array($Comu, $countryCodes)) {
         $validCountries = implode(', ', $countryCodes);
@@ -66,8 +44,7 @@ if (strlen($Comu) > 2 || !in_array($Comu, $countryCodes)) {
         exit();
 }
 
-$nat = in_array($Comu, $randomUserNats) ? $Comu : 'us';
-if ($Comu == 'uk') $nat = 'gb';
+$nat = $Comu;
 
 $client = new Client([
     'verify' => false,

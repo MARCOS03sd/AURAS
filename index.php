@@ -1574,29 +1574,108 @@ function Exyrad($cc, $max_extra = 500){
   $extra = array();
   $value = 0;
   $extraFile = __DIR__ . "/extra.txt";
-  if (!file_exists($extraFile)) {
-    return "";
-  }
-  $archibo = @fopen($extraFile, "r");
-  if (!$archibo) {
-    return "";
-  }
-  while(!feof($archibo)){
-    $Oksio = fgets($archibo);
-    if (empty(trim($Oksio)) || strpos($Oksio, '#') === 0) {
-      continue;
+  
+  if (file_exists($extraFile)) {
+    $archibo = @fopen($extraFile, "r");
+    if ($archibo) {
+      while(!feof($archibo)){
+        $Oksio = fgets($archibo);
+        if (empty(trim($Oksio)) || strpos($Oksio, '#') === 0) {
+          continue;
+        }
+        $binExtra = substr($Oksio, 0, 6);
+        if($binExtra == $bin) {
+          $extra[$value] = $Oksio;
+          $value = $value + 1;   
+        }
+        if ($max_extra > 0 && $value >= $max_extra) {
+          break;
+        }
+      }
+      fclose($archibo);
     }
-    $binExtra = substr($Oksio, 0, 6);
-    if($binExtra == $bin) {
-      $extra[$value] = $Oksio;
-      $value = $value + 1;   
-    }
-    if ($max_extra > 0 && $value >= $max_extra) {
-      break;
+  }
+  
+  if (empty($extra)) {
+    $generatedExtras = generateExtrasFromBin($bin, min($max_extra, 10));
+    if (!empty($generatedExtras)) {
+      return implode("\n", $generatedExtras);
     }
   }
-  fclose($archibo);
+  
   return implode("", $extra);       
+}
+
+function generateExtrasFromBin($bin, $count = 10) {
+  $extras = array();
+  
+  $brand = 'visa';
+  try {
+    if (function_exists('bininfo')) {
+      $binInfo = @bininfo($bin);
+      if (!empty($binInfo) && isset($binInfo['brand'])) {
+        $brand = strtolower($binInfo['brand']);
+      }
+    }
+  } catch (Exception $e) {
+    $brand = 'visa';
+  }
+  
+  $firstDigit = substr($bin, 0, 1);
+  if ($firstDigit == '3') {
+    $brand = 'amex';
+  } elseif ($firstDigit == '5') {
+    $brand = 'mastercard';
+  } elseif ($firstDigit == '6') {
+    $brand = 'discover';
+  }
+  
+  for ($i = 0; $i < $count; $i++) {
+    $cardNumber = $bin;
+    
+    if ($brand == 'amex' || $brand == 'american express') {
+      $remaining = 15 - strlen($bin);
+      for ($j = 0; $j < $remaining - 1; $j++) {
+        $cardNumber .= rand(0, 9);
+      }
+    } else {
+      $remaining = 16 - strlen($bin);
+      for ($j = 0; $j < $remaining - 1; $j++) {
+        $cardNumber .= rand(0, 9);
+      }
+    }
+    
+    $cardNumber .= calculateLuhnCheckDigit($cardNumber);
+    
+    $month = str_pad(rand(1, 12), 2, '0', STR_PAD_LEFT);
+    $year = rand(25, 29);
+    $cvv = ($brand == 'amex' || $brand == 'american express') ? 
+           str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT) : 
+           str_pad(rand(0, 999), 3, '0', STR_PAD_LEFT);
+    
+    $extras[] = "$cardNumber|$month|$year|$cvv";
+  }
+  
+  return $extras;
+}
+
+function calculateLuhnCheckDigit($number) {
+  $sum = 0;
+  $length = strlen($number);
+  $parity = $length % 2;
+  
+  for ($i = 0; $i < $length; $i++) {
+    $digit = (int)$number[$i];
+    if ($i % 2 == $parity) {
+      $digit *= 2;
+      if ($digit > 9) {
+        $digit -= 9;
+      }
+    }
+    $sum += $digit;
+  }
+  
+  return (10 - ($sum % 10)) % 10;
 }
 
 
