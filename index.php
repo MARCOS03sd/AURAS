@@ -3791,7 +3791,7 @@ return sprintf('%04X%04X-%04X-%04X-%04X-%04X%04X%04X%04X%04X', mt_rand(0, 65535)
 }
 // sendMessage($chatId,$keyboard,$rand);
 function edit_message($chatId,$message_id,$keyboard,$message) {
-   $url = $GLOBALS[website]."/editMessageText?chat_id=".$chatId."&text=".$message."&message_id=".$message_id."&parse_mode=HTML";
+   $url = $GLOBALS['website']."/editMessageText?chat_id=".$chatId."&text=".$message."&message_id=".$message_id."&parse_mode=HTML";
         file_get_contents($url);
 }
 function editMessage ($chatId, $message,$message_id,$keywords){
