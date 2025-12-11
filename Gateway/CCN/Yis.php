@@ -6,7 +6,7 @@ $NameGater ='Yiris';
 $gateway = '/ys :'.$NameGater;
 Contador($gateway);
     global $Mi_Id;
-    if($userId == $Mi_Id){
+    if(isOwner($userId)){
         goto a;
     }
 is_gateroff($NameGater); //off Gater

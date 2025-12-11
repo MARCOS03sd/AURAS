@@ -1926,7 +1926,7 @@ function griuppremi($bin){
 function getUserRank($userId, $chatId, $Mi_Id) {
     $nui = infouser($userId);
     $Rank = $nui['apodo'];
-    if ($userId == $Mi_Id) {
+    if (isOwner($userId)) {
         $Rank = "Owner";
     } elseif (verifiAdmin($userId)) {
         $Rank = "Admin";

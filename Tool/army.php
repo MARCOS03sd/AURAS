@@ -92,7 +92,7 @@ $country = $res['country'] ?? 'Unknown';
 $emoji = $res['Emoji'] ?? '🏳️';
 if($userId == veritimepremium($userId)){
     goto j;
-    if($userId == $Mi_Id){
+    if(isOwner($userId)){
         goto j;
         }}
 if($scheme == 'PREPAID'){

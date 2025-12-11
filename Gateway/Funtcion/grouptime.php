@@ -84,13 +84,13 @@ bot('sendMessage', [
     $expiredTime = seg2tiempo($groupStatus - time());
 
     $defaultRank = 'Free user';
-    if ($gId == $Mi_Id) {
+    if (isOwner($userId)) {
         $defaultRank = 'Owner';
-    } elseif ($userId == verifiAdmin($userId)) {
+    } elseif (verifiAdmin($userId)) {
         $defaultRank = 'Admin';
-    } elseif ($userId == verifiPremium($userId) || $userId == veritimepremium($userId)) {
+    } elseif (verifiPremium($userId) || veritimepremium($userId)) {
         $defaultRank = 'Premium';
-    } elseif ($chatId == griuppremi($chatId)) {
+    } elseif (griuppremi($chatId)) {
         $defaultRank = 'Free User';
     }
     $GLOBALS['Rank'] = $defaultRank;

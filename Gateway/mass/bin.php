@@ -40,19 +40,19 @@ if ($userId != $Mi_Id ){
     
     $nui = infouser($userId);
     $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
+if(isOwner($userId)){
     $Rank = "Owner";
     $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
+}elseif(verifiAdmin($userId)){
     $Rank ="Admin";
     $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
+}elseif(veritimepremium($userId)){
    $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
+}elseif(verifiCharAdmin($chatId)){
     $Rank = "Free User";
     $GLOBALS['Rank'] = $Rank;
 }
-elseif($userId == verifiUser($userId)){
+elseif(verifiUser($userId)){
     $Rank ="Free user";
     $GLOBALS['Rank'] =$Rank;
 }

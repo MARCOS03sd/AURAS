@@ -7,25 +7,25 @@ deleteprm($userId);
 is_bin_ban_userbot();
 
 
-if($gId == $Mi_Id){
-	$Rank = "Owner";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-	$Rank ="Admin";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiPremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($chatId == verifiCharAdmin($chatId)){
-	$Rank = "Free User";
-	$GLOBALS['Rank'] = $Rank;
+if(isOwner($userId)){
+        $Rank = "Owner";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiAdmin($userId)){
+        $Rank ="Admin";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiPremium($userId)){
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(veritimepremium($userId)){
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiCharAdmin($chatId)){
+        $Rank = "Free User";
+        $GLOBALS['Rank'] = $Rank;
 }
-elseif($userId == verifiUser($userId)){
-	$Rank ="Free user";
-	$GLOBALS['Rank'] =$Rank;
+elseif(verifiUser($userId)){
+        $Rank ="Free user";
+        $GLOBALS['Rank'] =$Rank;
 }
 
 
@@ -52,7 +52,7 @@ $cvv2 = $card[3];
 
 if(empty($input)){
     reply_to($chatId, $message_id,$keyboard,'<b>Gen Card%0AFormat:<code>/gen cc|m|y|cvv</code></b>');
-		die();
+                die();
     die();
 };
 
@@ -67,21 +67,21 @@ $cc = substr($cc, 0,12);
 };
 
 $messageidtoedit1 = bot('sendMessage', [
-		'chat_id' =>$chatId,
-	'reply_to_message_id'=>$message_id,
-	'parse_mode'=>'HTML',
-		'text' =>"<code>Wait the Cc are being Generated</code>"
-	]);
+                'chat_id' =>$chatId,
+        'reply_to_message_id'=>$message_id,
+        'parse_mode'=>'HTML',
+                'text' =>"<code>Wait the Cc are being Generated</code>"
+        ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
 $chem = substr($card[0], 0, 1);
 $vaut = array(1,2,7,8,9,0);
 if (in_array($chem, $vaut)) { 
     bot('editMessageText',[
-		'chat_id'=>$chatId,
-		'message_id'=>$messageidtoedit,
-		'text'=>"<b>Este bot solo soporta Amex, Visa, MasterCard y Discover.</b>",
-		'parse_mode'=>'html',
-		]);
+                'chat_id'=>$chatId,
+                'message_id'=>$messageidtoedit,
+                'text'=>"<b>Este bot solo soporta Amex, Visa, MasterCard y Discover.</b>",
+                'parse_mode'=>'html',
+                ]);
     exit();
   }
 
@@ -114,16 +114,16 @@ if(empty($input)){
             'text'=>"<b>Formato /gen <code>5463627xxx </code></b>",
 'parse_mode'=>'html',
 ]);
-	exit();
+        exit();
 };
 if($mon > 12 || $mon < 1){
-	   bot('editMessageText',[
+           bot('editMessageText',[
             'chat_id'=>$chatId,
             'message_id'=>$messageidtoedit,
             'text'=>"<b>The month entered is invalid</b>",
 'parse_mode'=>'html',
 ]);
-	return;
+        return;
 };
 
 if($year2 > 2060 || $year2 < 2024){
@@ -133,12 +133,12 @@ if($year2 > 2060 || $year2 < 2024){
             'text'=>"<b>The year entered is incorrect</b>",
 'parse_mode'=>'html',
 ]);       
-	return;
+        return;
 };
 a:
 
 $card = CreditCardGenerator::generateCC($cc, $mon, $year2, $cvv2, 10);
-		        if(empty($mon)){
+                        if(empty($mon)){
         $mon = 'rnd';
         }
         if(empty($year2)){
@@ -147,11 +147,11 @@ $card = CreditCardGenerator::generateCC($cc, $mon, $year2, $cvv2, 10);
         if(empty($cvv2)){
         $cvv2 = 'rnd';
         }
-		$cco = str_pad($cc,  16, "x"); 
-		$tiempo_final = microtime(true);
-		$tiempo = $tiempo_final - $tiempo_inicial;
-		$tiempo = substr($tiempo, 0, 4);
-		bot('editMessageText',[
+                $cco = str_pad($cc,  16, "x"); 
+                $tiempo_final = microtime(true);
+                $tiempo = $tiempo_final - $tiempo_inicial;
+                $tiempo = substr($tiempo, 0, 4);
+                bot('editMessageText',[
             'chat_id'=>$chatId,
             'message_id'=>$messageidtoedit,
             'text'=>"<b>-🪁Info Bin : <code>$cc3 - $brand - $cardd - $type | $bank </code>[$emoji]
@@ -162,9 +162,9 @@ $card
 <b>Time :</b> <code>$tiempo s</code></b>",
 'parse_mode'=>'html',
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-	[['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
-	['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
-	],'resize_keyboard'=>true])
+        [['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
+        ['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
+        ],'resize_keyboard'=>true])
 ]);       
 die();
 }
@@ -172,12 +172,12 @@ die();
 //---------------------------------------------------
 
 if ($cdata2 == "gen2"){
-	$tiempo_inicial = microtime(true);
-	if ($queryOriginId != $queryUserId) {
+        $tiempo_inicial = microtime(true);
+        if ($queryOriginId != $queryUserId) {
         $response = "Access denied Generate your own Button🚫";
         answerCallbackQuery($queryId, $response, true);
         exit;
-	}
+        }
 $messq = $update["callback_query"]["message"]["reply_to_message"]["text"];
 $lista = substr($messq, 1);
 $input = preg_replace("/\W/", " ", $lista);
@@ -219,9 +219,9 @@ $card = CreditCardGenerator::generateCC($cc, $mon, $anoo, $cvv2, 5);
 
 $cco = str_pad($cc,  16, "x"); 
 $tiempo_final = microtime(true);
-		$tiempo = $tiempo_final - $tiempo_inicial;
-		$tiempo = substr($tiempo, 0, 4);
-		 if(empty($mon)){
+                $tiempo = $tiempo_final - $tiempo_inicial;
+                $tiempo = substr($tiempo, 0, 4);
+                 if(empty($mon)){
         $mon = 'rnd';
         }
         if(empty($anoo)){
@@ -232,23 +232,23 @@ $tiempo_final = microtime(true);
         }
         $mon = ($mon);
         bot('editMessageText', [
-			'chat_id' => $cchatid2,
-    		'message_id' => $cmessage_id2,
-			'text' => "<b>-🪁Info Bin : <code>$cc3 - $brand - $cardd - $type | $bank </code>[$emoji]
+                        'chat_id' => $cchatid2,
+                'message_id' => $cmessage_id2,
+                        'text' => "<b>-🪁Info Bin : <code>$cc3 - $brand - $cardd - $type | $bank </code>[$emoji]
 <b>Formato :</b><code> $cco|$mon|$anoo|$cvv2|</code>
 ——————————————————
 <code>$card</code>
 ——————————————————
 <b>Time :</b> <code>$tiempo s</code></b>",
-			'parse_mode' => 'html',
-			'reply_to_message_id' => $cmessage_id2,
-			'reply_markup'=> json_encode(['inline_keyboard'=>[
-                       	[['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
-	['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
-	],'resize_keyboard'=>true])
+                        'parse_mode' => 'html',
+                        'reply_to_message_id' => $cmessage_id2,
+                        'reply_markup'=> json_encode(['inline_keyboard'=>[
+                        [['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
+        ['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
+        ],'resize_keyboard'=>true])
                     ]); 
-	}
-	
+        }
+        
 //-- Regen
 
 if($cdata2 == "hod"){
@@ -298,9 +298,9 @@ $card = CreditCardGenerator::generateCC($cc, $wio, $years, $cvv2, 10);
 
 $cco = str_pad($cc,  16, "x"); 
 $tiempo_final = microtime(true);
-		$tiempo = $tiempo_final - $tiempo_inicial;
-		$tiempo = substr($tiempo, 0, 4);
-		 if(empty($wio)){
+                $tiempo = $tiempo_final - $tiempo_inicial;
+                $tiempo = substr($tiempo, 0, 4);
+                 if(empty($wio)){
         $wio = 'rnd';
         };
         if(empty($years)){
@@ -310,21 +310,21 @@ $tiempo_final = microtime(true);
         $cvv2 = 'rnd';
         };
         bot('editMessageText', [
-			'chat_id' => $cchatid2,
-    		'message_id' => $cmessage_id2,
-			'text' => "<b>-🪁Info Bin : <code>$cc3 - $brand - $cardd - $type | $bank </code>[$emoji]
+                        'chat_id' => $cchatid2,
+                'message_id' => $cmessage_id2,
+                        'text' => "<b>-🪁Info Bin : <code>$cc3 - $brand - $cardd - $type | $bank </code>[$emoji]
 <b>Formato :</b><code> $cco|$wio|$years|$cvv2|</code>
 ——————————————————
 $card
 ——————————————————
 <b>Time :</b> <code>$tiempo s</code></b>",
-			'parse_mode' => 'html',
-			'reply_to_message_id' => $cmessage_id2,
-			'reply_markup'=> json_encode(['inline_keyboard'=>[
-                       	[['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
-	['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
-	],'resize_keyboard'=>true])
+                        'parse_mode' => 'html',
+                        'reply_to_message_id' => $cmessage_id2,
+                        'reply_markup'=> json_encode(['inline_keyboard'=>[
+                        [['text' => 'Generate Again!🎡', 'callback_data' => 'hod'],
+        ['text' => 'Generate Mass!⛽️', 'callback_data' => 'gen2']]
+        ],'resize_keyboard'=>true])
                     ]); 
-	}
-		
+        }
+                
 ?>

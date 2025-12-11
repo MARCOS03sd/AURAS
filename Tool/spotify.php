@@ -7,25 +7,25 @@ deleteprm($userId);
 is_bin_ban_userbot();
 
 
-if($gId == $Mi_Id){
-	$Rank = "Owner";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-	$Rank ="Admin";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiPremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
-}elseif($chatId == verifiCharAdmin($chatId)){
-	$Rank = "Free User";
-	$GLOBALS['Rank'] = $Rank;
+if(isOwner($userId)){
+        $Rank = "Owner";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiAdmin($userId)){
+        $Rank ="Admin";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiPremium($userId)){
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(veritimepremium($userId)){
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
+}elseif(verifiCharAdmin($chatId)){
+        $Rank = "Free User";
+        $GLOBALS['Rank'] = $Rank;
 }
-elseif($userId == verifiUser($userId)){
-	$Rank ="Free user";
-	$GLOBALS['Rank'] =$Rank;
+elseif(verifiUser($userId)){
+        $Rank ="Free user";
+        $GLOBALS['Rank'] =$Rank;
 }
 
 function generateSpotifyUserAgent() {
