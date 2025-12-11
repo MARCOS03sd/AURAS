@@ -120,8 +120,11 @@ function isCardExpired($expiryMonth, $expiryYear) {
 }
 
 function Textretries() {
-    global $cc, $mes, $ano, $cvv, $maxRetries,$tiempo_inicial, $NameGater, $country, $emoji, $type, $brand, $scheme, $bank, $tiempo, $userId, $username, $Rank;
+    global $cc, $mes, $ano, $cvv, $maxRetries,$tiempo_inicial, $NameGater, $country, $emoji, $type, $brand, $scheme, $bank, $tiempo, $userId, $username, $Rank, $firstname;
 
+$userRankInfo = getUserRankAndInfo($userId, $username, $firstname);
+$displayUsername = $userRankInfo['username'];
+$Rank = $userRankInfo['rank'];
 
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
@@ -140,7 +143,7 @@ Gateway ⤿ $NameGater
 ──────────────────────
 Time ⤿  $tiempo s
 @JRUMACHK_BOT
-Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
+Chk By ⤿ <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>";
     
 return $template;
 }
@@ -3640,36 +3643,66 @@ function veritimepremium($userID){
     return false;
 }
 
-function getUserRankAndInfo($userId, $telegramUsername = '') {
-    global $roles, $Mi_Id;
+function getUserRankAndInfo($userId, $telegramUsername = '', $telegramFirstname = '') {
+    global $roles, $Mi_Id, $firstname;
+    
+    $userFirstname = $telegramFirstname ?: $firstname ?: '';
     
     if (empty($userId)) {
-        return ['rank' => 'User', 'username' => $telegramUsername ?: 'User'];
+        $displayName = formatDisplayUsername($userFirstname, $telegramUsername);
+        return ['rank' => 'User', 'username' => $displayName ?: 'User'];
     }
     
+    $dbInfo = getDbUserInfo($userId);
+    $dbName = isset($dbInfo['name']) ? $dbInfo['name'] : '';
+    $dbUsername = isset($dbInfo['username']) ? $dbInfo['username'] : '';
+    $finalName = !empty($dbName) ? $dbName : $userFirstname;
+    $finalUsername = !empty($dbUsername) ? $dbUsername : $telegramUsername;
+    
     if ($userId == $Mi_Id) {
-        $dbUsername = getDbUsername($userId);
-        return ['rank' => 'Owner', 'username' => $dbUsername ?: $telegramUsername ?: 'Owner'];
+        $displayName = formatDisplayUsername($finalName, $finalUsername);
+        return ['rank' => 'Owner', 'username' => $displayName ?: 'Owner'];
     }
     
     if (verifiAdmin($userId)) {
-        $dbUsername = getDbUsername($userId);
-        return ['rank' => 'Admin', 'username' => $dbUsername ?: $telegramUsername ?: 'Admin'];
+        $displayName = formatDisplayUsername($finalName, $finalUsername);
+        return ['rank' => 'Admin', 'username' => $displayName ?: 'Admin'];
     }
     
     if (veritimepremium($userId)) {
         $userInfo = infouser($userId);
         $apodo = isset($userInfo['apodo']) && !empty($userInfo['apodo']) ? $userInfo['apodo'] : 'Premium';
-        $dbUsername = getDbUsername($userId);
-        return ['rank' => $apodo, 'username' => $dbUsername ?: $telegramUsername ?: 'Premium'];
+        $displayName = formatDisplayUsername($finalName, $finalUsername);
+        return ['rank' => $apodo, 'username' => $displayName ?: 'Premium'];
     }
     
     if (FreeUserRegister($userId)) {
-        $dbUsername = getDbUsername($userId);
-        return ['rank' => 'Free', 'username' => $dbUsername ?: $telegramUsername ?: 'User'];
+        $displayName = formatDisplayUsername($finalName, $finalUsername);
+        return ['rank' => 'Free', 'username' => $displayName ?: 'User'];
     }
     
-    return ['rank' => 'User', 'username' => $telegramUsername ?: 'User'];
+    $displayName = formatDisplayUsername($userFirstname, $telegramUsername);
+    return ['rank' => 'User', 'username' => $displayName ?: 'User'];
+}
+
+function formatDisplayUsername($name, $username) {
+    $name = trim($name ?? '');
+    $username = trim($username ?? '');
+    
+    if ($username === '@' || $username === '') {
+        $username = '';
+    } elseif (!empty($username) && substr($username, 0, 1) !== '@') {
+        $username = '@' . $username;
+    }
+    
+    if (!empty($name) && !empty($username)) {
+        return $name . ' ' . $username;
+    } elseif (!empty($name)) {
+        return $name;
+    } elseif (!empty($username)) {
+        return $username;
+    }
+    return '';
 }
 
 function getDbUsername($userId) {
@@ -3678,13 +3711,31 @@ function getDbUsername($userId) {
         return '';
     }
     $userId_escaped = pg_escape_string($roles, $userId);
-    $sql = "SELECT username FROM userpublic WHERE iduser='$userId_escaped' LIMIT 1";
+    $sql = "SELECT username, name FROM userpublic WHERE iduser='$userId_escaped' LIMIT 1";
     $result = @pg_query($roles, $sql);
     if ($result && pg_num_rows($result) > 0) {
         $row = pg_fetch_assoc($result);
         return $row['username'] ?? '';
     }
     return '';
+}
+
+function getDbUserInfo($userId) {
+    global $roles;
+    if (empty($userId) || !$roles) {
+        return ['username' => '', 'name' => ''];
+    }
+    $userId_escaped = pg_escape_string($roles, $userId);
+    $sql = "SELECT username, name FROM userpublic WHERE iduser='$userId_escaped' LIMIT 1";
+    $result = @pg_query($roles, $sql);
+    if ($result && pg_num_rows($result) > 0) {
+        $row = pg_fetch_assoc($result);
+        return [
+            'username' => $row['username'] ?? '',
+            'name' => $row['name'] ?? ''
+        ];
+    }
+    return ['username' => '', 'name' => ''];
 }
 
 function timepremi($bin){ 

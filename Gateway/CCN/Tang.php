@@ -377,7 +377,7 @@ curl_setopt($ch, CURLOPT_COOKIEJAR, $cookies);
 $curl = curl_exec($ch);
 $error = trim(getStr($curl, '<span class="message-icon icon-close"></span>', '</div>'));
 $error1 = trim(getStr($curl, '<span class="message-icon icon-close"></span>
-				', '</div>'));
+                                ', '</div>'));
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
 $tiempo = substr($tiempo, 0, 4);
@@ -433,7 +433,7 @@ Gateway ⤿ $NameGater
 ──────────────────────
 Time ⤿  $tiempo s
 @JRUMACHK_BOT
-Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>",
+Chk By ⤿ <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 

@@ -5,7 +5,7 @@ echo "   INICIANDO BOT DE TELEGRAM"
 echo "=========================================="
 
 echo ""
-echo "[1/4] Verificando configuracion..."
+echo "[1/5] Verificando configuracion..."
 
 if [ -z "$DATABASE_URL" ]; then
     echo "[WARN] DATABASE_URL no detectada, configurando desde PHP..."
@@ -13,7 +13,12 @@ fi
 
 echo "[OK] Configuracion verificada"
 echo ""
-echo "[2/5] Inicializando base de datos, auto-registro y webhook..."
+echo "[2/5] Creando directorio de datos..."
+mkdir -p data
+echo "[OK] Directorio data/ listo"
+
+echo ""
+echo "[3/5] Inicializando base de datos, auto-registro y webhook..."
 php setup_bot.php
 
 echo ""

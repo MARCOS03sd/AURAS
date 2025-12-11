@@ -158,7 +158,7 @@ Gateway ⤿ $NameGater
 ──────────────────────
 Time ⤿  $tiempo s | retries $retries
 @JRUMACHK_BOT
-Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>",
+Chk By ⤿ <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 

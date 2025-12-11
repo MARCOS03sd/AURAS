@@ -110,18 +110,30 @@ $premiumCount = 0;
 $freeCount = 0;
 $expiredCount = 0;
 $adminCount = 0;
+$keysCount = 0;
 
 $currentTime = time();
 
-// Cargar usuarios Premium activos
+$dataDir = __DIR__ . '/data';
+if (!is_dir($dataDir)) {
+    mkdir($dataDir, 0755, true);
+    echo "   - Directorio data/ creado\n";
+}
+
 $premiumResult = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime");
 $premiumUsers = [];
+$premiumData = [];
 if ($premiumResult) {
     while ($row = pg_fetch_assoc($premiumResult)) {
         $timedate = (int)$row['timedate'];
         if ($timedate > $currentTime) {
             $premiumCount++;
             $premiumUsers[] = $row['userid'];
+            $premiumData[] = [
+                'userid' => $row['userid'],
+                'apodo' => $row['apodo'] ?? '',
+                'expires' => date('Y-m-d H:i:s', $timedate)
+            ];
         } else {
             $expiredCount++;
         }
@@ -135,12 +147,17 @@ if ($premiumCount > 0) {
     echo "   - IDs Premium: " . implode(", ", array_slice($premiumUsers, 0, 5)) . ($premiumCount > 5 ? "..." : "") . "\n";
 }
 
-// Cargar usuarios Free
-$freeResult = @pg_query($conn, "SELECT iduser FROM userpublic");
+$freeResult = @pg_query($conn, "SELECT iduser, username, name FROM userpublic");
 $freeUsers = [];
+$userData = [];
 if ($freeResult) {
     while ($row = pg_fetch_assoc($freeResult)) {
         $freeUsers[] = $row['iduser'];
+        $userData[] = [
+            'id' => $row['iduser'],
+            'username' => $row['username'] ?? '',
+            'name' => $row['name'] ?? ''
+        ];
         $freeCount++;
     }
 }
@@ -149,7 +166,6 @@ if ($freeCount > 0) {
     echo "   - IDs Free: " . implode(", ", array_slice($freeUsers, 0, 5)) . ($freeCount > 5 ? "..." : "") . "\n";
 }
 
-// Cargar administradores
 $adminResult = @pg_query($conn, "SELECT userid FROM admin");
 $adminUsers = [];
 if ($adminResult) {
@@ -163,7 +179,23 @@ if ($adminCount > 0) {
     echo "   - IDs Admin: " . implode(", ", $adminUsers) . "\n";
 }
 
-// Guardar estado en archivo para referencia rapida
+$keysResult = @pg_query($conn, "SELECT key, plan, day, timedate FROM createkey");
+$keysData = [];
+if ($keysResult) {
+    while ($row = pg_fetch_assoc($keysResult)) {
+        $timedate = isset($row['timedate']) ? (int)$row['timedate'] : 0;
+        $keysData[] = [
+            'key' => $row['key'],
+            'plan' => $row['plan'] ?? '',
+            'day' => $row['day'] ?? '',
+            'timedate' => $row['timedate'] ?? '',
+            'expires' => $timedate > 0 ? date('Y-m-d H:i:s', $timedate) : 'N/A'
+        ];
+        $keysCount++;
+    }
+}
+echo "   - Keys registradas: $keysCount\n";
+
 $userState = [
     'last_load' => date('Y-m-d H:i:s'),
     'premium_count' => $premiumCount,
@@ -171,10 +203,23 @@ $userState = [
     'free_count' => $freeCount,
     'free_users' => $freeUsers,
     'admin_count' => $adminCount,
-    'admin_users' => $adminUsers
+    'admin_users' => $adminUsers,
+    'keys_count' => $keysCount
 ];
 file_put_contents(__DIR__ . '/user_state.json', json_encode($userState, JSON_PRETTY_PRINT));
 echo "   - Estado guardado en user_state.json\n";
+
+file_put_contents($dataDir . '/users.json', json_encode($userData, JSON_PRETTY_PRINT));
+echo "   - Usuarios guardados en data/users.json\n";
+
+file_put_contents($dataDir . '/premium.json', json_encode($premiumData, JSON_PRETTY_PRINT));
+echo "   - Premium guardados en data/premium.json\n";
+
+file_put_contents($dataDir . '/keys.json', json_encode($keysData, JSON_PRETTY_PRINT));
+echo "   - Keys guardadas en data/keys.json\n";
+
+file_put_contents($dataDir . '/admins.json', json_encode($adminUsers, JSON_PRETTY_PRINT));
+echo "   - Admins guardados en data/admins.json\n";
 
 echo "\n=== Configuración completada ===\n";
 echo "El bot está listo para funcionar.\n";
