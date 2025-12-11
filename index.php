@@ -3200,6 +3200,7 @@ function bannedbin($bin){
 $directorios = [
     'Gateway/',
     'Gateway/mass/',
+    'Gateway/CCN/',
     'Gateway/CCN CHARGED/',
     'Gateway/Funtcion/',
     'Gateway/Charged/',
