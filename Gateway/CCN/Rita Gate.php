@@ -78,12 +78,12 @@ is_Antispma($userId, $chatId, $messageId, $keyboard);
     
     
 $res = bininfo(substr($cc, 0,6));
-$type = $res['type'];
-$bank = $res['bank'];
-$brand = $res['brand'];
-$scheme = $res['level'];
-$country = $res['country'];
-$emoji = $res['Emoji'];
+$type = $res['type'] ?? 'Unknown';
+$bank = $res['bank'] ?? 'Unknown';
+$brand = $res['brand'] ?? 'Unknown';
+$scheme = $res['level'] ?? 'Unknown';
+$country = $res['country'] ?? 'Unknown';
+$emoji = $res['Emoji'] ?? '🏳️';
 
 if($scheme == 'PREPAID'){
 reply_to($chatId,$message_id,$keyboard,"<b>Bin PREPAID Banned</b>.");

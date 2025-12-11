@@ -88,12 +88,12 @@ if (in_array($chem, $vaut)) {
 $cc3 = substr($card[0], 0, 6);
 $res = bininfo($cc3);
 $bin1 = binnumber($cc3);
-$type = $res['type'];
-$bank = $res['bank'];
-$brand = $res['brand'];
-$scheme = $res['level'];
-$country = $res['country'];
-$emoji = $res['Emoji'];
+$type = $res['type'] ?? 'Unknown';
+$bank = $res['bank'] ?? 'Unknown';
+$brand = $res['brand'] ?? 'Unknown';
+$scheme = $res['level'] ?? 'Unknown';
+$country = $res['country'] ?? 'Unknown';
+$emoji = $res['Emoji'] ?? '🏳️';
 
 
 if(strlen($card[2]) == 0){

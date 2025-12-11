@@ -1969,7 +1969,7 @@ function deletegroup($userId)
 
 function editMessageCaption($cchatid2,$keyboard,$message,$message_id2) {
        
-    $url = $GLOBALS[website]."/editMessageCaption?chat_id=".$cchatid2."&caption=".$message."&reply_to_message_id=".$message_id2."&parse_mode=HTML";
+    $url = $GLOBALS['website']."/editMessageCaption?chat_id=".$cchatid2."&caption=".$message."&reply_to_message_id=".$message_id2."&parse_mode=HTML";
     file_get_contents($url);
    
 }
@@ -3756,43 +3756,43 @@ function reply_to($chatId,$message_id,$keyboard,$message) {
                 $idioma_cambiar = 'en';
             }
         $message = traducir($message,$idioma_cambiar);
-        $url = $GLOBALS[website]."/sendMessage?chat_id=".$chatId."&text=".$message."&reply_to_message_id=".$message_id."&parse_mode=HTML&reply_markup=".$keyboard."";
+        $url = $GLOBALS['website']."/sendMessage?chat_id=".$chatId."&text=".$message."&reply_to_message_id=".$message_id."&parse_mode=HTML&reply_markup=".$keyboard."";
         return file_get_contents($url);
 }
           
 
 function sendMessage($chatId,$keyboard,$message) {
         
-        $url = $GLOBALS[website]."/sendMessage?chat_id=".$chatId."&text=".$message."&reply_to_message_id=".$message_id."&parse_mode=HTML";
+        $url = $GLOBALS['website']."/sendMessage?chat_id=".$chatId."&text=".$message."&reply_to_message_id=".$message_id."&parse_mode=HTML";
         file_get_contents($url);
        
 }
 function sendMessage2($chatId,$keyboard,$message,$message_id) {
        
-    $url = $GLOBALS[website]."/sendMessage?chat_id=".$chatId."&text=".$message."&message_id=".$message_id."&parse_mode=HTML&reply_markup=".$keyboard."";
+    $url = $GLOBALS['website']."/sendMessage?chat_id=".$chatId."&text=".$message."&message_id=".$message_id."&parse_mode=HTML&reply_markup=".$keyboard."";
     file_get_contents($url);
    
 }
 function editMessageTex($cchatid2,$keyboard,$message,$message_id2) {
         
-    $url = $GLOBALS[website]."/editMessageText?chat_id=".$cchatid2."&text=".$message."&reply_to_message_id=".$message_id2."&parse_mode=HTML";
+    $url = $GLOBALS['website']."/editMessageText?chat_id=".$cchatid2."&text=".$message."&reply_to_message_id=".$message_id2."&parse_mode=HTML";
     file_get_contents($url);
    
 }
 function answerCallbackQuery($queryid, $text, $show) {
      
-    $url = $GLOBALS[website] . '/answerCallbackQuery?callback_query_id=' . $queryid . '&text=' . $text . '&show_alert=' . $show;
+    $url = $GLOBALS['website'] . '/answerCallbackQuery?callback_query_id=' . $queryid . '&text=' . $text . '&show_alert=' . $show;
     file_get_contents($url);
 }
 
 function sendVoice ($chatId,$original) {
        
-        $url = $GLOBALS[website]."/sendVoice?chat_id=".$chatId."&voice=".$original."";
+        $url = $GLOBALS['website']."/sendVoice?chat_id=".$chatId."&voice=".$original."";
         file_get_contents($url);
 }
 function deleteM ($chatId,$message_id) {
        
-        $url = $GLOBALS[website]."/deleteMessage?chat_id=".$chatId."&message_id=".$message_id."";
+        $url = $GLOBALS['website']."/deleteMessage?chat_id=".$chatId."&message_id=".$message_id."";
         file_get_contents($url);
 }
 function string_between_two_string($str, $starting_word, $ending_word){

@@ -36,7 +36,7 @@ if ($userId != $Mi_Id ){
     $bd = $res['brand'];
     $sh = $res['level'];
     $ct = $res['country'];
-    $emoji = $res['Emoji'];
+    $emoji = $res['Emoji'] ?? '🏳️';
     
     $nui = infouser($userId);
     $Rank = $nui['apodo'];
