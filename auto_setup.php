@@ -1,6 +1,17 @@
 <?php
+require_once __DIR__ . '/config.php';
+
 function autoConfigureWebhook() {
     $botToken = getenv('TELEGRAM_BOT_TOKEN');
+    
+    if (empty($botToken)) {
+        $botToken = getBotToken();
+    }
+    
+    if (empty($botToken)) {
+        error_log("Webhook auto-config: TELEGRAM_BOT_TOKEN is not set in environment variables");
+        return false;
+    }
     
     $domain = getenv('REPLIT_DEV_DOMAIN');
     if (empty($domain)) {

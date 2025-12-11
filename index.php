@@ -39,7 +39,6 @@ if (!headers_sent()) {
 require __DIR__ . "/MultiHilos/CardProcessor.php";
 require __DIR__ . "/Encryptions/Encryptions_Adyen.php";
 require __DIR__ . '/Telegram.php';
-require __DIR__ . '/MysqliDb.php';
 require __DIR__ . '/n9va.php';
 require __DIR__ . '/CurlX.php';
 require __DIR__ . '/userAgent.php';
@@ -144,17 +143,6 @@ Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
 return $template;
 }
 
-// Inicializar conexión MySQL externa para $db
-try {
-    $mysql_host = getenv('DB_HOST') ?: 'localhost';
-    $mysql_user = getenv('DB_USERNAME') ?: 'root';
-    $mysql_pass = getenv('DB_PASSWORD') ?: '';
-    $mysql_name = getenv('DB_NAME') ?: 'database';
-    $db = new MysqliDb($mysql_host, $mysql_user, $mysql_pass, $mysql_name);
-} catch (Exception $e) {
-    $db = null;
-    error_log("Error MySQL: " . $e->getMessage());
-}
 
 $telegram = new Telegram(getenv('TELEGRAM_BOT_TOKEN') ?: '');
 
@@ -1534,13 +1522,16 @@ function is_duro(){
         }
 #-----------------------------------------------------------------------------#
 function is_credits(){
-    global $userId; global $db; global $message_id; global $chatId;
+    global $userId; global $roles; global $message_id; global $chatId;
     echo "Procesando... 1 Filtro";
-    $db->where ("userdid", $userId);
-    $count = $db->getValue ("creditos", "count(*)");
-    $db->where ("userdid", $userId);
-    $user = $db->getOne ("creditos");
-    $cred_count = $user["creditos"];
+    $userId_escaped = pg_escape_string($roles, $userId);
+    $result = @pg_query($roles, "SELECT creditos FROM creditos WHERE userdid='$userId_escaped' LIMIT 1");
+    $count = $result ? pg_num_rows($result) : 0;
+    $cred_count = 0;
+    if ($result && $count > 0) {
+        $user = pg_fetch_assoc($result);
+        $cred_count = $user["creditos"] ?? 0;
+    }
     if ($cred_count <= 5 || $count == 0) {
         echo "No tiene Creditos Suficientes";
         bot('sendMessage', [
@@ -1695,21 +1686,21 @@ function logsummary($summary){
 }
 
 Function deltecred($id){
-    global $db;
+    global $roles;
     echo "Procesando... 1";
-    $db->where ("userdid", $id);
-    $count = $db->getValue ("creditos", "count(*)");
+    $id_escaped = pg_escape_string($roles, $id);
+    $result = @pg_query($roles, "SELECT creditos FROM creditos WHERE userdid='$id_escaped' LIMIT 1");
+    $count = $result ? pg_num_rows($result) : 0;
     if ($count == 0) {
         echo "Does not exist db";
         return;
     }
     echo "Procesando... 2";
-    $db->where ("userdid", $id);
-    $user = $db->getOne ("creditos");
-    $cred_count = $user["creditos"];
+    $user = pg_fetch_assoc($result);
+    $cred_count = $user["creditos"] ?? 0;
     if ($cred_count <= 0){
-        $db->where('userdid', $id);
-        if($db->delete('creditos')) echo 'successfully deleted';
+        @pg_query($roles, "DELETE FROM creditos WHERE userdid='$id_escaped'");
+        echo 'successfully deleted';
     }else{
         echo "Aun Tiene Suficiente Creditos $cred_count";  
     }
@@ -1845,20 +1836,32 @@ function Gater($Gaterr){
 }
 
 function is_gateroff($input) {
-global $message_id,$chatId,$db;
-    $db->where("name", $input);
-    $gate = $db->getOne("gater_status");
-    $reason = $gate['reason'];
-    $date = $gate['date'];
-    $status = $gate['status'];
-    if($status == "OFF") { // función Gater no definida
+global $message_id,$chatId,$roles;
+    $input_escaped = pg_escape_string($roles, $input);
+    $result = @pg_query($roles, "SELECT status, razon, date FROM gateroff WHERE gater='$input_escaped' LIMIT 1");
+    if ($result && pg_num_rows($result) > 0) {
+        $gate = pg_fetch_assoc($result);
+        $reason = $gate['razon'] ?? '';
+        $date = $gate['date'] ?? '';
+        $status = $gate['status'] ?? 'ONLINE';
+    } else {
+        $result2 = @pg_query($roles, "SELECT status FROM gater_status WHERE gateway='$input_escaped' LIMIT 1");
+        if ($result2 && pg_num_rows($result2) > 0) {
+            $gate = pg_fetch_assoc($result2);
+            $status = $gate['status'] ?? 'ONLINE';
+        } else {
+            $status = 'ONLINE';
+        }
+        $reason = '';
+        $date = '';
+    }
+    if(strtoupper($status) == "OFF") {
         bot('sendMessage', [
       'chat_id' => $chatId,
       'reply_to_message_id' => $message_id,
       'parse_mode' => 'HTML',
       'text' => "<b>Gateway $input ️\nCommand Inactive Since:<code> $date </code>\nComment: $reason</b>"
     ]);
-    $db->disconnect();
     die();
         
     } 
@@ -2752,11 +2755,9 @@ if ($cdata2 == "es"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$data = Array (
-        "Idioma" => $CALL_TEXT_DATA,
-    );
-$db->where("userid", $queryUserId);
-$db->update ('prmiumtime', $data);
+$userId_escaped = pg_escape_string($roles, $queryUserId);
+$idioma_escaped = pg_escape_string($roles, $CALL_TEXT_DATA);
+@pg_query($roles, "UPDATE prmiumtime SET idioma='$idioma_escaped' WHERE userid='$userId_escaped'");
 $text = "Your language preference has been updated to: " . $CALL_TEXT_DATA;
 answerCallbackQuery($queryId, $text, true);
 }
@@ -2768,11 +2769,9 @@ if ($cdata2 == "en"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$data = Array (
-        "Idioma" => $CALL_TEXT_DATA,
-    );
-$db->where("userid", $queryUserId);
-$db->update ('prmiumtime', $data);
+$userId_escaped = pg_escape_string($roles, $queryUserId);
+$idioma_escaped = pg_escape_string($roles, $CALL_TEXT_DATA);
+@pg_query($roles, "UPDATE prmiumtime SET idioma='$idioma_escaped' WHERE userid='$userId_escaped'");
 $text = "Your language preference has been updated to: " . $CALL_TEXT_DATA;
 answerCallbackQuery($queryId, $text, true);
 }
@@ -2784,11 +2783,9 @@ if ($cdata2 == "ru"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$data = Array (
-        "Idioma" => $CALL_TEXT_DATA,
-    );
-$db->where("userid", $queryUserId);
-$db->update ('prmiumtime', $data);
+$userId_escaped = pg_escape_string($roles, $queryUserId);
+$idioma_escaped = pg_escape_string($roles, $CALL_TEXT_DATA);
+@pg_query($roles, "UPDATE prmiumtime SET idioma='$idioma_escaped' WHERE userid='$userId_escaped'");
 $text = "Your language preference has been updated to: " . $CALL_TEXT_DATA;
 answerCallbackQuery($queryId, $text, true);
 }
@@ -2799,11 +2796,9 @@ if ($cdata2 == "pt"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$data = Array (
-        "Idioma" => $CALL_TEXT_DATA,
-    );
-$db->where("userid", $queryUserId);
-$db->update ('prmiumtime', $data);
+$userId_escaped = pg_escape_string($roles, $queryUserId);
+$idioma_escaped = pg_escape_string($roles, $CALL_TEXT_DATA);
+@pg_query($roles, "UPDATE prmiumtime SET idioma='$idioma_escaped' WHERE userid='$userId_escaped'");
 $text = "Your language preference has been updated to: " . $CALL_TEXT_DATA;
 answerCallbackQuery($queryId, $text, true);
 }
@@ -3409,21 +3404,18 @@ function sendaction($chatId, $action){
        }
        
 function deleteprm($id){
-    
-    
-    global $db,$username,$chatId,$r_username;;
+    global $roles,$username,$chatId,$r_username,$website,$message_id;
     echo "Procesando...";
-    $db->where ("userid", $id);
-    $count = $db->getValue ("prmiumtime", "count(*)");
+    $id_escaped = pg_escape_string($roles, $id);
+    $result = @pg_query($roles, "SELECT timedate FROM prmiumtime WHERE userid='$id_escaped' LIMIT 1");
+    $count = $result ? pg_num_rows($result) : 0;
     if ($count == 0) {
         echo "Does not exist db";
         return;
     }
-    $db->where ("userid", $id);
-    $user = $db->getOne ("prmiumtime");
+    $user = pg_fetch_assoc($result);
     if (time() > $user["timedate"]) {
     $timeElapsed = time() - $user["timedate"];
-
 
     $days = floor($timeElapsed / (60 * 60 * 24));
     $hours = floor(($timeElapsed % (60 * 60 * 24)) / (60 * 60));
@@ -3440,8 +3432,8 @@ function deleteprm($id){
         ]);
         
         file_get_contents("$website/kickChatMember?chat_id=-1001711130201&user_id=$id");
-        $db->where('userid', $id);
-        if($db->delete('prmiumtime')) echo 'successfully deleted';
+        @pg_query($roles, "DELETE FROM prmiumtime WHERE userid='$id_escaped'");
+        echo 'successfully deleted';
         if ($chatId == "-1001711130201") {
         bot('sendMessage', [
             'chat_id' => -1001711130201,

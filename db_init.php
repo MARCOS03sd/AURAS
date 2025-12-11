@@ -2,10 +2,12 @@
 require_once __DIR__ . '/config.php';
 
 function tablesExist($conn) {
-    $result = @pg_query($conn, "SELECT COUNT(*) as cnt FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('users', 'gater_status', 'contador')");
+    $requiredTables = ['users', 'gater_status', 'contador', 'createkey', 'ban', 'userpublic', 'creditos'];
+    $tableList = "'" . implode("','", $requiredTables) . "'";
+    $result = @pg_query($conn, "SELECT COUNT(*) as cnt FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ($tableList)");
     if ($result) {
         $row = pg_fetch_assoc($result);
-        return ($row['cnt'] >= 3);
+        return ($row['cnt'] >= count($requiredTables));
     }
     return false;
 }
@@ -104,7 +106,61 @@ function initializeDatabase() {
             bin VARCHAR(10) NOT NULL UNIQUE,
             brand VARCHAR(50),
             country VARCHAR(50),
-            bank VARCHAR(100)
+            bank VARCHAR(100),
+            emoji VARCHAR(20),
+            type VARCHAR(50),
+            level VARCHAR(50)
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS createkey (
+            id SERIAL PRIMARY KEY,
+            key VARCHAR(100) NOT NULL UNIQUE,
+            timedate BIGINT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS ban (
+            id SERIAL PRIMARY KEY,
+            iduser BIGINT NOT NULL UNIQUE,
+            reason TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS userpublic (
+            id SERIAL PRIMARY KEY,
+            iduser BIGINT NOT NULL UNIQUE,
+            username VARCHAR(100),
+            name VARCHAR(255),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS creditos (
+            id SERIAL PRIMARY KEY,
+            userdid BIGINT NOT NULL UNIQUE,
+            creditos INTEGER DEFAULT 0,
+            tiempo BIGINT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS userrita (
+            id SERIAL PRIMARY KEY,
+            useid BIGINT NOT NULL UNIQUE,
+            roles VARCHAR(50) DEFAULT 'user',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS gateroff (
+            id SERIAL PRIMARY KEY,
+            gater VARCHAR(100) NOT NULL UNIQUE,
+            razon TEXT,
+            date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )",
+        
+        "CREATE TABLE IF NOT EXISTS antispma_v2 (
+            id SERIAL PRIMARY KEY,
+            userd_id BIGINT NOT NULL UNIQUE,
+            last_chk BIGINT,
+            status VARCHAR(20) DEFAULT 'active'
         )"
     ];
     

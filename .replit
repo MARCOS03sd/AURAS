@@ -33,6 +33,7 @@ waitForPort = 5000
 
 [userenv.shared]
 TELEGRAM_OWNER_ID = "5466915332"
+TELEGRAM_BOT_TOKEN = "8392121956:AAG8Z4t9IFrq-cZy8kD_c8kzYySy1arA0Qg"
 
 [[ports]]
 localPort = 5000

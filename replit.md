@@ -97,9 +97,12 @@ Node.js dependencies (for encryption):
   - Tool/creditos.php - Credits management
   - Tool/register.php - User registration
   - Fucnew.php - Core functions
+  - index.php - All $db (MysqliDb) calls migrated to PostgreSQL
 - **Owner ID Centralization** - All commands use centralized $Mi_Id from config.php
-- **Token hardcoded** - Bot token stored directly in config.php as requested
-- Eliminated ALL external MySQL dependencies (mysql-arturo.alwaysdata.net, mysql-liam.alwaysdata.net)
+- **Token in Environment Variables** - Bot token stored securely in environment variables (TELEGRAM_BOT_TOKEN)
+- **New setup_bot.php script** - Automatic configuration script for database and webhook
+- **Additional tables added** - createkey, ban, userpublic, creditos, userrita, gateroff, antispma_v2
+- Eliminated ALL external MySQL dependencies and MysqliDb usage
 
 ## Notes
 - This is a Telegram bot webhook receiver
