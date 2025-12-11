@@ -4,15 +4,23 @@ ini_set("error_log", "./error_log.txt");
 
 //error_reporting(E_ALL);
 ignore_user_abort(true); // optional
-ob_end_clean();
-header("Connection: close\r\n");
-header("Content-Encoding: none\r\n");
-ob_start();
-echo 'Texto que verá el usuario';
-$size = ob_get_length();
-header("Content-Length: $size");
-ob_end_flush();
-flush();
+
+// Solo limpiar buffer si existe
+if (ob_get_level() > 0) {
+    ob_end_clean();
+}
+
+// Solo enviar headers si no se han enviado
+if (!headers_sent()) {
+    header("Connection: close\r\n");
+    header("Content-Encoding: none\r\n");
+    ob_start();
+    echo 'Texto que verá el usuario';
+    $size = ob_get_length();
+    header("Content-Length: $size");
+    ob_end_flush();
+    flush();
+}
 
 
 
@@ -129,43 +137,43 @@ require_once __DIR__ . '/config.php';
 $Mi_Id = getOwnerId();
 $botToken = getBotToken();
 $website = "https://api.telegram.org/bot".$botToken;
-$update = $telegram->getData();
-$cchatid2 = $update["callback_query"]["message"]["chat"]["id"];
-$callback_id = $update['callback_query']['id'];
-$messago =$update['callback_query']['message']['reply_to_message']['text'];
-$cmessage_id2 = $update["callback_query"]["message"]["message_id"];
-$cdata2 = $update["callback_query"]["data"];
-$idcallback_query = $update["callback_query"]["query_id"];
-$chatId = $update["message"]["chat"]["id"]; 
-$timestamp = $update['message']['date'];
-$chatusername = $update["message"]["chat"]["username"]; 
-$chatname = $update["message"]["chat"]["title"]; 
-$gId = $update["message"]["from"]["id"];
-$userId = $update["message"]["from"]["id"]; 
-$firstname = $update["message"]["from"]["first_name"]; 
-$username = $update["message"]["from"]["username"]; 
-$message = $update["message"]["text"]; 
-$new_chat_member = $update["message"]["new_chat_member"];
-$newusername = $update["message"]["new_chat_member"]["username"];
-$newgId = $update["message"]["new_chat_member"]["id"];
-$newfirstname = $update["message"]["new_chat_member"]["first_name"];
-$message_id = $update["message"]["message_id"]; 
-$r_id = $update["message"]["reply_to_message"];
-$r_userId = $update["message"]["reply_to_message"]["from"]["id"];  
-$r_firstname = $update["message"]["reply_to_message"]["from"]["first_name"];  
-$r_username = $update["message"]["reply_to_message"]["from"]["username"]; 
-$r_msg_id = $update["message"]["reply_to_message"]["message_id"]; 
-$r_msg = $update["message"]["reply_to_message"]["text"]; 
-$sender_chat = $update["message"]["sender_chat"]["type"]; 
-$query = $update["callback_query"];
-$CALL_TEXT_DATA = $query["data"];
-$queryId = $query["id"];
-$queryUserId = $query["from"]["id"];
-$queryName = $query["from"]["first_name"];
-$CALL_CHAT_MESSAGE_ID  = $query["message"]["message_id"];
-$CALL_CHAT_ID = $query["message"]["chat"]["id"];
-$queryOriginId = $query["message"]["reply_to_message"]["from"]["id"];
-$q_msg = $query["message"]["reply_to_message"]["text"];
+$update = $telegram->getData() ?? [];
+$cchatid2 = $update["callback_query"]["message"]["chat"]["id"] ?? null;
+$callback_id = $update['callback_query']['id'] ?? null;
+$messago = $update['callback_query']['message']['reply_to_message']['text'] ?? null;
+$cmessage_id2 = $update["callback_query"]["message"]["message_id"] ?? null;
+$cdata2 = $update["callback_query"]["data"] ?? null;
+$idcallback_query = $update["callback_query"]["query_id"] ?? null;
+$chatId = $update["message"]["chat"]["id"] ?? null; 
+$timestamp = $update['message']['date'] ?? null;
+$chatusername = $update["message"]["chat"]["username"] ?? null; 
+$chatname = $update["message"]["chat"]["title"] ?? null; 
+$gId = $update["message"]["from"]["id"] ?? null;
+$userId = $update["message"]["from"]["id"] ?? null; 
+$firstname = $update["message"]["from"]["first_name"] ?? null; 
+$username = $update["message"]["from"]["username"] ?? null; 
+$message = $update["message"]["text"] ?? null; 
+$new_chat_member = $update["message"]["new_chat_member"] ?? null;
+$newusername = $update["message"]["new_chat_member"]["username"] ?? null;
+$newgId = $update["message"]["new_chat_member"]["id"] ?? null;
+$newfirstname = $update["message"]["new_chat_member"]["first_name"] ?? null;
+$message_id = $update["message"]["message_id"] ?? null; 
+$r_id = $update["message"]["reply_to_message"] ?? null;
+$r_userId = $update["message"]["reply_to_message"]["from"]["id"] ?? null;  
+$r_firstname = $update["message"]["reply_to_message"]["from"]["first_name"] ?? null;  
+$r_username = $update["message"]["reply_to_message"]["from"]["username"] ?? null; 
+$r_msg_id = $update["message"]["reply_to_message"]["message_id"] ?? null; 
+$r_msg = $update["message"]["reply_to_message"]["text"] ?? null; 
+$sender_chat = $update["message"]["sender_chat"]["type"] ?? null; 
+$query = $update["callback_query"] ?? [];
+$CALL_TEXT_DATA = $query["data"] ?? null;
+$queryId = $query["id"] ?? null;
+$queryUserId = $query["from"]["id"] ?? null;
+$queryName = $query["from"]["first_name"] ?? null;
+$CALL_CHAT_MESSAGE_ID = $query["message"]["message_id"] ?? null;
+$CALL_CHAT_ID = $query["message"]["chat"]["id"] ?? null;
+$queryOriginId = $query["message"]["reply_to_message"]["from"]["id"] ?? null;
+$q_msg = $query["message"]["reply_to_message"]["text"] ?? null;
 
 
 //------------------------------- BD Class -------------------------------
