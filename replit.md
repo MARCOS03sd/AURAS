@@ -90,6 +90,22 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: NKS Gateway Response** - Fixed empty status/response in Gateway/Free/nks.php
+  - Added default values for $status and $response
+  - Improved response parsing with multiple fallback fields
+  - Added more response condition patterns (cvv_check, insufficient_funds, card_declined, etc.)
+- **Bug Fix: Country Command** - Updated Tool/country.php with correct country codes matching randomuser.me API
+  - List now shows only 21 countries supported by randomuser.me
+  - Matches exactly with /addr command supported countries
+- **Bug Fix: Extra Tools** - Fixed Exyrad() function to generate card extras when extra.txt is empty
+  - Added generateExtrasFromBin() function with Luhn algorithm
+  - Generates valid card numbers based on BIN
+- **User Loading on Startup** - Added step 6 in setup_bot.php to display user counts
+  - Shows active/expired premium users
+  - Shows free users count
+  - Shows admin count
+- **Updated /addr Command** - Restricted to randomuser.me supported countries only
+  - Removed unsupported countries that returned N/A data
 - **Branding Update: Iruma Theme** - Complete rebranding from "Rita" to "Iruma" (anime character theme)
   - All references to "Rita" changed to "IRUMA" or "Iruma" across 15+ files
   - Updated bot handle from @MLIOCH_BOT to @DEVAST503SV
