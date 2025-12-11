@@ -1799,7 +1799,10 @@ function editMessageCaption($cchatid2,$keyboard,$message,$message_id2) {
 function Gater($Gaterr){
     global $roles;
     $veripremium = "SELECT * FROM gateroff WHERE Gater='$Gaterr'";
-    $res = pg_query($roles, $veripremium);
+    $res = @pg_query($roles, $veripremium);
+    if ($res === false) {
+        return false;
+    }
     if (pg_num_rows($res) != 0) {
         return true;
     }else{
