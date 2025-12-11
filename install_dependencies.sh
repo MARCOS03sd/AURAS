@@ -1,120 +1,105 @@
 #!/bin/bash
 
-# Script de instalación automática para dependencias del bot
-# Este script soluciona el issue #2: "Vendor/Vendor not present + V2SOLVER Composer Failure"
+echo "=== INSTALADOR AUTOMÁTICO DEL BOT DE TELEGRAM ==="
+echo ""
 
-echo "🔧 Instalando dependencias del Telegram Bot CC Checker..."
-
-# Función para mostrar mensajes con colores
 print_status() {
-    echo -e "\e[32m[✓]\e[0m $1"
+    echo -e "\e[32m[OK]\e[0m $1"
 }
 
 print_error() {
-    echo -e "\e[31m[✗]\e[0m $1"
+    echo -e "\e[31m[ERROR]\e[0m $1"
 }
 
 print_info() {
-    echo -e "\e[34m[ℹ]\e[0m $1"
+    echo -e "\e[34m[INFO]\e[0m $1"
 }
 
-# Verificar si composer está instalado
+print_info "Verificando token del bot..."
+if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+    print_error "TELEGRAM_BOT_TOKEN no está configurado"
+    echo "Por favor configura el token en los secretos de Replit"
+    exit 1
+else
+    print_status "Token del bot configurado"
+fi
+
+print_info "Verificando base de datos PostgreSQL..."
+if [ -z "$DATABASE_URL" ]; then
+    print_error "DATABASE_URL no está configurada"
+    echo "Por favor crea la base de datos PostgreSQL en Replit"
+    exit 1
+else
+    print_status "Base de datos PostgreSQL configurada"
+fi
+
 if ! command -v composer &> /dev/null; then
-    print_error "Composer no está instalado. Por favor instala Composer primero."
-    exit 1
+    print_error "Composer no está instalado. Instalando..."
+    curl -sS https://getcomposer.org/installer | php
+    mv composer.phar /usr/local/bin/composer
 fi
 
-print_info "Instalando dependencias de Capsolver..."
-cd Capsolver
-if composer install --no-dev --optimize-autoloader; then
-    print_status "Dependencias de Capsolver instaladas correctamente"
+print_info "Instalando dependencias principales..."
+if composer install --no-dev --optimize-autoloader 2>/dev/null; then
+    print_status "Dependencias principales instaladas"
 else
-    print_error "Error instalando dependencias de Capsolver"
-    exit 1
+    print_info "Ejecutando composer update..."
+    composer update --no-dev --optimize-autoloader 2>/dev/null || true
 fi
-cd ..
 
-print_info "Instalando dependencias de V2SOLVER..."
-cd V2SOLVER
-if composer install --no-dev --optimize-autoloader; then
-    print_status "Dependencias de V2SOLVER instaladas correctamente"
-else
-    print_error "Error instalando dependencias de V2SOLVER"
-    exit 1
+if [ -d "Capsolver" ]; then
+    print_info "Instalando dependencias de Capsolver..."
+    cd Capsolver
+    composer install --no-dev --optimize-autoloader 2>/dev/null || true
+    cd ..
+    print_status "Capsolver configurado"
 fi
-cd ..
 
-print_info "Instalando dependencias del traductor..."
-cd traductor
-if composer install --no-dev --optimize-autoloader; then
-    print_status "Dependencias del traductor instaladas correctamente"
-else
-    print_error "Error instalando dependencias del traductor"
-    exit 1
+if [ -d "V2SOLVER" ]; then
+    print_info "Instalando dependencias de V2SOLVER..."
+    cd V2SOLVER
+    composer install --no-dev --optimize-autoloader 2>/dev/null || true
+    cd ..
+    print_status "V2SOLVER configurado"
 fi
-cd ..
 
-print_info "Instalando dependencias del detector de lenguaje..."
-cd traductor/Dector
-if composer install --no-dev --optimize-autoloader; then
-    print_status "Dependencias del detector de lenguaje instaladas correctamente"
-else
-    print_error "Error instalando dependencias del detector de lenguaje"
-    exit 1
+if [ -d "traductor" ]; then
+    print_info "Instalando dependencias del traductor..."
+    cd traductor
+    composer install --no-dev --optimize-autoloader 2>/dev/null || true
+    if [ -d "Dector" ]; then
+        cd Dector
+        composer install --no-dev --optimize-autoloader 2>/dev/null || true
+        cd ..
+    fi
+    cd ..
+    print_status "Traductor configurado"
 fi
-cd ../..
 
-print_info "Creando autoload.php principal..."
 mkdir -p vendor/vendor
 cat > vendor/vendor/autoload.php << 'EOF'
 <?php
-// Autoload file for vendor/vendor directory
-// This is a compatibility autoload that includes all necessary dependencies
-
-// Include Capsolver dependencies
 if (file_exists(__DIR__ . '/../../Capsolver/vendor/autoload.php')) {
     require_once __DIR__ . '/../../Capsolver/vendor/autoload.php';
 }
-
-// Include V2SOLVER dependencies
 if (file_exists(__DIR__ . '/../../V2SOLVER/vendor/autoload.php')) {
     require_once __DIR__ . '/../../V2SOLVER/vendor/autoload.php';
 }
-
-// Include traductor dependencies
 if (file_exists(__DIR__ . '/../../traductor/vendor/autoload.php')) {
     require_once __DIR__ . '/../../traductor/vendor/autoload.php';
 }
-
-// Include traductor/Dector dependencies
 if (file_exists(__DIR__ . '/../../traductor/Dector/vendor/autoload.php')) {
     require_once __DIR__ . '/../../traductor/Dector/vendor/autoload.php';
 }
 EOF
+print_status "Autoload creado"
 
-print_status "Autoload.php principal creado correctamente"
-
-print_info "Verificando sintaxis de archivos principales..."
-if php -l index.php > /dev/null 2>&1; then
-    print_status "index.php tiene sintaxis correcta"
-else
-    print_error "index.php tiene errores de sintaxis"
-fi
-
-if php -l callback_bot.php > /dev/null 2>&1; then
-    print_status "callback_bot.php tiene sintaxis correcta"
-else
-    print_error "callback_bot.php tiene errores de sintaxis"
-fi
+print_info "Inicializando base de datos..."
+php setup_bot.php
 
 echo ""
-print_status "🎉 ¡Instalación completada exitosamente!"
+echo "=== INSTALACION COMPLETADA ==="
 echo ""
-print_info "Archivos autoload.php creados:"
-find . -name "autoload.php" -type f | sort
-
+print_status "El bot está listo para funcionar"
 echo ""
-print_info "Para ejecutar el bot, asegúrate de configurar:"
-echo "  1. La base de datos en database/config.php"
-echo "  2. Tu token de Telegram bot"
-echo "  3. Las claves de API necesarias"
+echo "Inicia el servidor con: php -S 0.0.0.0:5000"

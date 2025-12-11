@@ -5,11 +5,11 @@ require_once __DIR__ . '/auto_setup.php';
 
 echo "=== Bot Setup Script ===\n\n";
 
-echo "1. Verificando configuración del token...\n";
+echo "1. Verificando configuracion del token...\n";
 $token = getBotToken();
-if (empty($token) || $token === 'YOUR_BOT_TOKEN_HERE') {
-    echo "   ERROR: Token no configurado en config.php\n";
-    exit(1);
+if (empty($token)) {
+    echo "   ADVERTENCIA: Token no configurado. Configura TELEGRAM_BOT_TOKEN en los secretos.\n";
+    echo "   La base de datos se creara de todas formas...\n";
 } else {
     echo "   Token configurado correctamente\n";
 }

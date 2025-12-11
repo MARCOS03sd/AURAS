@@ -31,6 +31,10 @@ A PHP Telegram bot designed for educational purposes. This bot interacts with us
 ## Running the Bot
 The bot runs as a PHP server via `php -S 0.0.0.0:5000`. It receives webhook updates from Telegram.
 
+## First Time Setup
+1. Run `./install_dependencies.sh` in the console to install everything automatically
+2. Or just start the server - the database and webhook configure automatically on first run
+
 ## Required Environment Variables
 Set these in Replit Secrets:
 - `TELEGRAM_BOT_TOKEN` - Bot token from @BotFather (REQUIRED)
