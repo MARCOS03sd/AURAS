@@ -46,6 +46,9 @@ if(strpos($message, '!register') === 0 or strpos($message, '/register') === 0 or
     $sql = "INSERT INTO userpublic (iduser, username, name) VALUES ('$userId_escaped', '$username_with_at', '$firstname_escaped')";
     
     if (pg_query($roles, $sql)) {
+        // Actualizar user_state.json automaticamente
+        updateUserState($roles);
+        
         bot('sendMessage', [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
@@ -60,4 +63,47 @@ if(strpos($message, '!register') === 0 or strpos($message, '/register') === 0 or
             'text' => "<b>Error en el registro, intenta nuevamente</b>"
         ]);
     }
+}
+
+function updateUserState($conn) {
+    $currentTime = time();
+    $premiumUsers = [];
+    $freeUsers = [];
+    $adminUsers = [];
+    
+    // Premium users
+    $premiumResult = @pg_query($conn, "SELECT userid FROM prmiumtime WHERE CAST(timedate AS BIGINT) > $currentTime");
+    if ($premiumResult) {
+        while ($row = pg_fetch_assoc($premiumResult)) {
+            $premiumUsers[] = $row['userid'];
+        }
+    }
+    
+    // Free users
+    $freeResult = @pg_query($conn, "SELECT iduser FROM userpublic");
+    if ($freeResult) {
+        while ($row = pg_fetch_assoc($freeResult)) {
+            $freeUsers[] = $row['iduser'];
+        }
+    }
+    
+    // Admin users
+    $adminResult = @pg_query($conn, "SELECT userid FROM admin");
+    if ($adminResult) {
+        while ($row = pg_fetch_assoc($adminResult)) {
+            $adminUsers[] = $row['userid'];
+        }
+    }
+    
+    $userState = [
+        'last_load' => date('Y-m-d H:i:s'),
+        'premium_count' => count($premiumUsers),
+        'premium_users' => $premiumUsers,
+        'free_count' => count($freeUsers),
+        'free_users' => $freeUsers,
+        'admin_count' => count($adminUsers),
+        'admin_users' => $adminUsers
+    ];
+    
+    @file_put_contents(__DIR__ . '/../user_state.json', json_encode($userState, JSON_PRETTY_PRINT));
 }
