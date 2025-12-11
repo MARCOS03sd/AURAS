@@ -36,6 +36,7 @@ if (!headers_sent()) {
 
 //do processing here
 
+require __DIR__ . '/ProxyManager.php';
 require __DIR__ . "/MultiHilos/CardProcessor.php";
 require __DIR__ . "/Encryptions/Encryptions_Adyen.php";
 require __DIR__ . '/Telegram.php';

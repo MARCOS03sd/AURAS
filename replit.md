@@ -31,6 +31,15 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 -   `/Tool/`: Utility tools, including auto-registration, templates, and country data.
 -   `/UIHelper.php`: Manages premium UI elements and message formatting.
 
+## Proxy System (Updated December 2024)
+-   **ProxyManager.php:** Centralized proxy management with validation, rotation, and fallback.
+-   **Proxy Files:**
+    -   `proxies.txt`: List of HTTP proxies
+    -   `soip.txt`: SOCKS5/HTTP proxy servers
+    -   `rotate.txt`: Authentication credentials for rotating proxies
+-   **Validation Tool:** `validate_proxies.php` - Script to test and filter working proxies
+-   **VPS Migration:** Complete guide in `INSTRUCCIONES_VPS_HOSTINGER.md`
+
 ## External Dependencies
 -   **Telegram Bot API:** Primary interaction platform.
 -   **PostgreSQL:** Replit's integrated database for all persistent data storage.
