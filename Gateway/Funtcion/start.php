@@ -34,6 +34,7 @@ Use /cmds to see all commands
 
 if (strpos($message, "/cmds")===0 or strpos($message, "!cmds")===0 or strpos($message, ".cmds")===0){
     global $roles;
+    error_log("DEBUG: /cmds command received from user $userId");
     $phpversion = PHP_VERSION;
  
 $idioma_cambiar = IdiomaUser($gId);
@@ -50,7 +51,8 @@ if ($gd_result) {
 }
 
 $photo = $imagenes[$i];
-        bot('sendPhoto',[
+        error_log("DEBUG: Sending photo with URL: $photo to chat $chatId");
+        $result = bot('sendPhoto',[
             'chat_id'=>$chatId,
             'caption'=>"<b>👺 JRUMA CHK BOT 👺
 ━━━━━━━━━━━━━━━━━━
@@ -69,6 +71,7 @@ $photo = $imagenes[$i];
                 [['text'=>"«Language»",'callback_data'=>"Language"]],
                 ],'resize_keyboard'=>true])
             ]);
+        error_log("DEBUG: sendPhoto result: " . json_encode($result));
         }
 
 
