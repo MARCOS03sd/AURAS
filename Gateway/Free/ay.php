@@ -212,8 +212,30 @@ $req2 = $curl::Post('https://pay.banquest.com/pay/process/3646',$data = 'slug=ag
 ], $cookie,$server);
 
 
-$mgs = trim(strip_tags($curl::ParseString($req2->body, '"text":"', '"')));
-
+$mgs = '';
+$bodyContent = $req2->body ?? '';
+$jsonData = @json_decode($bodyContent, true);
+if ($jsonData) {
+    if (!empty($jsonData['text'])) {
+        $mgs = $jsonData['text'];
+    } elseif (!empty($jsonData['message'])) {
+        $mgs = $jsonData['message'];
+    } elseif (!empty($jsonData['error'])) {
+        $mgs = is_array($jsonData['error']) ? ($jsonData['error']['message'] ?? json_encode($jsonData['error'])) : $jsonData['error'];
+    } elseif (!empty($jsonData['decline_code'])) {
+        $mgs = $jsonData['decline_code'];
+    } elseif (!empty($jsonData['details']) && is_array($jsonData['details'])) {
+        $mgs = $jsonData['details'][0] ?? '';
+    }
+} else {
+    $mgs = trim(strip_tags($curl::ParseString($bodyContent, '"text":"', '"')));
+    if (empty($mgs)) {
+        $mgs = trim(strip_tags($curl::ParseString($bodyContent, '"message":"', '"')));
+    }
+    if (empty($mgs)) {
+        $mgs = trim(strip_tags($curl::ParseString($bodyContent, 'class="error">', '</')));
+    }
+}
 
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
@@ -237,8 +259,6 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 antisppre($gId);
-
-$bodyContent = $req2->body ?? '';
 
 if(substr_count($bodyContent, 'CVV2 Declined') || substr_count($bodyContent, 'CVV2_MISMATCH')){
 $status = "APPROVED ✅";
