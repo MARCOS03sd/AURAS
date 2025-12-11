@@ -58,7 +58,7 @@ bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>Tu ya estas Registrado en Parte Premium.</b>",
+            'text' =>"<b>Error: Este grupo ya esta registrado.</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
                 [['text'=>"👺 Iruma Info!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
                 ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],

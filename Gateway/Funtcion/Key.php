@@ -72,7 +72,7 @@ bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>",
+            'text' =>"<b>Error: No se pudo crear la key. Intente de nuevo.</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
                 [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
                 ['text'=>"📢 @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
@@ -158,7 +158,7 @@ bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>"
+            'text' =>"<b>Error: No se pudo crear la key. Intente de nuevo.</b>"
         ]);
     }
 }
