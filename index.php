@@ -35,7 +35,6 @@ require __DIR__ . '/vendor/vendor/autoload.php';
 require __DIR__ . "/Capsolver/vendor/autoload.php";
 
 use CapSolver\Solvers\Token\ReCaptchaV2;
-use Curlx;
 use GuzzleHttp\Client;
 use GuzzleHttp\Cookie\CookieJar;
 use GuzzleHttp\Exception\GuzzleException;
@@ -177,11 +176,11 @@ $base_bot = new Database($dbConfig['host'], $dbConfig['username'], $dbConfig['pa
 
 #.... Roles ...#
 // ⚠️ CONFIGURACIÓN MOVIDA A config.php  
-define('DB_HOST', $dbConfig['host']);
-define('DB_USERNAME', $dbConfig['username']);
-define('DB_PASSWORD', $dbConfig['password']);
-define('DB_NAME', $dbConfig['database']);
-define('typing', 'typing');
+if (!defined('DB_HOST')) define('DB_HOST', $dbConfig['host']);
+if (!defined('DB_USERNAME')) define('DB_USERNAME', $dbConfig['username']);
+if (!defined('DB_PASSWORD')) define('DB_PASSWORD', $dbConfig['password']);
+if (!defined('DB_NAME')) define('DB_NAME', $dbConfig['database']);
+if (!defined('typing')) define('typing', 'typing');
 
 // Define the function to forward a message to all groups
 
@@ -229,10 +228,15 @@ function IdiomaUser($user){
 
 function deleteIdFromFile($id) {
     $filename = "Tool/data.txt";
+    
+    if (!file_exists($filename)) {
+        return false;
+    }
+    
     $tempfile = tempnam(sys_get_temp_dir(), 'tempfile');
 
-    $file = fopen($filename, "r");
-    $temp = fopen($tempfile, "w");
+    $file = @fopen($filename, "r");
+    $temp = @fopen($tempfile, "w");
 
     if ($file && $temp) {
         $found = false;
@@ -298,7 +302,7 @@ function eliminarRegistrosAntiguos() {
 
             // Verificar si timedate es menor que el tiempo actual.
             if ($timedate < $tiempoActual) {
-                file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/kickChatMember?chat_id=-1001711130201&user_id=$userid");
+                file_get_contents("https://api.telegram.org/bot" . getBotToken() . "/kickChatMember?chat_id=-1001711130201&user_id=$userid");
                 $sqlDelete = "DELETE FROM prmiumtime WHERE userid = '$userid'";
                 if ($roles->query($sqlDelete) !== TRUE) {
                     logsummary("Error al eliminar registro para el usuario con ID $userid: " . $conn->error);

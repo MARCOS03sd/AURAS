@@ -126,6 +126,19 @@ CREATE TABLE IF NOT EXISTS `banned_users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =======================================================
+-- TABLA: Contador
+-- Contador de uso de gateways
+-- =======================================================
+CREATE TABLE IF NOT EXISTS `Contador` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `Gateway` varchar(100) NOT NULL,
+    `Utlz` int(11) DEFAULT 0,
+    `updated_at` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_gateway` (`Gateway`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =======================================================
 -- TABLA: logs
 -- Sistema de logs del bot
 -- =======================================================
