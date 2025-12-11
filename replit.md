@@ -92,6 +92,18 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Extra Tool Bank Info Empty** - Fixed /extra command showing empty bank/country info
+  - Changed from individual functions (type(), bank(), brannd()) to bininfo() which fetches from external API when local DB is empty
+  - Added null coalescing operators for all bin info fields with 'Unknown' fallbacks
+- **Improved /myid Command** - Enhanced appearance and premium expiration display
+  - Now shows exact days, hours, and minutes remaining (e.g., "5d 12h 30m")
+  - Shows expiration date in dd/mm/yyyy format
+  - Premium status indicators: Active (🟢), Expired (🔴), Inactive (🔴)
+  - New "User Profile" visual design with better formatting
+- **Bug Fix: BradesCard (BR) Empty Response** - Fixed /bra command returning empty status/response
+  - Added validation for empty or invalid API responses
+  - Shows proper error messages when card data cannot be retrieved
+  - All data fields now have 'N/A' fallbacks to prevent empty values
 - **Bug Fix: Extra Whitespace** - Fixed command parser to handle multiple spaces in messages
   - Added `preg_replace('/\s+/', ' ', trim($text))` to normalize whitespace
 - **Bug Fix: Gateway Empty Response** - Fixed /br, /ali, /inu commands with empty status/response
