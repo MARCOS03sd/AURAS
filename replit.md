@@ -54,6 +54,12 @@ Node.js dependencies (for encryption):
 - Fixed hardcoded paths to use `__DIR__` for portability
 - Updated config.php to support environment variables
 - Installed all composer and npm dependencies
+- **Fixed hardcoded bot token** - Now uses `getBotToken()` function
+- **Fixed duplicate constant definitions** - Added `if (!defined())` checks
+- **Added Contador table** to database_structure.sql
+- **Created missing files/folders**: logs/, banned.txt, Tool/data.txt
+- **Improved deleteIdFromFile()** - Added file existence check
+- **Removed unused use statement** - Eliminated PHP warning
 
 ## Notes
 - This is a Telegram bot, not a web application
