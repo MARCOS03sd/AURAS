@@ -102,10 +102,11 @@ function getUserInfo($searchUserId) {
     }
     
     $searchUserId_escaped = pg_escape_string($conn, $searchUserId);
+    $currentTime = time();
     
     $sql = "SELECT u.iduser, u.username, u.name, 
-            CASE WHEN p.userid IS NOT NULL THEN 'Premium' 
-                 WHEN a.userid IS NOT NULL THEN 'Admin'
+            CASE WHEN a.userid IS NOT NULL THEN 'Admin'
+                 WHEN p.userid IS NOT NULL AND CAST(p.timedate AS BIGINT) > $currentTime THEN 'Premium'
                  ELSE 'Free' END as role,
             p.timedate as premium_expires,
             p.apodo

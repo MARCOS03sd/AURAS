@@ -73,7 +73,7 @@ $imagenes = array();
     ]);    
 }
 
-if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0){
+if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0 or strpos($message, "/id")===0 or strpos($message, "!id")===0 or strpos($message, ".id")===0){
     sendaction($chatId, typing);
     
     $userInfo = getUserInfo($userId);

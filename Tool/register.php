@@ -13,16 +13,6 @@ if(strpos($message, '!register') === 0 or strpos($message, '/register') === 0 or
         die();
     }
     
-    if (veritimepremium($userId)) {
-        bot('sendMessage', [
-            'chat_id' => $chatId,
-            'reply_to_message_id' => $message_id,
-            'parse_mode' => 'HTML',
-            'text' => "<b>Ya te encuentras registrado 🟩</b>"
-        ]);  
-        die();
-    }
-    
     $userId_escaped = pg_escape_string($roles, $userId);
     $check_sql = "SELECT COUNT(*) as cnt FROM userpublic WHERE iduser='$userId_escaped'";
     $check_result = pg_query($roles, $check_sql);
