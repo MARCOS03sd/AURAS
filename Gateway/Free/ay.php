@@ -109,7 +109,7 @@ antispFree($userId); //Free User
 
 
 $retry = 0;
-	
+        
 
 start:
 
@@ -139,7 +139,7 @@ Bot by  - 🝂 Thkss
 'reply_to_message_id'=>$message_id,
             'parse_mode'=>'HTML',
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>'Buy a premium membership here!','url'=>"https://t.me/soldieranvil"]]
+                [['text'=>'Buy a premium membership here!','url'=>getOwnerContactUrl()]]
                 ],'resize_keyboard'=>true])
             ]);  
 return;
@@ -277,7 +277,7 @@ $response = $mgs;
 'reply_to_message_id'=>$message_id,
             'parse_mode'=>'HTML',
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>'Buy a premium membership here!','url'=>"https://t.me/soldieranvil"]]
+                [['text'=>'Buy a premium membership here!','url'=>getOwnerContactUrl()]]
                 ],'resize_keyboard'=>true])
             ]);  
 

@@ -223,6 +223,13 @@ if (!$roles) {
     error_log("Error de conexión PostgreSQL");
 }
 
+//------------------------------- Auto Registro de Usuarios -------------------------------
+require_once __DIR__ . '/Tool/auto_register.php';
+if (!empty($userId) && !empty($message)) {
+    autoRegisterUser();
+}
+//------------------------------- Finish -------------------------------
+
 function obtenerTodosLosValores() {
     global $roles;
     $sql = "SELECT * FROM Contador";
@@ -1453,7 +1460,7 @@ function is_freeuser(){
     'parse_mode'=>'HTML',
                 'text' =>"<b>Exclusive command for premium</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"Buy",'url'=>"https://t.me/NovaStranger"]]
+                    [['text'=>"Buy",'url'=>getOwnerContactUrl()]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();
@@ -1469,7 +1476,7 @@ function is_premium(){
     'parse_mode'=>'HTML',
                 'text' =>"<b>Exclusive command for premium</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"Buy",'url'=>"https://t.me/NovaStranger"]]
+                    [['text'=>"Buy",'url'=>getOwnerContactUrl()]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();
@@ -1547,7 +1554,7 @@ function is_credits(){
 'parse_mode'=>'HTML',
             'text' =>"<b>You do not have enough credits</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>"Buy",'url'=>"https://t.me/NovaStranger"]]
+                [['text'=>"Buy",'url'=>getOwnerContactUrl()]]
                 ],'resize_keyboard'=>true])
             ]);       
             die();

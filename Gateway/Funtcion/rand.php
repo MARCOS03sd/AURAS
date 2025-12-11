@@ -2,6 +2,8 @@
 
 use GuzzleHttp\Client;
 
+global $message, $chatId, $userId, $message_id, $keyboard;
+
 if(strpos($message, "/addr")===0 or strpos($message, "!addr")===0 or strpos($message, ".addr")===0){
 sendaction($chatId, typing);
 deleteprm($userId);
@@ -102,7 +104,7 @@ $lastname = $user["name"]["last"];
 
 <strong>First Name:</strong> <code>$firstname</code>
 <strong>Last Name:</strong> <code>$lastname</code>
-<strong>Address:</strong> <code>$street $nb</code>
+<strong>Address:</strong> <code>$street</code>
 <strong>City:</strong> <code>$city</code>
 <strong>State:</strong> <code>$state</code>
 <strong>Postal Code:</strong> <code>$zip</code>

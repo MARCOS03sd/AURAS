@@ -9,7 +9,7 @@ function is_premium(){
     'parse_mode'=>'HTML',
                 'text' =>"<b>Exclusive command for premium</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"Buy",'url'=>"https://t.me/NovaStranger"]]
+                    [['text'=>"Buy",'url'=>getOwnerContactUrl()]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();
@@ -27,7 +27,7 @@ function is_credits(){
     'parse_mode'=>'HTML',
                 'text' =>"<b>EXCLUSIVE GATE ONLY WITH CREDITS</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"Buy",'url'=>"https://t.me/NovaStranger"]]
+                    [['text'=>"Buy",'url'=>getOwnerContactUrl()]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();

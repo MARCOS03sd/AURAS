@@ -1,8 +1,7 @@
 <?php
-global $userId, $username, $firstname, $chatId, $message, $roles;
 
 function autoRegisterUser() {
-    global $userId, $username, $firstname, $roles;
+    global $userId, $username, $firstname;
     
     if (empty($userId)) {
         return false;
@@ -11,14 +10,6 @@ function autoRegisterUser() {
     $conn = getDbConnection();
     if (!$conn) {
         return false;
-    }
-    
-    if (veritimepremium($userId)) {
-        return true;
-    }
-    
-    if (verifiAdmin($userId)) {
-        return true;
     }
     
     $userId_escaped = pg_escape_string($conn, $userId);
@@ -43,8 +34,4 @@ function autoRegisterUser() {
     }
     
     return false;
-}
-
-if (!empty($userId) && !empty($message)) {
-    autoRegisterUser();
 }
