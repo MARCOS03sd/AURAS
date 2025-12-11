@@ -49,7 +49,49 @@ foreach ($tables as $table) {
     }
 }
 
-echo "\n4. Configurando webhook...\n";
+echo "\n4. Auto-registrando owner...\n";
+$ownerId = getOwnerId();
+if (!empty($ownerId)) {
+    $ownerIdEscaped = pg_escape_string($conn, $ownerId);
+    
+    $checkOwner = @pg_query($conn, "SELECT COUNT(*) as cnt FROM userpublic WHERE iduser='$ownerIdEscaped'");
+    $ownerExists = false;
+    if ($checkOwner) {
+        $row = pg_fetch_assoc($checkOwner);
+        $ownerExists = ($row['cnt'] > 0);
+    }
+    
+    if (!$ownerExists) {
+        $insertOwner = @pg_query($conn, "INSERT INTO userpublic (iduser, apodo) VALUES ('$ownerIdEscaped', 'Owner') ON CONFLICT (iduser) DO NOTHING");
+        if ($insertOwner) {
+            echo "   Owner registrado automaticamente (ID: $ownerId)\n";
+        } else {
+            echo "   No se pudo registrar owner automaticamente\n";
+        }
+    } else {
+        echo "   Owner ya registrado (ID: $ownerId)\n";
+    }
+    
+    $checkAdmin = @pg_query($conn, "SELECT COUNT(*) as cnt FROM admin WHERE userid='$ownerIdEscaped'");
+    $adminExists = false;
+    if ($checkAdmin) {
+        $row = pg_fetch_assoc($checkAdmin);
+        $adminExists = ($row['cnt'] > 0);
+    }
+    
+    if (!$adminExists) {
+        $insertAdmin = @pg_query($conn, "INSERT INTO admin (userid) VALUES ('$ownerIdEscaped') ON CONFLICT (userid) DO NOTHING");
+        if ($insertAdmin) {
+            echo "   Owner agregado como admin\n";
+        }
+    } else {
+        echo "   Owner ya es admin\n";
+    }
+} else {
+    echo "   ADVERTENCIA: TELEGRAM_OWNER_ID no configurado\n";
+}
+
+echo "\n5. Configurando webhook...\n";
 $webhookResult = autoConfigureWebhook();
 if ($webhookResult) {
     echo "   Webhook configurado correctamente\n";

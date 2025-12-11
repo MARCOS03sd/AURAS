@@ -13,11 +13,11 @@ fi
 
 echo "[OK] Configuracion verificada"
 echo ""
-echo "[2/4] Inicializando base de datos y webhook..."
+echo "[2/5] Inicializando base de datos, auto-registro y webhook..."
 php setup_bot.php
 
 echo ""
-echo "[3/4] Verificando dependencias..."
+echo "[4/5] Verificando dependencias..."
 if [ -f "vendor/autoload.php" ]; then
     echo "[OK] Dependencias principales instaladas"
 else
@@ -26,7 +26,7 @@ else
 fi
 
 echo ""
-echo "[4/4] Iniciando servidor PHP..."
+echo "[5/5] Iniciando servidor PHP..."
 echo "=========================================="
 echo "   Bot listo en http://0.0.0.0:5000"
 echo "=========================================="
