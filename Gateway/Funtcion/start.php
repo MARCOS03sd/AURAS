@@ -1,12 +1,29 @@
 <?php
 
+$domain = getenv('REPLIT_DEV_DOMAIN');
+if (empty($domain)) {
+    $domain = getenv('REPLIT_APP_URL');
+    if (!empty($domain)) {
+        $domain = preg_replace('#^https?://#', '', $domain);
+        $domain = rtrim($domain, '/');
+    }
+}
+if (empty($domain) && isset($_SERVER['HTTP_HOST'])) {
+    $domain = $_SERVER['HTTP_HOST'];
+}
+if (empty($domain)) {
+    $domain = 'localhost:5000';
+}
 
 $imagenes = array(); 
-    $imagenes[0] = 'https://1a389451-4036-4259-b274-9c1fe907a6a8-00-289j9fhrg7pef.spock.replit.dev/jruma_banner_new.png'; // JRUMA CHK Banner 
+    $imagenes[0] = "https://{$domain}/jruma_banner_new.png";
 
     $i = rand(0, 0); 
  
     $photo = $imagenes[$i];
+    
+    $message = $message ?? '';
+    
     if (strpos($message, "/start")===0 or strpos($message, "!start")===0 or strpos($message, ".start")===0){
     sendaction($chatId, typing);
   

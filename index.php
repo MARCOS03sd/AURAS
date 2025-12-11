@@ -5,6 +5,13 @@ ini_set("error_log", "./error_log.txt");
 //error_reporting(E_ALL);
 ignore_user_abort(true); // optional
 
+// Auto-configuración del webhook y base de datos al iniciar
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auto_setup.php';
+require_once __DIR__ . '/db_init.php';
+autoConfigureWebhook();
+checkDbInitialized();
+
 // Solo limpiar buffer si existe
 if (ob_get_level() > 0) {
     ob_end_clean();
@@ -14,8 +21,9 @@ if (ob_get_level() > 0) {
 if (!headers_sent()) {
     header("Connection: close\r\n");
     header("Content-Encoding: none\r\n");
+    header("Cache-Control: no-cache, no-store, must-revalidate");
     ob_start();
-    echo 'Texto que verá el usuario';
+    echo 'OK';
     $size = ob_get_length();
     header("Content-Length: $size");
     ob_end_flush();
