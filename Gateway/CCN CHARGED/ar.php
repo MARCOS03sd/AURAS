@@ -141,17 +141,29 @@ $status = "Approved! 🟩";
 $response = $resp;
 restarCredito($userId);
 }elseif(substr_count($curl, 'Uptade Shopify Dead')){
-$status = "Unknown Error #FRAUD! ";
-$response = "Uptade Shopify Dead";
+$status = "DECLINED 🔴";
+$response = "Shopify Site Down";
 }elseif(substr_count($curl, 'Shopify Fallando')){
-$status = "Unknown Error #FRAUD! ";
-$response = "Shopify Fallando";
+$status = "DECLINED 🔴";
+$response = "Shopify Error";
 }elseif(substr_count($curl, 'No se encontró el producto')){
-$status = "Unknown Error #FRAUD! ";
-$response = "No se encontró el producto";
+$status = "DECLINED 🔴";
+$response = "Product Not Found";
+}elseif(substr_count($curl, 'do_not_honor')){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif(substr_count($curl, 'card_declined')){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif(substr_count($curl, 'expired_card')){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif(substr_count($curl, 'generic_decline')){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
 }else{
 $status = "[ DECLINED 🔴 ]";
-$response = "$resp";
+$response = !empty($resp) && $resp != "null" ? $resp : "Unknown Error";
 }
  
    

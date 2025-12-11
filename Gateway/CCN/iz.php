@@ -284,16 +284,34 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
-if ((strpos($result2, "CVV2 Mismatch")) || (strpos($result2, "incorrect_cvc")) || (strpos($result2, "The card's security code is incorrect."))){
-$status = "Approved! 🟩";
-$response = "CVV2 Mismatch🟩";
-}elseif ((strpos($result2, "Order Confirmation")) || (strpos($result2, "Approved")) || (strpos($result2, "Order Number"))){
-$status = "Approved!🟩";
-$response = "Charge 10$🟩";
+if ((strpos($result2, "CVV2 Mismatch") !== false) || (strpos($result2, "incorrect_cvc") !== false) || (strpos($result2, "The card's security code is incorrect.") !== false)){
+$status = "Approved! ✅";
+$response = "CVV2 Mismatch - Card Valid";
+}elseif ((strpos($result2, "Order Confirmation") !== false) || (strpos($result2, "Order Number") !== false)){
+$status = "CHARGED ✅";
+$response = "Charge 10$ - Order Confirmed";
+}elseif ((strpos($result2, "insufficient_funds") !== false) || (strpos($result2, "Insufficient") !== false)){
+$status = "Approved! ✅";
+$response = "Insufficient Funds - Card Valid";
+}elseif ((strpos($result2, "do_not_honor") !== false)){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif ((strpos($result2, "card_declined") !== false)){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif ((strpos($result2, "expired_card") !== false)){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif ((strpos($result2, "generic_decline") !== false)){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
+}elseif ((strpos($result2, "processing_error") !== false)){
+$status = "DECLINED 🔴";
+$response = "Processing Error";
 }else{
-$status = "[ DECLINED 🔴 ]";
-$response = "Unknown Error";
-   }
+$status = "DECLINED 🔴";
+$response = !empty($message) && $message != "null" ? $message : "Unknown Error";
+}
 
 bot('editMessageText',[
     'chat_id'=>$chatId,

@@ -667,11 +667,29 @@ bot('editMessageText',[
 antisppre($gId);
 
 if (empty($message)) {
-$status = "Approved Card!";
-$response = "Approved Card! ✅";
+$status = "Approved Card! ✅";
+$response = "Card Added Successfully";
+}elseif (strpos($req12, 'do_not_honor') !== false){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif (strpos($req12, 'card_declined') !== false){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif (strpos($req12, 'expired_card') !== false){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif (strpos($req12, 'generic_decline') !== false){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
+}elseif (strpos($req12, 'insufficient_funds') !== false){
+$status = "APPROVED ✅";
+$response = "Insufficient Funds - Card Valid";
+}elseif (strpos($req12, 'incorrect_cvc') !== false){
+$status = "APPROVED ✅";
+$response = "CVV Mismatch - Card Valid";
 } else {
-  $status = "[ DECLINED 🔴 ]";
-$response = "Unknown Error";
+$status = "DECLINED 🔴";
+$response = !empty($message) && $message != "null" ? $message : "Unknown Error";
 }
    
 bot('editMessageText',[

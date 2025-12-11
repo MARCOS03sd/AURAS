@@ -198,3 +198,77 @@ if (!function_exists('formatOldStyleGatewayInfo')) {
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
+
+if (!function_exists('parseStripeResponse')) {
+    function parseStripeResponse($responseBody, $fallbackMsg = '') {
+        if (is_object($responseBody)) {
+            $body = property_exists($responseBody, 'body') ? $responseBody->body : '';
+        } else {
+            $body = is_string($responseBody) ? $responseBody : '';
+        }
+        
+        $declinedPatterns = [
+            'do_not_honor' => 'Do Not Honor',
+            'card_declined' => 'Card Declined',
+            'generic_decline' => 'Generic Decline',
+            'expired_card' => 'Expired Card',
+            'incorrect_number' => 'Incorrect Number',
+            'invalid_number' => 'Invalid Number',
+            'invalid_cvc' => 'Invalid CVC',
+            'invalid_expiry_month' => 'Invalid Expiry Month',
+            'invalid_expiry_year' => 'Invalid Expiry Year',
+            'lost_card' => 'Lost Card',
+            'stolen_card' => 'Stolen Card',
+            'pickup_card' => 'Pickup Card',
+            'processing_error' => 'Processing Error',
+            'transaction_not_allowed' => 'Transaction Not Allowed',
+            'card_not_supported' => 'Card Not Supported',
+            'currency_not_supported' => 'Currency Not Supported',
+            'invalid_account' => 'Invalid Account',
+            'call_issuer' => 'Call Issuer',
+            'restricted_card' => 'Restricted Card',
+            'security_violation' => 'Security Violation',
+            'service_not_allowed' => 'Service Not Allowed',
+            'try_again_later' => 'Try Again Later',
+            'testmode_decline' => 'Test Mode Decline',
+            'authentication_required' => '3D Secure Required',
+            'three_d_secure_redirect' => '3D Secure Required',
+        ];
+        
+        foreach ($declinedPatterns as $pattern => $result) {
+            if (stripos($body, $pattern) !== false) {
+                return ['status' => 'DECLINED 🔴', 'response' => $result];
+            }
+        }
+        
+        $finalMsg = extractErrorMessage($body);
+        if (empty($finalMsg) || $finalMsg == 'null') {
+            $finalMsg = !empty($fallbackMsg) && $fallbackMsg != 'null' ? $fallbackMsg : 'Unknown Error';
+        }
+        return ['status' => 'DECLINED 🔴', 'response' => $finalMsg];
+    }
+}
+
+if (!function_exists('extractErrorMessage')) {
+    function extractErrorMessage($body) {
+        $patterns = [
+            ['<div data-react-class="Flash" data-react-props="{&quot;kind&quot;:&quot;error&quot;,&quot;msg&quot;:&quot;', '&quot;'],
+            ['"msg":"', '"'],
+            ['"message":"', '"'],
+            ['"error":"', '"'],
+            ['class="error">', '</'],
+            ['class="alert-danger">', '</'],
+            ['"decline_code":"', '"'],
+            ['"code":"', '"'],
+        ];
+        
+        foreach ($patterns as $p) {
+            preg_match('/' . preg_quote($p[0], '/') . '(.*?)' . preg_quote($p[1], '/') . '/s', $body, $matches);
+            if (!empty($matches[1]) && $matches[1] != 'null') {
+                return html_entity_decode(trim($matches[1]));
+            }
+        }
+        
+        return '';
+    }
+}

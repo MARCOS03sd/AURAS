@@ -295,21 +295,33 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
-if($message == 'success":true'){ 
+if($message == 'success":true' || strpos($result2, 'success":true') !== false){ 
 $status = "Approved ✅";
-$response = "[Approved! 🟩 ]";
-}elseif($message == "Your card's security code is incorrect."){
-$status = "CARD CCN! ✅";
-$response = "Your card's security code is incorrect.";
-}elseif ($message == "Insufficient funds"){ 
-$status = "Approved!🟩";
-$response = "Insufficient funds 🟩";
-}elseif ($message == "3D secure failed"){ 
-$status = "Approved (Posible Aliexpress)!🟩";
-$response = "3D secure failed 🟩";
+$response = "Approved!";
+}elseif($message == "Your card's security code is incorrect." || strpos($result2, 'incorrect_cvc') !== false){
+$status = "APPROVED ✅";
+$response = "CVV Mismatch - Card Valid";
+}elseif (strpos($result2, "Insufficient funds") !== false || strpos($result2, 'insufficient_funds') !== false){ 
+$status = "APPROVED ✅";
+$response = "Insufficient Funds - Card Valid";
+}elseif (strpos($result2, "3D secure failed") !== false || strpos($result2, 'authentication_required') !== false){ 
+$status = "DECLINED 🔴";
+$response = "3D Secure Required";
+}elseif (strpos($result2, 'do_not_honor') !== false){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif (strpos($result2, 'card_declined') !== false){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif (strpos($result2, 'expired_card') !== false){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif (strpos($result2, 'generic_decline') !== false){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
 }else{
-$status = "[ DECLINED 🔴 ]";
-$response = "Unknown Error";
+$status = "DECLINED 🔴";
+$response = !empty($message) && $message != "null" ? $message : "Unknown Error";
 }
 bot('editMessageText',[
     'chat_id'=>$chatId,

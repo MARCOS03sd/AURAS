@@ -344,22 +344,19 @@ edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[<a href='https://
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 
-$status = "DECLINED ❌";
-$response = $mgs;
-
-if(substr_count($responseBody, 'CVV2 VALUE MISMATCH') || substr_count($responseBody, 'CVV2_VALUE_MISMATCH')){
+if(substr_count($responseBody, 'CVV2 VALUE MISMATCH') || substr_count($responseBody, 'CVV2_VALUE_MISMATCH') || substr_count($responseBody, 'incorrect_cvc')){
 $status = "APPROVED ✅";
-$response = "CVV2 VALUE MISMATCH";
+$response = "CVV Mismatch - Card Valid";
 }elseif(substr_count($responseBody, 'Gateway Rejected: cvv') || substr_count($responseBody, 'cvv_check')){
 $status = "APPROVED ✅";
-$response = "Gateway Rejected: cvv";
+$response = "CVV Check Failed - Card Valid";
 }elseif(substr_count($responseBody, 'Insufficient Funds') || substr_count($responseBody, 'insufficient_funds')){
 $status = "APPROVED ✅";
-$response = "Insufficient Funds";
-}elseif(substr_count($responseBody, 'Gateway Rejected: avs') || substr_count($responseBody, 'avs_check')){
+$response = "Insufficient Funds - Card Valid";
+}elseif(substr_count($responseBody, 'Gateway Rejected: avs') || substr_count($responseBody, 'avs_check') || substr_count($responseBody, 'incorrect_zip')){
 $status = "APPROVED ✅";
-$response = "Gateway Rejected: avs";
-}elseif(substr_count($responseBody, 'Success') || substr_count($responseBody, '"success":true') || $responseCode == 200){
+$response = "AVS Mismatch - Card Valid";
+}elseif(substr_count($responseBody, 'Success') || substr_count($responseBody, '"success":true')){
 $status = "APPROVED ✅";
 $response = "APPROVED";
 }elseif(substr_count($responseBody, 'card_declined') || substr_count($responseBody, 'do_not_honor')){
@@ -371,6 +368,12 @@ $response = "Expired Card";
 }elseif(substr_count($responseBody, 'incorrect_number')){
 $status = "DECLINED ❌";
 $response = "Incorrect Number";
+}elseif(substr_count($responseBody, 'generic_decline')){
+$status = "DECLINED ❌";
+$response = "Generic Decline";
+}else{
+$status = "DECLINED ❌";
+$response = !empty($mgs) && $mgs != "null" ? $mgs : "Unknown Error";
 }
 
 

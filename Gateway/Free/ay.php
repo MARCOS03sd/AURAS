@@ -238,18 +238,35 @@ bot('editMessageText',[
 'reply_to_message_id'=> $message_id]);
 antisppre($gId);
 
-if(substr_count($req2->body, 'CVV2 Declined')){
-$status = "APPROVED ✅ ";
-$response = "CVV2 Declined";
-}elseif(substr_count($req2->body, 'Gateway Rejected: cvv')){
-$status = "APPROVED ✅ ";
-$response = "Gateway Rejected: cvv";
-}elseif(substr_count($req2->body, 'Not sufficient funds')){
-$status = "APPROVED ✅ #low_funds";
-$response = "Not sufficient funds";
+$bodyContent = $req2->body ?? '';
+
+if(substr_count($bodyContent, 'CVV2 Declined') || substr_count($bodyContent, 'CVV2_MISMATCH')){
+$status = "APPROVED ✅";
+$response = "CVV2 Declined - Card Valid";
+}elseif(substr_count($bodyContent, 'Gateway Rejected: cvv') || substr_count($bodyContent, 'incorrect_cvc')){
+$status = "APPROVED ✅";
+$response = "CVV Mismatch - Card Valid";
+}elseif(substr_count($bodyContent, 'Not sufficient funds') || substr_count($bodyContent, 'insufficient_funds')){
+$status = "APPROVED ✅";
+$response = "Insufficient Funds - Card Valid";
+}elseif(substr_count($bodyContent, 'do_not_honor')){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif(substr_count($bodyContent, 'card_declined')){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif(substr_count($bodyContent, 'expired_card')){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif(substr_count($bodyContent, 'generic_decline')){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
+}elseif(substr_count($bodyContent, 'processing_error')){
+$status = "DECLINED 🔴";
+$response = "Processing Error";
 }else{
-$status = "DECLINED #DEAD ❌";
-$response = $mgs;
+$status = "DECLINED 🔴";
+$response = !empty($mgs) && $mgs != "null" ? $mgs : "Unknown Error";
 }
 
 

@@ -220,11 +220,20 @@ $response = "Your order is confirmed🟩";
 $status = "<b>[ DECLINED 🔴 ]</b>";
 $response = "<b>INCORRECT NUMBER</b>";
 }elseif (strpos($result2, "generic_decline")){
-$status = "<b>[ DECLINED 🔴 ]</b>";
-$response = "<b>GENERIC DECLINE</b>";
+$status = "[ DECLINED 🔴 ]";
+$response = "Generic Decline";
+}elseif (strpos($result2, "do_not_honor")){
+$status = "[ DECLINED 🔴 ]";
+$response = "Do Not Honor";
+}elseif (strpos($result2, "card_declined")){
+$status = "[ DECLINED 🔴 ]";
+$response = "Card Declined";
+}elseif (strpos($result2, "processing_error")){
+$status = "[ DECLINED 🔴 ]";
+$response = "Processing Error";
 }else{
 $status = "[ DECLINED 🔴 ]";
-$response = $resp;
+$response = !empty($resp) && $resp != "null" ? $resp : "Unknown Error";
    }
 bot('editMessageText',[
     'chat_id'=>$chatId,
