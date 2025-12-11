@@ -399,7 +399,7 @@ Gateway ⤿ $NameGater
 ◈Bank ⤿ <code>$bank </code> 
 ──────────────────────
 Time ⤿  $tiempo s | retries $retries
-@JRUMACHK_BOT
+@IRUMACHK_BOT
 Chk By ⤿ <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

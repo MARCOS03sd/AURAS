@@ -38,19 +38,19 @@ if (!function_exists('formatCardResult')) {
         
         $checkedBy = formatCheckedBy($userId, $username, $Rank);
         
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
@@ -75,29 +75,29 @@ if (!function_exists('formatWaitMessage')) {
         
         $checkedBy = formatCheckedBy($userId, $username, $Rank);
         
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
 
 if (!function_exists('formatGatewayInfo')) {
     function formatGatewayInfo($NameGater, $pasarela, $format) {
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-Security System ⚠️
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>$pasarela</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Format: <code>$format</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>$pasarela</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Format: <code>$format</code>
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
@@ -135,19 +135,19 @@ if (!function_exists('formatOldStyleResult')) {
         
         $checkedBy = formatCheckedBy($userId, $username, $Rank);
         
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate CCN: >_ \$-$pasarela
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate CCN: >_ \$-$pasarela
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
@@ -172,29 +172,29 @@ if (!function_exists('formatOldStyleWait')) {
         
         $checkedBy = formatCheckedBy($userId, $username, $Rank);
         
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-$pasarela
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: $checkedBy
 ━━━━━━━━━━━━━━━━</b>";
     }
 }
 
 if (!function_exists('formatOldStyleGatewayInfo')) {
     function formatOldStyleGatewayInfo($NameGater, $pasarela, $format) {
-        return "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-Security System ⚠️
+        return "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>$pasarela</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Format: <code>$format</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>$pasarela</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Format: <code>$format</code>
 ━━━━━━━━━━━━━━━━</b>";
     }
 }

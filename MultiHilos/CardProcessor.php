@@ -41,7 +41,7 @@ class CardProcessor
 
         // Iterar sobre cada mensaje encontrado y concatenarlo
         foreach ($matches[1] as $message) {
-            $allMessages .= "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>]</b> ".$message."\n"."━━━━━━━━━━━━━━━━"."\n";
+            $allMessages .= "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>]</b> ".$message."\n"."━━━━━━━━━━━━━━━━"."\n";
         }
 
         // Retornar todos los mensajes concatenados

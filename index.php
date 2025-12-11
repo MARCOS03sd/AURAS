@@ -142,7 +142,7 @@ Gateway ⤿ $NameGater
 ◈Bank ⤿ <code>$bank</code> 
 ──────────────────────
 Time ⤿  $tiempo s
-@JRUMACHK_BOT
+@IRUMACHK_BOT
 Chk By ⤿ <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>";
     
 return $template;
@@ -3349,31 +3349,35 @@ function fetchUser($userID){
 
 
 function existsLastCheckedpremium($userID){
-    global $roles;
-    $dataf = pg_query($roles,"SELECT * FROM antispampremiun WHERE userid='$userID'");
+    $conn = getDbConnection();
+    if (!$conn) return false;
+    
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $dataf = @pg_query($conn, "SELECT * FROM antispampremiun WHERE userid='$userID_escaped'");
 
-    if(pg_num_rows($dataf) == 0){
-        return False;
+    if(!$dataf || pg_num_rows($dataf) == 0){
+        return false;
     }
 
-    $userData = $dataf->fetch_assoc();
+    $userData = pg_fetch_assoc($dataf);
     
     return $userData['last_checked_on'];
-
 }
 
 function pc($userID){
-    global $roles;
-    $dataf = pg_query($roles,"SELECT * FROM antispampremiun WHERE userid='$userID'");
+    $conn = getDbConnection();
+    if (!$conn) return false;
+    
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $dataf = @pg_query($conn, "SELECT * FROM antispampremiun WHERE userid='$userID_escaped'");
 
-    if(pg_num_rows($dataf) == 0){
-        return False;
+    if(!$dataf || pg_num_rows($dataf) == 0){
+        return false;
     }
 
-    $userData = $dataf->fetch_assoc();
+    $userData = pg_fetch_assoc($dataf);
     
     return $userData['tatus'];
-
 }
 
 
@@ -3383,66 +3387,75 @@ function pc($userID){
 
 
 function antispamCheckperemium($userID){
-    global $roles;
     global $config;
     global $timespma;
+    
+    $conn = getDbConnection();
+    if (!$conn) return false;
 
     $antiSpamGey = existsLastCheckedpremium($userID);
     $tatu = pc($userID);
-    if($userID == $config['adminID'] || $userID == verifiAdmin($userID)){
-        return False;
+    if($userID == $config['adminID'] || verifiAdmin($userID)){
+        return false;
     }
 
-    if($antiSpamGey == False){
-        $addtodb = pg_query($roles,"INSERT INTO antispampremiun (userid,last_checked_on) VALUES ('$userID','".time()."')");
-        return False;
+    $userID_escaped = pg_escape_string($conn, $userID);
+    
+    if($antiSpamGey === false){
+        @pg_query($conn, "INSERT INTO antispampremiun (userid,last_checked_on) VALUES ('$userID_escaped','".time()."')");
+        return false;
     }else{
         if(time() - $antiSpamGey > $timespma['premium']){
-            $addtodb = pg_query($roles,"UPDATE antispampremiun set last_checked_on = '".time()."' WHERE userid = '$userID'");
-            return False;
+            @pg_query($conn, "UPDATE antispampremiun set last_checked_on = '".time()."' WHERE userid = '$userID_escaped'");
+            return false;
         }else{
             return $timespma['premium'] - (time() - $antiSpamGey);
         }
-        
     }
 }
 function existsLastChecked($userID){
-    global $roles;
-    $dataf = pg_query($roles,"SELECT * FROM antispam WHERE userid='$userID'");
+    $conn = getDbConnection();
+    if (!$conn) return false;
+    
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $dataf = @pg_query($conn, "SELECT * FROM antispam WHERE userid='$userID_escaped'");
 
-    if(pg_num_rows($dataf) == 0){
-        return False;
+    if(!$dataf || pg_num_rows($dataf) == 0){
+        return false;
     }
 
-    $userData = $dataf->fetch_assoc();
+    $userData = pg_fetch_assoc($dataf);
     
     return $userData['last_checked_on'];
-
 }
 
 
 
 function antispamCheck($userID){
-    global $roles;
     global $config;
     global $timespma;
+    
+    $conn = getDbConnection();
+    if (!$conn) return false;
 
     $antiSpamGey = existsLastChecked($userID);
     
-    if($userID == $config['adminID'] || $userID == verifiAdmin($userID)|| $userID == verifiPremium($userID)|| veritimepremium($userID)|| $userID == verificadroCrdediuser($userID)){
-        return False;
+    if($userID == $config['adminID'] || verifiAdmin($userID) || verifiPremium($userID) || veritimepremium($userID) || verificadroCrdediuser($userID)){
+        return false;
     }
-    if($antiSpamGey == False){
-        $addtodb = pg_query($roles,"INSERT INTO antispam (userid,last_checked_on) VALUES ('$userID','".time()."')");
-        return False;
+    
+    $userID_escaped = pg_escape_string($conn, $userID);
+    
+    if($antiSpamGey === false){
+        @pg_query($conn, "INSERT INTO antispam (userid,last_checked_on) VALUES ('$userID_escaped','".time()."')");
+        return false;
     }else{
         if(time() - $antiSpamGey > $timespma['anti_spam_timer']){
-            $addtodb = pg_query($roles,"UPDATE antispam set last_checked_on = '".time()."' WHERE userid = '$userID'");
-            return False;
+            @pg_query($conn, "UPDATE antispam set last_checked_on = '".time()."' WHERE userid = '$userID_escaped'");
+            return false;
         }else{
             return $timespma['anti_spam_timer'] - (time() - $antiSpamGey);
         }
-        
     }
 }
 

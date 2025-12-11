@@ -52,7 +52,7 @@ $imagenes = array();
     $startKeyboard = json_encode([
         'inline_keyboard' => [
             [
-                ['text' => '📋 Ver Comandos (/cmds)', 'url' => 'https://t.me/JRUMACHK_BOT?start=cmds']
+                ['text' => '📋 Ver Comandos (/cmds)', 'url' => 'https://t.me/IRUMACHK_BOT?start=cmds']
             ],
             [
                 ['text' => '👺 Grupo Principal', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']

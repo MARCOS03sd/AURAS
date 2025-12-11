@@ -3,45 +3,45 @@ global $message, $chatId, $message_id, $keyboard, $userId, $roles, $Mi_Id, $gId;
 
 function getDefaultTemplates() {
     return [
-        'approved' => "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
+        'approved' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>APPROVED ✅</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>{response}</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>APPROVED ✅</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Response: <code>{response}</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>{time}</code> | Gate: <code>{gateway_name}</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>{time}</code> | Gate: <code>{gateway_name}</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
 ━━━━━━━━━━━━━━━━</b>",
         
-        'declined' => "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
+        'declined' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>DECLINED ❌</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>{response}</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>DECLINED ❌</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Response: <code>{response}</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>{time}</code> | Gate: <code>{gateway_name}</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>{time}</code> | Gate: <code>{gateway_name}</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
 ━━━━━━━━━━━━━━━━</b>",
         
-        'waiting' => "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
+        'waiting' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- {gateway_name}
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>{gateway_name}</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>{gateway_name}</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>{card}</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>{country}</code> {emoji}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>{type}</code> - {brand} - {scheme}
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>{bank}</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id={user_id}'>{username}</a>[<code>{rank}</code>]
 ━━━━━━━━━━━━━━━━</b>"
     ];
 }

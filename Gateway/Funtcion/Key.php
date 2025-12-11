@@ -43,14 +43,14 @@ if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message
         'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-        'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
+        'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] BotChk: @JRUMACHK_BOT
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] BotChk: @IRUMACHK_BOT
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
@@ -92,10 +92,10 @@ bot('sendMessage', [
                 'disable_web_page_preview' => true,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
-                'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Admin Tool: >_ $-Security System ⚠️
+                'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Admin Tool: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Estas Ingresando el tiempo de la Key mal!
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ej: <code>/neo 30d</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Estas Ingresando el tiempo de la Key mal!
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ej: <code>/neo 30d</code>
 ━━━━━━━━━━━━━━━━</b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
     [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
@@ -128,14 +128,14 @@ bot('sendMessage', [
         'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-        'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
+        'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] BotChk: @JRUMACHK_BOT
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] BotChk: @IRUMACHK_BOT
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[

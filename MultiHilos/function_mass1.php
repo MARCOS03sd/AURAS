@@ -34,8 +34,8 @@ $response = $data["result"]["response"];
 $status = $data["result"]["status"];
 
 // Format the result for display
-$resultados = "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> \n" .
-              "[<a href='https://t.me/JRUMACHK_BOT/35'>✯</a>] Status:<code>$status</code>\n" .
+$resultados = "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> \n" .
+              "[<a href='https://t.me/IRUMACHK_BOT/35'>✯</a>] Status:<code>$status</code>\n" .
               "Result:<code>$response</code>\n" .
               "━━━━━━━━━━━━━━━━\n\n</b>";
 

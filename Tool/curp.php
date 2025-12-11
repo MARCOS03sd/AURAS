@@ -98,7 +98,7 @@ bot('sendMessage', [
 - CURP : <code>$CURP</code>
 - ID : <code>$ID</code>
 - Clave Elector : <code>$Clave_Elector</code>
-         ❤️ By @JRUMACHK_BOT ❤️
+         ❤️ By @IRUMACHK_BOT ❤️
 －－－－－－－－－－－－－－－－</b>"
 ]);
 }

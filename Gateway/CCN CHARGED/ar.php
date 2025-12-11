@@ -169,7 +169,7 @@ Bank - 🝂 <code>$bank </code>
 Country - 🝂 <code>$country </code>$emoji 
 ──────────────────────
 Time in Progress - 🝂 $tiempo s
-@JRUMACHK_BOT
+@IRUMACHK_BOT
 Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
