@@ -2,7 +2,8 @@
 
 function is_premium(){
     global $userId, $Mi_Id, $message_id, $chatId;
-    if(true != verifiPremium($userId) AND true != verifiAdmin($userId) AND true != veritimepremium($userId) AND $userId != $Mi_Id){
+    if(isOwner($userId)) return;
+    if(true != verifiPremium($userId) AND true != verifiAdmin($userId) AND true != veritimepremium($userId)){
       bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,

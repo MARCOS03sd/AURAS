@@ -1529,7 +1529,8 @@ function AntiScript() {
 #------------------------------------------------------------------------------#
 function is_duro(){
     global $userId; global $Mi_Id; global $message_id; global $chatId;
-    if(true != verifiAdmin($userId) && $userId != $Mi_Id){
+    if(isOwner($userId)) return;
+    if(true != verifiAdmin($userId)){
       bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
@@ -3150,8 +3151,11 @@ function razon2($Gaterr){
 }
 
 function verifiAdmin($userID){
-    global $roles;
-    $userID = pg_escape_string($roles, $userID);
+    global $roles, $Mi_Id;
+    if (strval($userID) === strval($Mi_Id)) {
+        return true;
+    }
+    $userID = pg_escape_string($roles, strval($userID));
     $res = @pg_query($roles, "SELECT * FROM admin WHERE userid='$userID'");
     if ($res && pg_num_rows($res) != 0) {
         return true;
@@ -3175,8 +3179,11 @@ function FreeUserRegister($str) {
 
 
 function verifiPremium($userID) {
-    global $roles;
-    $userID = pg_escape_string($roles, $userID);
+    global $roles, $Mi_Id;
+    if (strval($userID) === strval($Mi_Id)) {
+        return true;
+    }
+    $userID = pg_escape_string($roles, strval($userID));
     $res = @pg_query($roles, "SELECT COUNT(*) as cnt FROM prmiumtime WHERE userid='$userID'");
     if ($res) {
         $row = pg_fetch_assoc($res);

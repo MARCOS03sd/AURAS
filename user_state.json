@@ -1,10 +1,12 @@
 {
-    "last_load": "2025-12-11 20:11:03",
+    "last_load": "2025-12-11 20:16:13",
     "premium_count": 0,
     "premium_users": [],
-    "free_count": 1,
+    "free_count": 3,
     "free_users": [
-        "5466915332"
+        "5466915332",
+        "8444866143",
+        "7939334192"
     ],
     "admin_count": 1,
     "admin_users": [
