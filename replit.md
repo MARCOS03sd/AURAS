@@ -4,6 +4,15 @@
 A PHP Telegram bot designed for educational purposes. This bot interacts with users through Telegram messages and provides various card validation functionalities.
 
 ## Recent Changes (Dec 2024)
+- **CHK BY Format Fix**: Fixed display format to show "Nombre @username" (e.g., STEVEN @steven123)
+  - Modified getUserRankAndInfo() to include firstname
+  - Added formatDisplayUsername() helper function
+  - Updated all Gateway files to use correct format
+- **Data Persistence System**: Added data/ directory for storing user data on restart
+  - data/users.json - All registered users with ID, username, name
+  - data/premium.json - Premium users with expiration dates
+  - data/keys.json - Generated keys with expiration info
+  - data/admins.json - Admin user IDs
 - **UI Premium Redesign**: Completely redesigned interface with box-drawing characters and premium styling
 - **New UIHelper.php**: Helper class for generating premium formatted messages
 - **Improved buttons**: Better inline keyboard layouts with emojis
@@ -25,6 +34,11 @@ A PHP Telegram bot designed for educational purposes. This bot interacts with us
 ├── setup_webhook.php      # Manual webhook setup
 ├── Telegram.php           # Telegram API wrapper
 ├── UIHelper.php           # UI helper for premium messages
+├── data/                  # Persistent user data (auto-saved on startup)
+│   ├── users.json         # All registered users
+│   ├── premium.json       # Premium users with expiration
+│   ├── keys.json          # Generated keys
+│   └── admins.json        # Admin user IDs
 ├── database/              # Database documentation
 │   └── database_structure.sql # SQL schema (PostgreSQL)
 ├── Gateway/               # Payment gateway integrations
