@@ -323,7 +323,7 @@ $mgs = ($curl::ParseString($req2->body, '"text":"', '"'));
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
 $timet = substr($tiempo, 0, 4);
-edit_message($chatId,$message_id_1,$keyboard,urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $- Stripe Auth
+edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $- Stripe Auth
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>

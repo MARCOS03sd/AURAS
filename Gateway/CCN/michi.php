@@ -385,7 +385,7 @@ $mgs = str_replace('           ', '', $mgs);
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
 $tiempo = substr($tiempo, 0, 4);
-edit_message($chatId,$message_id_1,$keyboard,urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Braintree Auth
+edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Braintree Auth
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>

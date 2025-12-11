@@ -262,7 +262,7 @@ $enrolled = json_decode($req2->body, true)['paymentMethod']['threeDSecureInfo'][
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
 $tiempo = substr($tiempo, 0, 4);
-edit_message($chatId,$message_id_1,$keyboard,urlencode("<b>ϟ CHECKING YOUR CARD
+edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>ϟ CHECKING YOUR CARD
 [ ALMOST FINISHED 🟩 ]
 Gateway » Braintree 3D
 CARD » <code>$cc|$mes|$ano|$cvv</code>
