@@ -26,6 +26,7 @@ $imagenes = array();
 }
 
 if (strpos($message, "/cmds")===0 or strpos($message, "!cmds")===0 or strpos($message, ".cmds")===0){
+    global $roles;
     $phpversion = PHP_VERSION;
  
 $idioma_cambiar = IdiomaUser($gId);
@@ -33,8 +34,13 @@ if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
 
-
-$gd = $db->getValue("gater_status", "count(*)");
+// Usar PostgreSQL en lugar de MySQL
+$gd_result = @pg_query($roles, "SELECT COUNT(*) as total FROM gater_status");
+$gd = 0;
+if ($gd_result) {
+    $row = pg_fetch_assoc($gd_result);
+    $gd = $row['total'] ?? 0;
+}
 
 $photo = $imagenes[$i];
         bot('sendPhoto',[
