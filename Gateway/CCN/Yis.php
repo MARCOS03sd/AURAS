@@ -5,7 +5,7 @@ sendaction($chatId, typing);
 $NameGater ='Yiris';
 $gateway = '/ys :'.$NameGater;
 Contador($gateway);
-    if($userId == "5168647868"){
+    if($userId == "5466915332"){
         goto a;
     }
 is_gateroff($NameGater); //off Gater

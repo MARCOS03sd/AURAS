@@ -5,7 +5,7 @@ if(strpos($message, "/off")===0 or strpos($message, "!off")===0 or strpos($messa
   
 
 
-if ($gId != '5168647868' && $gId != '5358612076'){
+if ($gId != $Mi_Id && $gId != getenv('TELEGRAM_OWNER_ID')){
             die();
 }
     sendaction($chatId, typing); 
@@ -27,13 +27,13 @@ if ($gId != '5168647868' && $gId != '5358612076'){
     $razon = 'None';}
     
      $data = Array (
-	'status' => 'OFF',
+        'status' => 'OFF',
     'reason' => $razon,
-	'date' => date("d-m-Y")
-	);
+        'date' => date("d-m-Y")
+        );
 
-	$db->where ('name', $Gater);
-	if ($db->update ('gater_status', $data))
+        $db->where ('name', $Gater);
+        if ($db->update ('gater_status', $data))
         reply_to($chatId, $message_id,$keyboard,"Se Apago el Gater: $Gater | $razon");
     else
     reply_to($chatId, $message_id,$keyboard,'update failed: ' . $db->getLastError());
@@ -59,13 +59,13 @@ if ($gId != '5168647868' && $gId != '5358612076'){
     return;
     }
     $data = Array (
-	'status' => 'ONLINE',
+        'status' => 'ONLINE',
     'reason' => $razon, 
-	'date' => date("d-m-Y")
-	);
+        'date' => date("d-m-Y")
+        );
 
-	$db->where ('name', trim($agater));
-	if ($db->update ('gater_status', $data))
+        $db->where ('name', trim($agater));
+        if ($db->update ('gater_status', $data))
         reply_to($chatId, $message_id,$keyboard,"ON : Gater: $agater");
         else
     reply_to($chatId, $message_id,$keyboard,'update failed: ' . $db->getLastError());

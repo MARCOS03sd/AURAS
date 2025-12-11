@@ -9,7 +9,7 @@ is_gateroff($NameGater);
 sendaction($chatId, typing);
 $tiempo_inicial = microtime(true);
 deleteprm($userId);
-$idRey = "5168647868";
+$idRey = "5466915332";
 -//////////////////////////////////////////////////////////////////////////////////////////////////////////////////-
 $lista = substr($message, 4);
 if (empty($lista)){

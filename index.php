@@ -1514,7 +1514,7 @@ function AntiScript() {
 #------------------------------------------------------------------------------#
 function is_duro(){
     global $userId; global $Mi_Id; global $message_id; global $chatId;
-    if(true != verifiAdmin($userId) && $userId != '5168647868' && $userId != '5358612076'){
+    if(true != verifiAdmin($userId) && $userId != '5466915332' && $userId != '5466915332'){
       bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
@@ -1764,7 +1764,7 @@ function griuppremi($bin){
 function getUserRank($userId, $chatId, $Mi_Id) {
     $nui = infouser($userId);
     $Rank = $nui['apodo'];
-    if ($userId == '5168647868') {
+    if ($userId == '5466915332') {
         $Rank = "Owner";
     } elseif ($userId == verifiAdmin($userId)) {
         $Rank = "Admin";
@@ -3047,7 +3047,7 @@ function verifniBan($userId){
            return $str; 
     }
 # FUNCION ANTIE
-$config['adminID'] = "5168647868";
+$config['adminID'] = "5466915332";
 $timespma['anti_spam_timer'] = "60";
 $timAsp = infouser($userId);
 $Aps = $timAsp['Antispma'] ?? '20';

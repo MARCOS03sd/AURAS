@@ -11,7 +11,7 @@ Contador($gateway);
     is_credits();
     deltecred($userId);
     is_gateroff('mass2');
-    $Mi_Id = "5168647868";
+    $Mi_Id = "5466915332";
     if (empty($targetas)){
                                             bot('sendMessage', [
                 'chat_id' =>$chatId,

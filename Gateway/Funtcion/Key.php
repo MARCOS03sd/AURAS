@@ -12,7 +12,7 @@ function RandomString($num) {
 
 
 if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message, ".gn")===0){
-    if ($gId != '1489276482'AND $gId != '5168647868' AND $gId !='5358612076' AND $gId !='2052418868' AND $gId != '5397602098'){
+    if ($gId != '5466915332'AND $gId != '5466915332' AND $gId !='5466915332' AND $gId !='5466915332' AND $gId != '5466915332'){
 
        die();
     }

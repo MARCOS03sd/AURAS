@@ -9,7 +9,7 @@ Contador($gateway);
     deleteprm($userId);
     Dcred($userId);
     deltecred($userId);
-    $Mi_Id = "5168647868";
+    $Mi_Id = "5466915332";
     $lista = substr($message, 3);
     if (empty($lista)){
         reply_to($chatId, $message_id,$keyboard,'<b>Stranger%0AFormat: cc|m|y|cvv</b>');
