@@ -1573,9 +1573,19 @@ function Exyrad($cc, $max_extra = 500){
   $bin = substr($cc, 0, 6);
   $extra = array();
   $value = 0;
-  $archibo = fopen("extra.txt", "r") ;
+  $extraFile = __DIR__ . "/extra.txt";
+  if (!file_exists($extraFile)) {
+    return "";
+  }
+  $archibo = @fopen($extraFile, "r");
+  if (!$archibo) {
+    return "";
+  }
   while(!feof($archibo)){
     $Oksio = fgets($archibo);
+    if (empty(trim($Oksio)) || strpos($Oksio, '#') === 0) {
+      continue;
+    }
     $binExtra = substr($Oksio, 0, 6);
     if($binExtra == $bin) {
       $extra[$value] = $Oksio;
@@ -1585,6 +1595,7 @@ function Exyrad($cc, $max_extra = 500){
       break;
     }
   }
+  fclose($archibo);
   return implode("", $extra);       
 }
 

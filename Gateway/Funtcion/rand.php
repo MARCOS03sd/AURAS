@@ -67,25 +67,38 @@ if (strlen($Comu) > 2 || !in_array(strtolower($Comu), $countryCodes)) {
 
 
 $client = new Client([
-    'verify' => false,  
+    'verify' => false,
+    'timeout' => 30,
+    'connect_timeout' => 10,
 ]);
 
-$res = $client->request('GET', "https://www.fakexy.com/fake-address-generator-$Comu");
-
-$html = (string) $res->getBody();
+try {
+    $res = $client->request('GET', "https://www.fakexy.com/fake-address-generator-$Comu");
+    $html = (string) $res->getBody();
+} catch (Exception $e) {
+    error_log("Fake address API error: " . $e->getMessage());
+    reply_to($chatId, $message_id, $keyboard, '<b>Error al obtener datos. Intenta de nuevo.</b>');
+    exit();
+}
 
 $dom = new DOMDocument;
 @$dom->loadHTML($html);
 
 $xpath = new DOMXPath($dom);
 
+$streetNode = $xpath->query('//td[text()="Street"]/following-sibling::td')->item(0);
+$cityNode = $xpath->query('//td[text()="City/Town"]/following-sibling::td')->item(0);
+$stateNode = $xpath->query('//td[text()="State/Province/Region"]/following-sibling::td')->item(0);
+$zipNode = $xpath->query('//td[text()="Zip/Postal Code"]/following-sibling::td')->item(0);
+$phoneNode = $xpath->query('//td[text()="Phone Number"]/following-sibling::td')->item(0);
+$countryNode = $xpath->query('//td[text()="Country"]/following-sibling::td')->item(0);
 
-$street = $xpath->query('//td[text()="Street"]/following-sibling::td')->item(0)->nodeValue ?? "none";
-$city = $xpath->query('//td[text()="City/Town"]/following-sibling::td')->item(0)->nodeValue ?? "none";
-$state = $xpath->query('//td[text()="State/Province/Region"]/following-sibling::td')->item(0)->nodeValue ?? "none";
-$zip = $xpath->query('//td[text()="Zip/Postal Code"]/following-sibling::td')->item(0)->nodeValue ?? "none";
-$phone = $xpath->query('//td[text()="Phone Number"]/following-sibling::td')->item(0)->nodeValue ?? "none";
-$country = $xpath->query('//td[text()="Country"]/following-sibling::td')->item(0)->nodeValue ?? "none";
+$street = $streetNode ? $streetNode->nodeValue : "N/A";
+$city = $cityNode ? $cityNode->nodeValue : "N/A";
+$state = $stateNode ? $stateNode->nodeValue : "N/A";
+$zip = $zipNode ? $zipNode->nodeValue : "N/A";
+$phone = $phoneNode ? $phoneNode->nodeValue : "N/A";
+$country = $countryNode ? $countryNode->nodeValue : strtoupper($Comu);
 
 
 
