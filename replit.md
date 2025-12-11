@@ -90,6 +90,12 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Broadcast System** - New /broadcast command for owner to send messages to all users (Tool/seedmesaa.php)
+- **Template System** - Configurable templates for gateway responses (Tool/templates.php)
+  - Commands: /settemplate, /viewtemplates, /showtemplate, /resettemplate
+  - Variables: {gateway_name}, {card}, {response}, {country}, {emoji}, etc.
+- **Auto Registration** - Users are automatically registered when they interact with the bot (Tool/auto_register.php)
+- **Premium Verification Fix** - Improved veritimepremium() to check expiration dates
 - **Added auto webhook configuration** - Webhook configures automatically on startup
 - **Dynamic image URLs** - Banner images use current domain
 - **COMPLETE PostgreSQL Migration** - All files migrated from MySQL to PostgreSQL:

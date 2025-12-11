@@ -3416,14 +3416,21 @@ function sendPhoto($chat_id,$text,$photo,$keyboard,$message_id){
 
 function veritimepremium($userID){
     global $roles;
-    $veripremium = "SELECT * FROM prmiumtime WHERE userid='$userID'";
-    $res = pg_query($roles, $veripremium);
-    if (pg_num_rows($res) != 0) {
-        return true;
-    }else{
-        #logsummary("ERROR");
-        return False;
+    if (empty($userID) || !$roles) {
+        return false;
     }
+    $userID_escaped = pg_escape_string($roles, $userID);
+    $veripremium = "SELECT * FROM prmiumtime WHERE userid='$userID_escaped'";
+    $res = @pg_query($roles, $veripremium);
+    if ($res && pg_num_rows($res) != 0) {
+        $row = pg_fetch_assoc($res);
+        $timedate = isset($row['timedate']) ? (int)$row['timedate'] : 0;
+        if ($timedate > 0 && $timedate > time()) {
+            return true;
+        }
+        return false;
+    }
+    return false;
 }
 
 function timepremi($bin){ 
