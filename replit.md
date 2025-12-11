@@ -131,6 +131,26 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Premium Status Shows FREE** - Fixed verifiPremium() to check expiration time
+  - Problem: verifiPremium() only checked if user existed in prmiumtime table, not if subscription expired
+  - Solution: Now checks if timedate > current time before returning true
+- **Bug Fix: /padd Already Has Premium** - Fixed /padd command to use UPSERT
+  - Problem: INSERT failed when user already had premium, showing error instead of updating
+  - Solution: Now checks if user exists and uses UPDATE instead of INSERT
+- **Premium Plans System** - Added support for predefined plans
+  - Plans: STUDENT (17 days, $4), PERSONAL (30 days, $7), BUSINESS (34 days, $8)
+  - Usage: /padd USER_ID|STUDENT or /padd USER_ID|30d (custom time)
+  - Added 'plan' column to prmiumtime table
+- **New /buy Command** - Shows available premium plans with prices
+  - Interactive buttons for each plan
+  - Contact owner button for purchases
+  - Also available as /planes or /plans
+- **Improved /me Command** - Now shows premium plan info
+  - Added support for /me alias (in addition to /myid)
+  - Shows plan name when user is premium
+  - Added "Buy Premium" button to profile
+- **New /premove Command** - Remove premium from a user
+  - Usage: /premove USER_ID or /pdel USER_ID
 - **Bug Fix: Owner/Admin Permission Check** - Fixed bug where owner could not use special commands
   - Problem: is_duro() compared IDs directly without type normalization, and owner was not recognized
   - Solution: is_duro() now uses isOwner() function for proper comparison

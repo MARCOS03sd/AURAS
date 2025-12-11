@@ -3188,10 +3188,12 @@ function verifiPremium($userID) {
         return true;
     }
     $userID = pg_escape_string($roles, strval($userID));
-    $res = @pg_query($roles, "SELECT COUNT(*) as cnt FROM prmiumtime WHERE userid='$userID'");
-    if ($res) {
+    $currentTime = time();
+    $res = @pg_query($roles, "SELECT timedate FROM prmiumtime WHERE userid='$userID'");
+    if ($res && pg_num_rows($res) > 0) {
         $row = pg_fetch_assoc($res);
-        if ($row && $row['cnt'] > 0) {
+        $timedate = isset($row['timedate']) ? (int)$row['timedate'] : 0;
+        if ($timedate > 0 && $timedate > $currentTime) {
             return true;
         }
     }

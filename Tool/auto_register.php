@@ -109,7 +109,8 @@ function getUserInfo($searchUserId) {
                  WHEN p.userid IS NOT NULL AND CAST(p.timedate AS BIGINT) > $currentTime THEN 'Premium'
                  ELSE 'Free' END as role,
             p.timedate as premium_expires,
-            p.apodo
+            p.apodo,
+            p.plan
             FROM userpublic u 
             LEFT JOIN prmiumtime p ON u.iduser = p.userid 
             LEFT JOIN admin a ON u.iduser = a.userid

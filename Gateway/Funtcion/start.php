@@ -73,14 +73,16 @@ $imagenes = array();
     ]);    
 }
 
-if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0 or strpos($message, "/id")===0 or strpos($message, "!id")===0 or strpos($message, ".id")===0){
+if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0 or strpos($message, "/id")===0 or strpos($message, "!id")===0 or strpos($message, ".id")===0 or strpos($message, "/me")===0 or strpos($message, "!me")===0 or strpos($message, ".me")===0){
     sendaction($chatId, typing);
     
     $userInfo = getUserInfo($userId);
     $role = $userInfo['role'] ?? 'Free';
     $apodo = $userInfo['apodo'] ?? '';
+    $plan = $userInfo['plan'] ?? '';
     $premiumExpires = '';
     $premiumStatus = '🔴 Inactive';
+    $planInfo = '';
     
     if (!empty($userInfo['premium_expires'])) {
         $expireTime = (int)$userInfo['premium_expires'];
@@ -97,11 +99,15 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
             if ($minutes > 0) $timeText .= "{$minutes}m";
             
             $expireDate = date('d/m/Y H:i', $expireTime);
-            $premiumExpires = "\n⏳ <b>Expires:</b> {$expireDate}\n⌛ <b>Time left:</b> " . trim($timeText);
+            $premiumExpires = "\n║  ⏳ Expira: {$expireDate}\n║  ⌛ Restante: " . trim($timeText);
             $premiumStatus = '🟢 Active';
+            
+            if (!empty($plan)) {
+                $planInfo = "\n║  📋 Plan: <code>$plan</code>";
+            }
         } else {
             $expiredDate = date('d/m/Y H:i', $expireTime);
-            $premiumExpires = "\n❌ <b>Expired on:</b> {$expiredDate}";
+            $premiumExpires = "\n║  ❌ Expirado: {$expiredDate}";
             $premiumStatus = '🔴 Expired';
         }
     }
@@ -123,7 +129,7 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
 ║  👤 Username: @$username
 ║  📛 Nombre: $firstname
 ╠══════════════════════════════╣
-║  $rankEmoji Rango: <code>$rankText</code>
+║  $rankEmoji Rango: <code>$rankText</code>$planInfo
 ║  📊 Estado: $premiumStatus$premiumExpires
 ╠══════════════════════════════╣
 ║  📋 Toca tu ID para copiarlo!
@@ -134,6 +140,9 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
             [
                 ['text' => '⚡ Gateways', 'callback_data' => 'tpgate'],
                 ['text' => '🛠️ Tools', 'callback_data' => 'tool']
+            ],
+            [
+                ['text' => '💎 Comprar Premium', 'callback_data' => 'buyplan']
             ],
             [
                 ['text' => '📋 Comandos', 'callback_data' => 'return']

@@ -40,6 +40,7 @@ function initializeDatabase() {
             apodo VARCHAR(100) DEFAULT 'Premium',
             antispma INTEGER DEFAULT 20,
             idioma VARCHAR(10) DEFAULT 'es',
+            plan VARCHAR(50) DEFAULT 'Custom',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )",
         
@@ -171,6 +172,8 @@ function initializeDatabase() {
             $errors[] = pg_last_error($conn);
         }
     }
+    
+    @pg_query($conn, "ALTER TABLE prmiumtime ADD COLUMN IF NOT EXISTS plan VARCHAR(50) DEFAULT 'Custom'");
     
     if (!empty($errors)) {
         error_log("DB Init errors: " . implode(", ", $errors));
