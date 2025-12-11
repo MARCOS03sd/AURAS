@@ -1652,12 +1652,15 @@ function random_ua() {
 }
 
 function infouser($userId) {
-    global $base_bot;
-    $base_bot->conectar();
-    $query = "SELECT * FROM prmiumtime WHERE userid = $userId LIMIT 1";
-    $query = $base_bot->consulta($query);
+    global $roles;
+    $userId = pg_escape_string($roles, $userId);
+    $query = "SELECT * FROM prmiumtime WHERE userid = '$userId' LIMIT 1";
+    $result = @pg_query($roles, $query);
     
-    return $query[0];
+    if ($result && pg_num_rows($result) > 0) {
+        return pg_fetch_assoc($result);
+    }
+    return [];
 }
 
 function CookieMx($userId) {
