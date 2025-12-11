@@ -20,7 +20,7 @@ flush();
 
 //do processing here
 
-require "/home/arturo/www/MultiHilos/CardProcessor.php";
+require __DIR__ . "/MultiHilos/CardProcessor.php";
 require __DIR__ . "/Encryptions/Encryptions_Adyen.php";
 require __DIR__ . '/Telegram.php';
 require __DIR__ . '/MysqliDb.php';
@@ -344,78 +344,78 @@ function Contador($gateway) {
 function is_valid_year($ano)
 {
 
-	if (strlen($ano) == 4 || strlen($ano) == 2) {
+        if (strlen($ano) == 4 || strlen($ano) == 2) {
 
-		if ($ano >= 23 and $ano <= 40 || $ano >= 2023 and $ano <= 2040) return true;
-		return false;
-		
-	} else {
-		return false;
-	}
+                if ($ano >= 23 and $ano <= 40 || $ano >= 2023 and $ano <= 2040) return true;
+                return false;
+                
+        } else {
+                return false;
+        }
 }
 function Is_ValidMes($mes)
 {
-	if (strlen($mes) <= 2) {
+        if (strlen($mes) <= 2) {
 
-		if ($mes >= 01 and $mes <= 12) return true;
-		return false;
+                if ($mes >= 01 and $mes <= 12) return true;
+                return false;
 
-	} else {
-		return false;
-	}
+        } else {
+                return false;
+        }
 }
 
 
 
 function TypeCard($input){
-	if($input[0] >= 3 and $input[0] <= 6) return true;
-	return false;
+        if($input[0] >= 3 and $input[0] <= 6) return true;
+        return false;
 }
 function NumberLeng($input){
-	if(TypeCard($input)){
-		if ($input[0] == 3) {
-			if (strlen($input) == 15) return true;
-		}else{
-			if (strlen($input) == 16) return true;
-			return false;
-		}
-	} return false;
+        if(TypeCard($input)){
+                if ($input[0] == 3) {
+                        if (strlen($input) == 15) return true;
+                }else{
+                        if (strlen($input) == 16) return true;
+                        return false;
+                }
+        } return false;
 }
 function cleanData($input){
-	$input = str_replace(['CVV2', 'cvv2'], ' ', $input);
-	$input = preg_replace("/\r|\n/", ' ', $input);
-	$input = preg_replace("/[^0-9]/", ' ', $input);
-	$input = preg_replace('/\s+/', ' ', $input);
-	$input = trim($input, ' ');
-	return $input;
+        $input = str_replace(['CVV2', 'cvv2'], ' ', $input);
+        $input = preg_replace("/\r|\n/", ' ', $input);
+        $input = preg_replace("/[^0-9]/", ' ', $input);
+        $input = preg_replace('/\s+/', ' ', $input);
+        $input = trim($input, ' ');
+        return $input;
 }
 
 function Parser1($input){
-	$input = cleanData($input);
-	$input = explode(' ', $input);
+        $input = cleanData($input);
+        $input = explode(' ', $input);
 
-	$card = [];
+        $card = [];
 
-	if (NumberLeng($input[0])) {
-		$card['card'] = $input[0];
-	}elseif (NumberLeng($input[1])) {
-		$card['card'] = $input[1];
-	}elseif (NumberLeng($input[2])) {
-		$card['card'] = $input[2];
-	}elseif (NumberLeng($input[3])) {
-		$card['card'] = $input[3];
-	}elseif (NumberLeng($input[4])) {
-		$card['card'] = $input[4];
-	}elseif (NumberLeng($input[5])) {
-		$card['card'] = $input[5];
-	}
+        if (NumberLeng($input[0])) {
+                $card['card'] = $input[0];
+        }elseif (NumberLeng($input[1])) {
+                $card['card'] = $input[1];
+        }elseif (NumberLeng($input[2])) {
+                $card['card'] = $input[2];
+        }elseif (NumberLeng($input[3])) {
+                $card['card'] = $input[3];
+        }elseif (NumberLeng($input[4])) {
+                $card['card'] = $input[4];
+        }elseif (NumberLeng($input[5])) {
+                $card['card'] = $input[5];
+        }
 
-	if ($card['card'][0] == 3) {
-		$card['Amex'] = true;
-	}else{
-		$card['Amex'] = false;
-	}
-	
+        if ($card['card'][0] == 3) {
+                $card['Amex'] = true;
+        }else{
+                $card['Amex'] = false;
+        }
+        
     if(Is_ValidMes($input[0])){
         $card["MES"] = $input[0];
     }elseif(Is_ValidMes($input[1])){
@@ -435,7 +435,7 @@ function Parser1($input){
     }
 
     if(is_valid_year($input[0])){
-    	$card["ANO"] = $input[0];
+        $card["ANO"] = $input[0];
     }elseif(is_valid_year($input[1])){
         $card["ANO"] = $input[1];
     }elseif(is_valid_year($input[2])){
@@ -455,55 +455,55 @@ function Parser1($input){
 
     if($card["Amex"] == true){
 
-    	if (strlen($input[0]) == 4 and $input[0] != $card["ANO"]) {
-    		$card["CVV"] = $input[0];
-    	}elseif (strlen($input[1]) == 4 and $input[1] != $card["ANO"]) {
-    		$card["CVV"] = $input[1];
-    	}elseif (strlen($input[2]) == 4 and $input[2] != $card["ANO"]) {
-    		$card["CVV"] = $input[2];
-    	}elseif (strlen($input[3]) == 4 and $input[3] != $card["ANO"]) {
-    		$card["CVV"] = $input[3];
-    	}elseif (strlen($input[4]) == 4 and $input[4] != $card["ANO"]) {
-    		$card["CVV"] = $input[4];
-    	}elseif (strlen($input[5]) == 4 and $input[5] != $card["ANO"]) {
-    		$card["CVV"] = $input[5];
-    	}elseif (strlen($input[0]) == 4) {
-    		$card["CVV"] = $input[0];
-    	}elseif (strlen($input[1]) == 4) {
-    		$card["CVV"] = $input[1];
-    	}elseif (strlen($input[2]) == 4) {
-    		$card["CVV"] = $input[2];
-    	}elseif (strlen($input[3]) == 4) {
-    		$card["CVV"] = $input[3];
-    	}elseif (strlen($input[4]) == 4) {
-    		$card["CVV"] = $input[4];
-    	}elseif (strlen($input[5]) == 4) {
-    		$card["CVV"] = $input[5];
-    	}
+        if (strlen($input[0]) == 4 and $input[0] != $card["ANO"]) {
+                $card["CVV"] = $input[0];
+        }elseif (strlen($input[1]) == 4 and $input[1] != $card["ANO"]) {
+                $card["CVV"] = $input[1];
+        }elseif (strlen($input[2]) == 4 and $input[2] != $card["ANO"]) {
+                $card["CVV"] = $input[2];
+        }elseif (strlen($input[3]) == 4 and $input[3] != $card["ANO"]) {
+                $card["CVV"] = $input[3];
+        }elseif (strlen($input[4]) == 4 and $input[4] != $card["ANO"]) {
+                $card["CVV"] = $input[4];
+        }elseif (strlen($input[5]) == 4 and $input[5] != $card["ANO"]) {
+                $card["CVV"] = $input[5];
+        }elseif (strlen($input[0]) == 4) {
+                $card["CVV"] = $input[0];
+        }elseif (strlen($input[1]) == 4) {
+                $card["CVV"] = $input[1];
+        }elseif (strlen($input[2]) == 4) {
+                $card["CVV"] = $input[2];
+        }elseif (strlen($input[3]) == 4) {
+                $card["CVV"] = $input[3];
+        }elseif (strlen($input[4]) == 4) {
+                $card["CVV"] = $input[4];
+        }elseif (strlen($input[5]) == 4) {
+                $card["CVV"] = $input[5];
+        }
 
     }else{
 
-    	if(strlen($input[0]) == 3) {
-    		$card["CVV"] = $input[0];
-    	}elseif (strlen($input[1]) == 3) {
-    		$card["CVV"] = $input[1];
-    	}elseif (strlen($input[2]) == 3) {
-    		$card["CVV"] = $input[2];
-    	}elseif (strlen($input[3]) == 3) {
-    		$card["CVV"] = $input[3];
-    	}elseif (strlen($input[4]) == 3) {
-    		$card["CVV"] = $input[4];
-    	}elseif (strlen($input[5]) == 3) {
-    		$card["CVV"] = $input[5];
-    	}
+        if(strlen($input[0]) == 3) {
+                $card["CVV"] = $input[0];
+        }elseif (strlen($input[1]) == 3) {
+                $card["CVV"] = $input[1];
+        }elseif (strlen($input[2]) == 3) {
+                $card["CVV"] = $input[2];
+        }elseif (strlen($input[3]) == 3) {
+                $card["CVV"] = $input[3];
+        }elseif (strlen($input[4]) == 3) {
+                $card["CVV"] = $input[4];
+        }elseif (strlen($input[5]) == 3) {
+                $card["CVV"] = $input[5];
+        }
 
     }
 
-	if (count($card) < 5) {
+        if (count($card) < 5) {
         $card['valid'] = "ERROR";
     }
 
-	return $card;
+        return $card;
 }
 
 
@@ -3159,7 +3159,7 @@ function updateAPIKey($userID,$key){
 
 
 function bannedbin($bin){
-	$bugbin = file_get_contents('banned.txt');
+        $bugbin = file_get_contents('banned.txt');
     $exploded = explode("\n", $bugbin);
     if (in_array($bin, $exploded)) {
     return true;
@@ -3323,11 +3323,11 @@ function timepremi($bin){
 }
 
 function sendaction($chatId, $action){
-	bot('sendchataction',[
-	'chat_id'=>$chatId,
-	'action'=>$action
-	]);
-	}
+        bot('sendchataction',[
+        'chat_id'=>$chatId,
+        'action'=>$action
+        ]);
+        }
     
     
     function calculartimepo($fechaini,$fechafinal){
@@ -3607,10 +3607,10 @@ function g($l, $k, $p){
 
 function capture($string, $start, $end)
 {
-	$str = explode($start, $string);
-	$str = explode($end, $str[1]);
-	$str = trim(strip_tags($str[0]));
-	return $str;
+        $str = explode($start, $string);
+        $str = explode($end, $str[1]);
+        $str = trim(strip_tags($str[0]));
+        return $str;
 }
 
 function value($str,$find_start,$find_end)
@@ -3730,7 +3730,7 @@ return sprintf('%04X%04X-%04X-%04X-%04X-%04X%04X%04X%04X%04X', mt_rand(0, 65535)
 // sendMessage($chatId,$keyboard,$rand);
 function edit_message($chatId,$message_id,$keyboard,$message) {
    $url = $GLOBALS[website]."/editMessageText?chat_id=".$chatId."&text=".$message."&message_id=".$message_id."&parse_mode=HTML";
-	file_get_contents($url);
+        file_get_contents($url);
 }
 function editMessage ($chatId, $message,$message_id,$keywords){
 global $botToken;

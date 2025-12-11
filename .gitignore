@@ -54,7 +54,12 @@ Thumbs.db
 
 # Archivos de composer (vendor)
 vendor/
+Capsolver/vendor/
+V2SOLVER/vendor/
+traductor/vendor/
+traductor/Dector/vendor/
 composer.lock
+*.lock
 
 # Archivos de node
 node_modules/
