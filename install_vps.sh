@@ -44,8 +44,9 @@ if [ -z "$DOMAIN" ]; then
     exit 1
 fi
 
-read -p "Contrasena para PostgreSQL [bot_secure_pass]: " DB_PASS
-DB_PASS=${DB_PASS:-bot_secure_pass}
+# Generar contrasena automatica para PostgreSQL
+DB_PASS=$(openssl rand -base64 12 | tr -dc 'a-zA-Z0-9' | head -c 16)
+echo "Contrasena PostgreSQL generada automaticamente: $DB_PASS"
 
 read -p "Puerto para WebSocket [8080]: " WS_PORT
 WS_PORT=${WS_PORT:-8080}

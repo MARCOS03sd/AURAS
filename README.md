@@ -48,9 +48,10 @@ sudo bash install_vps.sh
 
 El instalador te pedira:
 - Token del bot de Telegram
-- Tu ID de Telegram
+- Tu ID de Telegram  
 - Dominio o IP del servidor
-- Contrasena para PostgreSQL
+
+**NOTA:** En Replit NO necesitas configurar base de datos, ya esta automatica.
 
 ---
 
@@ -86,8 +87,9 @@ BOT_DIR="/var/www/telegram-bot"
 read -p "Token del Bot: " BOT_TOKEN
 read -p "Tu ID Telegram: " OWNER_ID
 read -p "Dominio/IP (sin https://): " DOMAIN
-read -p "Password PostgreSQL [bot_pass]: " DB_PASS
-DB_PASS=${DB_PASS:-bot_pass}
+# Generar password automatico
+DB_PASS=$(openssl rand -base64 12 | tr -dc 'a-zA-Z0-9' | head -c 16)
+echo "Password PostgreSQL: $DB_PASS (guarda esto)"
 
 # Actualizar sistema
 echo -e "${YELLOW}[1/10] Actualizando sistema...${NC}"
