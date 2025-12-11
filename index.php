@@ -1924,13 +1924,13 @@ function getUserRank($userId, $chatId, $Mi_Id) {
     $Rank = $nui['apodo'];
     if ($userId == $Mi_Id) {
         $Rank = "Owner";
-    } elseif ($userId == verifiAdmin($userId)) {
+    } elseif (verifiAdmin($userId)) {
         $Rank = "Admin";
-    } elseif ($userId == veritimepremium($userId)) {
-        $Rank = $nui['apodo'];
-    } elseif ($chatId == verifiCharAdmin($chatId)) {
+    } elseif (veritimepremium($userId)) {
+        $Rank = $nui['apodo'] ?: "Premium";
+    } elseif (verifiCharAdmin($chatId)) {
         $Rank = "Free User";
-    } elseif ($userId == verifiUser($userId)) {
+    } elseif (verifiUser($userId)) {
         $Rank = "Free user";
     } else {
         $Rank = "Free user";
