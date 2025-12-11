@@ -1339,9 +1339,10 @@ function generar_nombre_aleatorio() {
   }
 function roles($user){ 
     global $roles; 
+    $user = pg_escape_string($roles, $user);
     $rolesu = "SELECT roles FROM userrita WHERE useid= '$user'"; 
-    $res = pg_query($roles, $rolesu); 
-    if (pg_num_rows($res) != 0) { 
+    $res = @pg_query($roles, $rolesu); 
+    if ($res && pg_num_rows($res) != 0) { 
         while ($fila = pg_fetch_array($res)) { 
             return $fila['roles'];
         }
@@ -1438,9 +1439,14 @@ function is_valid_card_type($cc, $chatId, $message_id, $keyboard){
     }
 }
 #------------------------------------------------------------------------------#
+function isOwner($userId) {
+    global $Mi_Id;
+    return strval($userId) === strval($Mi_Id);
+}
 function is_freeuser(){
     global $userId; global $Mi_Id; global $message_id; global $chatId;
-    if(true != verifiCharAdmin($chatId) AND true != verifiPremium($userId) AND true != verifiAdmin($userId)  AND true != veritimepremium($userId) AND $userId != $Mi_Id){
+    if(isOwner($userId)) return;
+    if(true != verifiCharAdmin($chatId) AND true != verifiPremium($userId) AND true != verifiAdmin($userId)  AND true != veritimepremium($userId)){
       bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
@@ -1455,7 +1461,8 @@ function is_freeuser(){
 }
 function is_premium(){
     global $userId; global $Mi_Id; global $message_id; global $chatId;
-    if (true != verifiPremium($userId) AND true != verifiAdmin($userId) AND true != veritimepremium($userId) AND $userId != $Mi_Id) {
+    if(isOwner($userId)) return;
+    if (true != verifiPremium($userId) AND true != verifiAdmin($userId) AND true != veritimepremium($userId)) {
       bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
@@ -1580,9 +1587,10 @@ function Exyrad($cc, $max_extra = 500){
 function Credis($userId)
 {
     global $roles;
+    $userId = pg_escape_string($roles, $userId);
     $veripremium = "SELECT * FROM creditos WHERE userdid='$userId'";
-    $res = pg_query($roles, $veripremium);
-    if (pg_num_rows($res) != 0) {
+    $res = @pg_query($roles, $veripremium);
+    if ($res && pg_num_rows($res) != 0) {
         while ($fila = pg_fetch_array($res)) {
             $row = array();
             $fila[$row];
@@ -1708,12 +1716,12 @@ Function deltecred($id){
 
 function USERCRED($userID){
         global $roles;
+        $userID = pg_escape_string($roles, $userID);
         $veripremium = "SELECT * FROM creditos WHERE userdid='$userID'";
-        $res = pg_query($roles, $veripremium);
-        if (pg_num_rows($res) != 0) {
+        $res = @pg_query($roles, $veripremium);
+        if ($res && pg_num_rows($res) != 0) {
             return true;
         }else{
-            #logsummary("ERROR");
             return False;
         }
     }
@@ -1744,12 +1752,12 @@ function bininfo($bin) {
 #..... Verifcador Chat...#
 function verifiCharAdmin($userID){
         global $roles;
-        $chatidd = "SELECT * FROM gruoptime WHERE gruopid='$userID'";
-        $res = pg_query($roles, $chatidd);
-        if (pg_num_rows($res) != 0) {
+        $userID = pg_escape_string($roles, $userID);
+        $chatidd = "SELECT * FROM gruoptime WHERE groupid='$userID'";
+        $res = @pg_query($roles, $chatidd);
+        if ($res && pg_num_rows($res) != 0) {
             return true;
         }else{
-            #logsummary("ERROR");
             return False;
         }
     }
@@ -3203,7 +3211,6 @@ $directorios = [
     'Gateway/CCN/',
     'Gateway/CCN CHARGED/',
     'Gateway/Funtcion/',
-    'Gateway/Charged/',
     'Gateway/Free/',
     'Tool_Admin/',
     'Tool/',
