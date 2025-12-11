@@ -336,6 +336,9 @@ while ($retries < $maxRetries) {
 }
 
 $mgs = ($curl::ParseString(html_entity_decode($req2->body), '<div data-react-class="Flash" data-react-props="{"kind":"error","msg":"', '"}"'));
+$mgs2 = ($curl::ParseString(html_entity_decode($req2->body), '"msg":"', '"'));
+$mgs3 = ($curl::ParseString(html_entity_decode($req2->body), 'class="error">', '</'));
+$mgs4 = ($curl::ParseString(html_entity_decode($req2->body), '"message":"', '"'));
 
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
@@ -360,20 +363,60 @@ bot('editMessageText',[
 'reply_to_message_id'=> $message_id]);
 antisppre($gId);
 
+$bodyContent = $req2->body ?? '';
 
-
-if(substr_count($req2->body, 'The security code you entered does not match. Please update the CVV and try again.')){
+if(substr_count($bodyContent, 'The security code you entered does not match. Please update the CVV and try again.')){
 $status = "APPROVED ✅ ";
-$response = "The security code you entered does not match. Please update the CVV and try again. ";
-}elseif(substr_count($req2->body, 'Your billing address does not match the address on your account. Please update your address or contact your bank.')){
+$response = "CVV Mismatch - Card Valid";
+}elseif(substr_count($bodyContent, 'Your billing address does not match the address on your account. Please update your address or contact your bank.')){
 $status = "APPROVED #avs✅ ";
-$response = "Your billing address does not match the address on your account. Please update your address or contact your bank.";
-}elseif(substr_count($req2->body, 'Thank you for signing') || substr_count($req2->body, 'Just choose your download to get started')){
+$response = "AVS Mismatch - Card Valid";
+}elseif(substr_count($bodyContent, 'Thank you for signing') || substr_count($bodyContent, 'Just choose your download to get started')){
 $status = "APPROVED ✅ ";
 $response = "APPROVED";
+}elseif(substr_count($bodyContent, 'insufficient_funds') || substr_count($bodyContent, 'Insufficient funds')){
+$status = "APPROVED ✅ ";
+$response = "Insufficient Funds - Card Valid";
+}elseif(substr_count($bodyContent, 'do_not_honor') || substr_count($bodyContent, 'Do not honor')){
+$status = "DECLINED 🔴";
+$response = "Do Not Honor";
+}elseif(substr_count($bodyContent, 'card_declined') || substr_count($bodyContent, 'Card declined')){
+$status = "DECLINED 🔴";
+$response = "Card Declined";
+}elseif(substr_count($bodyContent, 'expired_card') || substr_count($bodyContent, 'card has expired') || substr_count($bodyContent, 'Card Expired')){
+$status = "DECLINED 🔴";
+$response = "Expired Card";
+}elseif(substr_count($bodyContent, 'incorrect_number') || substr_count($bodyContent, 'card number is incorrect')){
+$status = "DECLINED 🔴";
+$response = "Incorrect Number";
+}elseif(substr_count($bodyContent, 'invalid_cvc') || substr_count($bodyContent, 'security code is invalid')){
+$status = "DECLINED 🔴";
+$response = "Invalid CVC";
+}elseif(substr_count($bodyContent, 'fraudulent') || substr_count($bodyContent, 'suspected fraud')){
+$status = "DECLINED 🔴";
+$response = "Fraudulent Card";
+}elseif(substr_count($bodyContent, 'lost_card') || substr_count($bodyContent, 'stolen_card')){
+$status = "DECLINED 🔴";
+$response = "Lost/Stolen Card";
+}elseif(substr_count($bodyContent, 'pickup_card')){
+$status = "DECLINED 🔴";
+$response = "Pickup Card";
+}elseif(substr_count($bodyContent, 'processing_error') || substr_count($bodyContent, 'Processing error')){
+$status = "DECLINED 🔴";
+$response = "Processing Error";
+}elseif(substr_count($bodyContent, 'generic_decline')){
+$status = "DECLINED 🔴";
+$response = "Generic Decline";
+}elseif(substr_count($bodyContent, 'transaction_not_allowed')){
+$status = "DECLINED 🔴";
+$response = "Transaction Not Allowed";
 }else{
-$status = "DECLINED #DEAD ❌";
-$response = $mgs;
+$status = "DECLINED 🔴";
+$finalMsg = !empty($mgs) && $mgs != "null" ? $mgs : 
+           (!empty($mgs2) && $mgs2 != "null" ? $mgs2 : 
+           (!empty($mgs3) && $mgs3 != "null" ? $mgs3 : 
+           (!empty($mgs4) && $mgs4 != "null" ? $mgs4 : "Unknown Error")));
+$response = $finalMsg;
 }
 
 

@@ -339,9 +339,15 @@ $response = "<b>INCORRECT NUMBER</b>";
 }elseif (strpos($result2, "generic_decline")){
 $status = "<b>[ DECLINED 🔴 ]</b>";
 $response = "<b>GENERIC DECLINE</b>";
+}elseif (strpos($result2, "card_declined")){
+$status = "[ DECLINED 🔴 ]";
+$response = "Card Declined";
+}elseif (strpos($result2, "processing_error")){
+$status = "[ DECLINED 🔴 ]";
+$response = "Processing Error";
 }else{
 $status = "[ DECLINED 🔴 ]";
-$response = "Unknown Error";
+$response = !empty($message) && $message != "null" ? $message : "Unknown Error";
    }
    bot('editMessageText',[
     'chat_id'=>$chatId,
