@@ -17,10 +17,10 @@ if (in_array($cmd, array("/apo", ".apo", "!apo"))) {
         die();
     }
 
-    $sql = "UPDATE prmiumtime SET apodo = ? WHERE userid = ?";
-    $stmt = mysqli_prepare($roles, $sql);
-    mysqli_stmt_bind_param($stmt, "si", $apodo, $useid);
-    $result21 = mysqli_stmt_execute($stmt);
+    $useid = pg_escape_string($roles, $useid);
+    $apodo = pg_escape_string($roles, $apodo);
+    $sql = "UPDATE prmiumtime SET apodo = '$apodo' WHERE userid = '$useid'";
+    $result21 = @pg_query($roles, $sql);
 
     if ($result21) {
         bot('sendMessage', [
@@ -62,10 +62,10 @@ if ($cmd == "/aps" or $cmd == ".aps" or $cmd == "!aps") {
         die();
     }
 
-    $roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-    $stmt = mysqli_prepare($roles, "UPDATE prmiumtime SET Antispma = ? WHERE userid = ?");
-    mysqli_stmt_bind_param($stmt, "ii", $Tiempo, $useid);
-    $result = mysqli_stmt_execute($stmt);
+    $useid = pg_escape_string($roles, $useid);
+    $Tiempo = pg_escape_string($roles, $Tiempo);
+    $sql = "UPDATE prmiumtime SET antispma = '$Tiempo' WHERE userid = '$useid'";
+    $result = @pg_query($roles, $sql);
 
     if ($result) {
         bot('sendMessage', [
@@ -77,9 +77,6 @@ if ($cmd == "/aps" or $cmd == ".aps" or $cmd == "!aps") {
     } else {
         reply_to($chatId, $message_id, $keyboard, '<b>Error al modificar el tiempo de antispam</b>');
     }
-
-    mysqli_stmt_close($stmt);
-    mysqli_close($roles);
 }
 
 

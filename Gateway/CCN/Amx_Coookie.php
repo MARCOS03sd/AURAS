@@ -2,15 +2,14 @@
 list($cmd) = explode(" ", $message);
 if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
     $cookie = (substr($message, 4));
+    $cookie = pg_escape_string($roles, $cookie);
+    $gId_escaped = pg_escape_string($roles, $gId);
 
-    $conexion = new mysqli('mysql-arturo.alwaysdata.net', 'arturo', '15112003Aa!', 'arturo_dior');
-
-    // Supongamos que verificarDisponible es una función que devuelve 1 si existe un registro con $gId
-    $disponible = verificarDisponible($conexion, $gId);
+    $disponible = verificarDisponible($roles, $gId);
 
     if ($disponible == 1) {
-        $sql = "UPDATE Amx_cookie SET cookie='$cookie' WHERE userid='$gId';";
-        $result = mysqli_query($conexion, $sql);
+        $sql = "UPDATE Amx_cookie SET cookie='$cookie' WHERE userid='$gId_escaped';";
+        $result = @pg_query($roles, $sql);
         if ($result) {
             bot('sendMessage', [
                 'chat_id' => $chatId,
@@ -22,15 +21,15 @@ if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
             echo 'no se actualizó';
         }
     } else {
-        $sql = "INSERT INTO `Amx_cookie`(`userid`, `cookie`) VALUES (?, ?)";
-        $stmt = $conexion->prepare($sql);
-        $stmt->bind_param("ss", $gId, $cookie);
-        $stmt->execute();
-        bot('sendMessage', [
-            'chat_id' => $chatId,
-            'reply_to_message_id' => $message_id,
-            'parse_mode' => 'HTML',
-            'text' => "<b>COMPLETE COOKIE REGISTRATION</b>"
-        ]);
+        $sql = "INSERT INTO Amx_cookie(userid, cookie) VALUES ('$gId_escaped', '$cookie')";
+        $result = @pg_query($roles, $sql);
+        if ($result) {
+            bot('sendMessage', [
+                'chat_id' => $chatId,
+                'reply_to_message_id' => $message_id,
+                'parse_mode' => 'HTML',
+                'text' => "<b>COMPLETE COOKIE REGISTRATION</b>"
+            ]);
+        }
     }
 }
