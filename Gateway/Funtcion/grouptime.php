@@ -25,10 +25,13 @@ if(strpos($message, "/gropmod")===0 or strpos($message, "!gropmod")===0 or strpo
             die();
         }
     $fdoos = substr($timer, 0,1);
-    $link = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-    $sql = "INSERT INTO gruoptime (`gruopid`,`timedate`,`Name`) VALUES ('$userID','$timerunix','$nami')";
-        $err = mysqli_error($link);
-    if(mysqli_query($link, $sql)){
+    
+    $conn = getDbConnection();
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $nami_escaped = pg_escape_string($conn, $nami);
+    $sql = "INSERT INTO gruoptime (gruopid, timedate, name) VALUES ('$userID_escaped', '$timerunix', '$nami_escaped')";
+    
+    if(pg_query($conn, $sql)){
         bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,

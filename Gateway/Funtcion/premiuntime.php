@@ -24,9 +24,12 @@ $data = $cmd['data'];
             reply_to($chatId, $message_id,$keyboard,"<b> - [WARNING] No se esta detectando el id para añadir al usuario premium.</b>");
             die();
         }
-    $sql = "INSERT INTO prmiumtime (`userid`,`timedate`,`apodo`,`Antispma`,`Idioma`) VALUES ($userID,$timerunix,'Premium',15,'en')";
-    $err = mysqli_error($roles);
-    if(mysqli_query($roles, $sql)){
+    
+    $conn = getDbConnection();
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $sql = "INSERT INTO prmiumtime (userid, timedate, apodo, antispma, idioma) VALUES ('$userID_escaped', '$timerunix', 'Premium', 15, 'en')";
+    
+    if(pg_query($conn, $sql)){
         bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,

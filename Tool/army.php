@@ -548,12 +548,12 @@ Bot by  - 🝂 Thkss
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 $timest = time();
-$link = mysqli_connect("mysql-liam.alwaysdata.net", "liam_fredao", "ñOmKvSDu45FswdB5WLD0", "liam_druk");
-    $sql = "UPDATE antispam set last_checked_on = '".time()."' WHERE userid = '$gId'";
-    $result21 = mysqli_query($link, $sql);
-    $sql = "UPDATE antispampremiun set last_checked_on = '".time()."' WHERE userid = '$gId'";
-    $result21 = mysqli_query($link, $sql);
-mysqli_close($link);
+$conn = getDbConnection();
+$gId_escaped = pg_escape_string($conn, $gId);
+$sql = "UPDATE antispam SET last_checked_on = '".time()."' WHERE userid = '$gId_escaped'";
+@pg_query($conn, $sql);
+$sql = "UPDATE antispampremiun SET last_checked_on = '".time()."' WHERE userid = '$gId_escaped'";
+@pg_query($conn, $sql);
 die();
 }}
 

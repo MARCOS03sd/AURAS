@@ -32,9 +32,12 @@ if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message
     $three = RandomString(5);
     $four = RandomString(5);
     $key = 'Seller-'.$two.'-'.$three.'-'.$four.'-'.$username.'';
-    $sql = "INSERT INTO createkey (`key`,`timedate`) VALUES ('$key','$timerunix')";
-        $err = mysqli_error($roles);
-    if(mysqli_query($roles, $sql)){
+    
+    $conn = getDbConnection();
+    $key_escaped = pg_escape_string($conn, $key);
+    $sql = "INSERT INTO createkey (key, timedate) VALUES ('$key_escaped', '$timerunix')";
+    
+    if(pg_query($conn, $sql)){
     bot('sendMessage', [
         'chat_id' =>$chatId,
         'disable_web_page_preview' => true,
@@ -114,9 +117,12 @@ bot('sendMessage', [
     $three = RandomString(4);
     $four = RandomString(4);
     $key = 'RchkBot-'.$two.'-'.$three.'-'.$four.'-Prm';
-    $sql = "INSERT INTO createkey (`key`,`timedate`) VALUES ('$key','$timerunix')";
-        $err = mysqli_error($roles);
-    if(mysqli_query($roles, $sql)){
+    
+    $conn = getDbConnection();
+    $key_escaped = pg_escape_string($conn, $key);
+    $sql = "INSERT INTO createkey (key, timedate) VALUES ('$key_escaped', '$timerunix')";
+    
+    if(pg_query($conn, $sql)){
     bot('sendMessage', [
         'chat_id' =>$chatId,
         'disable_web_page_preview' => true,
@@ -156,31 +162,30 @@ bot('sendMessage', [
         ]);
     }
 }
+
 function timekey($bin){ 
-    global $roles; 
-    $veripremium = "SELECT timedate FROM createkey WHERE `key`='$bin'"; 
-    $res = mysqli_query($roles, $veripremium); 
-    if (mysqli_num_rows($res) != 0) { 
-        while ($fila = mysqli_fetch_array ($res)) { 
-            return $fila['timedate']; 
-    } 
-}else{
-    #logsummary("ERROR");
+    $conn = getDbConnection();
+    $bin_escaped = pg_escape_string($conn, $bin);
+    $veripremium = "SELECT timedate FROM createkey WHERE key='$bin_escaped'"; 
+    $res = pg_query($conn, $veripremium); 
+    if ($res && pg_num_rows($res) != 0) { 
+        $fila = pg_fetch_array($res);
+        return $fila['timedate']; 
+    }
     return False;
 }
-}
+
 function verfocarjey($userID){
-    global $roles;
-    $veripremium = "SELECT * FROM `createkey` WHERE `key`='$userID'";
-    $res = mysqli_query($roles, $veripremium);
-    if (mysqli_num_rows($res) != 0) {
+    $conn = getDbConnection();
+    $userID_escaped = pg_escape_string($conn, $userID);
+    $veripremium = "SELECT * FROM createkey WHERE key='$userID_escaped'";
+    $res = pg_query($conn, $veripremium);
+    if ($res && pg_num_rows($res) != 0) {
         return true;
-    }else{
-        #logsummary("ERROR");
-        return False;
     }
+    return False;
 }
-####################
+
 if(strpos($message, "/claim")===0 or strpos($message, "!claim")===0 or strpos($message, ".claim")===0){
     sendaction($chatId, typing); 
     $keye = substr($message, 7);
@@ -214,9 +219,9 @@ reply_to($chatId, $message_id,$keyboard,"<b>NO EXISTE LA KEY INGRESADA[INVALIDA]
             ],'resize_keyboard'=>true])
 ]);
         
-        $roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-        $sql = "INSERT INTO prmiumtime (`userid`,`timedate`,`apodo`,`Antispma`,`Idioma`) VALUES ('$userId','$timede','Premium',20,'es')";
-        $err = mysqli_error($roles);
+        $conn = getDbConnection();
+        $userId_escaped = pg_escape_string($conn, $userId);
+        $sql = "INSERT INTO prmiumtime (userid, timedate, apodo, antispma, idioma) VALUES ('$userId_escaped', '$timede', 'Premium', 20, 'es')";
         
 bot('sendMessage', [
             'chat_id' =>'-1002025503615',
@@ -226,21 +231,15 @@ bot('sendMessage', [
 <b>🝂 -Username:</b> @$username
 <b>🝂 -Userid:</b> [<code>$userId</code>]</b>"
         ]);
-    if(mysqli_query($roles, $sql)){
-        #logsummary("<b>[CORRECT] El Usuario:$userId a sido Eliminado de Premium.</b>");
+    if(pg_query($conn, $sql)){
         
     } else {
-        #logsummary("<b>EL USIARIO NO EXISTE XD</b>");
+        
     }
 
-    $conn = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-        $sql = "DELETE FROM createkey WHERE `key`='$keye'";
-        $err = mysqli_error($conn);
-        if (mysqli_query($conn, $sql)) {
-            #logsummary("<b>[CORRECT] El Usuario:$userId a sido Eliminado de Premium.</b>");
-        } else {
-            #logsummary("<b>EL USIARIO NO EXISTE XD</b>");
-        }
+    $keye_escaped = pg_escape_string($conn, $keye);
+    $sql = "DELETE FROM createkey WHERE key='$keye_escaped'";
+    pg_query($conn, $sql);
 } 
     
 

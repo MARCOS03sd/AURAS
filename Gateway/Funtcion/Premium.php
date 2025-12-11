@@ -14,9 +14,11 @@ if(strpos($message, "/addadmin")===0 or strpos($message, "!addadmin")===0 or str
             die();
         }
 
-    $sql = "INSERT INTO admin (`iduser`) VALUES ('$userIdD')";
-        $err = mysqli_error($rolesroles);
-    if(mysqli_query($roles, $sql)){
+    $conn = getDbConnection();
+    $userIdD_escaped = pg_escape_string($conn, $userIdD);
+    $sql = "INSERT INTO admin (iduser) VALUES ('$userIdD_escaped')";
+    
+    if(pg_query($conn, $sql)){
         $result = "<b>[CORRECT] El Usuario: <code>$userIdD</code> ya se Actualizo a Admin correctamente.</b>";
     }else{
         $result = "<b>Ya ese encuentran ese User en la BD Admin.</b>";
@@ -34,10 +36,10 @@ if(strpos($message, "/ban")===0 or strpos($message, "!ban")===0 or strpos($messa
                     reply_to($chatId, $message_id,$keyboard,"<b> - [WARNING] No se esta detectando el id para Banear.</b>");
                     die();
                 }
-            $roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-            $sql = "INSERT INTO ban (`iduser`) VALUES ($userId)";
-                $err = mysqli_error($roles);
-            if(mysqli_query($roles, $sql)){
+            $conn = getDbConnection();
+            $userId_escaped = pg_escape_string($conn, $userId);
+            $sql = "INSERT INTO ban (iduser) VALUES ('$userId_escaped')";
+            if(pg_query($conn, $sql)){
                 $result = "<b>[CORRECT] El Usuario: <code>$userId</code> a sido Baneado Del bot.</b>";
             }else{
                 $result = "<b>Estd User Ya esta Registrado en BD Ban.</b>";
@@ -45,7 +47,6 @@ if(strpos($message, "/ban")===0 or strpos($message, "!ban")===0 or strpos($messa
                 $response = urlencode("$result");
               reply_to($chatId,$message_id,$keyboard,$result);
             }
-#Delete Función
 
     if(strpos($message, "/unadmin")===0 or strpos($message, "!unadmin")===0 or strpos($message, ".unadmin")===0){
         sendaction($chatId, typing); 
@@ -58,10 +59,10 @@ if(strpos($message, "/ban")===0 or strpos($message, "!ban")===0 or strpos($messa
                 reply_to($chatId, $message_id,$keyboard,"<b> - [WARNING] No se esta detectando el id para eliminar de la sección Premium.</b>");
                 die();
             }
-        $roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-        $sql = "DELETE FROM admin WHERE iduser =$userId";
-            $err = mysqli_error($roles);
-        if(mysqli_query($roles, $sql)){
+        $conn = getDbConnection();
+        $userId_escaped = pg_escape_string($conn, $userId);
+        $sql = "DELETE FROM admin WHERE iduser = '$userId_escaped'";
+        if(pg_query($conn, $sql)){
             $result = "<b>[CORRECT] El Usuario: <code>$userId</code> a sido eliminado de la sección  Admkn.</b>";
         }else{
             $result = "<b>No existe en esta Bd Admin.</b>";
@@ -78,10 +79,10 @@ if(strpos($message, "/unban")===0 or strpos($message, "!unban")===0 or strpos($m
                     reply_to($chatId, $message_id,$keyboard,"<b> - [WARNING] No se esta detectando el id para eliminar de la sección Premium.</b>");
                     die();
                 }
-            $roles = mysqli_connect(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-            $sql = "DELETE FROM `ban` WHERE `iduser` = $userId";
-                $err = mysqli_error($roles);
-            if(mysqli_query($roles, $sql)){
+            $conn = getDbConnection();
+            $userId_escaped = pg_escape_string($conn, $userId);
+            $sql = "DELETE FROM ban WHERE iduser = '$userId_escaped'";
+            if(pg_query($conn, $sql)){
                 $result = "<b>[CORRECT] El Usuario: <code>$userId</code> a sido Desbaniado</b>";
             }else{
                 $result = "<b>No existe en esta Bd ban.</b>";

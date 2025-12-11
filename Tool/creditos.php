@@ -81,9 +81,11 @@ if(empty($ddd)){
     $timeCre = 'null';
 };
 
-$sql = "INSERT INTO creditos (`userdid`,`creditos`,`Tiempo`) VALUES ('$useid','$crrditos','$ddd')";
-$err = mysqli_error($roles);
-if(mysqli_query($roles, $sql)){
+$conn = getDbConnection();
+$useid_escaped = pg_escape_string($conn, $useid);
+$crrditos_escaped = pg_escape_string($conn, $crrditos);
+$sql = "INSERT INTO creditos (userdid, creditos, tiempo) VALUES ('$useid_escaped', '$crrditos_escaped', '$ddd')";
+if(pg_query($conn, $sql)){
     
     bot('sendMessage', [
         'chat_id' =>$chatId,
@@ -125,9 +127,10 @@ if(cmd($message, "ucrd")){
         reply_to($chatId, $message_id,$keyboard,'<b>No esta ingresando un Id</b>');
         die();
     }
-    $sql = "DELETE FROM creditos WHERE `creditos`.`userdid` = $auth";
-            $err = mysqli_error($roles);
-        if(mysqli_query($roles, $sql)){
+    $conn = getDbConnection();
+    $auth_escaped = pg_escape_string($conn, $auth);
+    $sql = "DELETE FROM creditos WHERE userdid = '$auth_escaped'";
+        if(pg_query($conn, $sql)){
             bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
