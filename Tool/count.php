@@ -1,7 +1,8 @@
 <?php
 list($cmd) = explode(" ", $message);
 if ($cmd == "/count" or $cmd == ".count" or $cmd == "!count") {
-    if ($userId != '5466915332' AND $userId != '5466915332') {
+    global $Mi_Id;
+    if ($userId != $Mi_Id) {
         die();
     }
     sendaction($chatId, typing);

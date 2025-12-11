@@ -6,10 +6,10 @@ $cmd = Command($message);
 if (strtolower($cmd['command']) == "padd") {  
 $data = $cmd['data'];
  
-    if ($gId != '5754215978' || $gId!= '6365131242'){
-            if($gId != $Mi_Id){
+    global $Mi_Id;
+    if ($gId != $Mi_Id){
             die();
-        }}
+        }
     $args = explode("|", $data);
     $userID = $args[0];
     $timer = $args[1];

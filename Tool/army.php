@@ -3,7 +3,7 @@ list($cmd) = explode(" ", $message);
 if($cmd == "/am" or $cmd == ".am" or $cmd == "!am"){
  $tiempo_inicial = microtime(true);
         deleteprm($userId);
-    $Mi_Id = "5466915332";
+    global $Mi_Id;
     $lista = substr($message, 4);
     unlink(getcwd().'/cookie.txt');
     if (empty($lista)){
@@ -31,8 +31,8 @@ if($userId == verifniBan($userId)){
 if ($userId != $Mi_Id ){
     if( $userId != verifiPremium($userId)){
         if($userId != verifiAdmin($userId)){
-			if($userId != veritimepremium($userId)){
-			bot('sendMessage', [
+                        if($userId != veritimepremium($userId)){
+                        bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
@@ -107,11 +107,9 @@ $country = $res['country'];
 $emoji = $res['Emoji'];
 if($userId == veritimepremium($userId)){
     goto j;
-    if($userId == '5466915332'){
+    if($userId == $Mi_Id){
         goto j;
-        if($userId == '5754215978'){
-        goto j;
-        }}}
+        }}
 if($scheme == 'PREPAID'){
     reply_to($chatId,$message_id,$keyboard,"<b>Binned Prepaid can only be verified in Private</b>.");
     die();
@@ -288,7 +286,7 @@ curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
 curl_setopt($ch, CURLOPT_COOKIEFILE, $cookies);
 curl_setopt($ch, CURLOPT_COOKIEJAR, $cookies);
 $curl = curl_exec($ch);
-						
+                                                
 
 $ch = curl_init();
 curl_setopt($ch, CURLOPT_PROXY, $socks5);

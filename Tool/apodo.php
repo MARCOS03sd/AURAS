@@ -4,8 +4,9 @@
 
 
 list($cmd) = explode(" ", $message);
-if (in_array($cmd, array("/apo", ".apo", "!apo"))) {    
-    if ($gId != '5754215978' && $gId != $Mi_Id) {
+if (in_array($cmd, array("/apo", ".apo", "!apo"))) {
+    global $Mi_Id;
+    if ($gId != $Mi_Id) {
         die();
     }
     $args = explode("|", substr($message, 4));
@@ -42,10 +43,9 @@ if (in_array($cmd, array("/apo", ".apo", "!apo"))) {
 
 list($cmd) = explode(" ", $message);
 if ($cmd == "/aps" or $cmd == ".aps" or $cmd == "!aps") {
-    if ($gId != '5754215978') {
-        if ($gId != $Mi_Id) {
+    global $Mi_Id;
+    if ($gId != $Mi_Id) {
             die();
-        }
     }
 
     $args = explode("|", substr($message, 4));

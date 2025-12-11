@@ -2,8 +2,9 @@
 
 date_default_timezone_set('America/Bogota');
 
-$anvil = '5466915332';
-$nova = '5754215978';
+global $Mi_Id;
+$anvil = $Mi_Id;
+$nova = $Mi_Id;
 
 if(strpos($message, "/gropmod")===0 or strpos($message, "!gropmod")===0 or strpos($message, ".gropmod")===0){
     sendaction($chatId, typing); 

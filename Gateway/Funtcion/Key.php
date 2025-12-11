@@ -12,8 +12,8 @@ function RandomString($num) {
 
 
 if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message, ".gn")===0){
-    if ($gId != '5466915332'AND $gId != '5466915332' AND $gId !='5466915332' AND $gId !='5466915332' AND $gId != '5466915332'){
-
+    global $Mi_Id;
+    if ($gId != $Mi_Id){
        die();
     }
         $args = explode("|", substr($message, 4));

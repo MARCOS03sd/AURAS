@@ -1,10 +1,11 @@
 <?php
-$Mi_Id = array("5466915332", "5466915332", "5466915332");
+global $Mi_Id;
+$ownerIds = array($Mi_Id);
 
 if(strpos($message, "/addadmin")===0 or strpos($message, "!addadmin")===0 or strpos($message, ".addadmin")===0){
     sendaction($chatId, typing); 
         $userIdD = substr($message, 10);
-        if (!in_array($gId, $Mi_Id)) {
+        if (!in_array($gId, $ownerIds)) {
             sendMessage($chatId, $keyboard, "<b>[STOP] Tu no eres un Owner del bot</b>.");
             die();
         }
@@ -48,7 +49,7 @@ if(strpos($message, "/ban")===0 or strpos($message, "!ban")===0 or strpos($messa
 
     if(strpos($message, "/unadmin")===0 or strpos($message, "!unadmin")===0 or strpos($message, ".unadmin")===0){
         sendaction($chatId, typing); 
-        if (!in_array($gId, $Mi_Id)) {
+        if (!in_array($gId, $ownerIds)) {
             sendMessage($chatId, $keyboard, "<b>[STOP] Tu no eres un Owner del bot</b>.");
             die();
         }

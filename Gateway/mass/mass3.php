@@ -16,7 +16,7 @@ $gateway = '/mass3 :'.$NameGater;
 Contador($gateway);
     deltecred($userId);
     is_gateroff('mass3');
-    $Mi_Id = "5466915332";
+    global $Mi_Id;
 $targetas = substr($message, 6);
 if(empty($targetas)){
 $targetas = $r_msg;

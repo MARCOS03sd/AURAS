@@ -4,7 +4,8 @@ if (strtolower($cmd['command']) == "mass8") {
     $data = $cmd['data'];
     $tiempo_inicial = microtime(true);
     
-if ($gId != '5466915332' && $gId != '5466915332')
+global $Mi_Id;
+if ($gId != $Mi_Id)
     {
             die();
     

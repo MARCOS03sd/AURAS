@@ -2,9 +2,8 @@
 
 
 if(strpos($message, "/addg")===0 or strpos($message, "!addg")===0 or strpos($message, ".addg")===0){
-    if ($userId == '5466915332'){
-          }
-          else{
+    global $Mi_Id;
+    if ($userId != $Mi_Id){
             exit();
           }
 $args = explode("|", substr($message, 6));

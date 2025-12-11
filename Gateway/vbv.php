@@ -3,7 +3,7 @@ if(strpos($message, '!vbv') === 0 or strpos($message, '/vbv') === 0 or strpos($m
     sendaction($chatId, typing);
     include '/CurlX.php';
     unlink(getcwd().'/cookie.txt');
-    $Mi_Id = "5466915332";
+    global $Mi_Id;
     $tiempo_inicial = microtime(true);
     deleteprm($userId);
     $lista = substr($message, 5);
@@ -40,8 +40,8 @@ if ($userId != $Mi_Id ){
     if(False == verifiCharAdmin($chatId)){
     if( False == verifiPremium($userId)){
         if(False == verifiAdmin($userId)){
-			if(False == veritimepremium($userId)){
-			bot('sendMessage', [
+                        if(False == veritimepremium($userId)){
+                        bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
