@@ -60,8 +60,11 @@ Node.js dependencies (for encryption):
 - **Created missing files/folders**: logs/, banned.txt, Tool/data.txt
 - **Improved deleteIdFromFile()** - Added file existence check
 - **Removed unused use statement** - Eliminated PHP warning
+- **Migrated from PostgreSQL to MySQL** - All pg_* functions converted to mysqli_*
+- **Updated config.php** - Now uses DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME variables
 
 ## Notes
 - This is a Telegram bot, not a web application
 - Requires external MySQL database configuration
 - Requires Node.js for some encryption features (Adyen)
+- **Important**: MySQL server must allow connections from Replit IP addresses
