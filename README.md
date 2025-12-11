@@ -144,6 +144,231 @@ $Mi_Id = "TU_TELEGRAM_ID";
 php index.php
 ```
 
+---
+
+## 🌐 Migración desde Replit a VPS Hostinger
+
+<div align="center">
+
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=🚀+GUÍA+DE+MIGRACIÓN+A+VPS+🚀;📦+DESDE+REPLIT+A+HOSTINGER+📦" alt="Typing SVG" />
+
+</div>
+
+### 📋 Prerrequisitos en tu VPS Hostinger
+
+Asegúrate de tener instalado en tu VPS:
+
+```bash
+✅ PHP 7.4+ con extensiones: curl, mysqli, json, mbstring, zip
+✅ MySQL/MariaDB 5.7+
+✅ Composer
+✅ Acceso SSH habilitado
+✅ Dominio o IP pública configurada
+```
+
+### 📥 Método 1: Descarga desde Replit (Recomendado)
+
+#### Paso 1: Descargar archivos desde Replit
+
+1. En tu proyecto de Replit, ve a **Files** (panel izquierdo)
+2. Haz clic en los **3 puntos (...)** en la parte superior del panel de archivos
+3. Selecciona **"Download as zip"**
+4. Se descargará un archivo `.zip` con todo el proyecto
+
+#### Paso 2: Subir archivos a VPS Hostinger
+
+```bash
+# Conectar a tu VPS por SSH
+ssh usuario@tu-ip-hostinger
+
+# Crear directorio para el bot
+mkdir -p /var/www/telegram-bot
+cd /var/www/telegram-bot
+
+# Subir el archivo zip (desde tu PC local)
+scp proyecto.zip usuario@tu-ip-hostinger:/var/www/telegram-bot/
+
+# Descomprimir en el servidor
+unzip proyecto.zip
+
+# Instalar dependencias
+composer install
+```
+
+### 📤 Método 2: Transferencia Directa por SCP/SFTP
+
+#### Usando SFTP (FileZilla/WinSCP)
+
+1. **Conectar a Hostinger:**
+   - Host: `tu-ip-hostinger` o `tu-dominio.com`
+   - Puerto: `22`
+   - Usuario: tu usuario SSH
+   - Contraseña: tu contraseña SSH
+
+2. **Navegar a la carpeta destino:**
+   ```
+   /var/www/telegram-bot/
+   ```
+
+3. **Subir todos los archivos** desde tu descarga de Replit
+
+### 🔧 Configuración en VPS Hostinger
+
+#### 1. Configurar Base de Datos MySQL
+
+```bash
+# Acceder a MySQL
+mysql -u root -p
+
+# Crear base de datos y usuario
+CREATE DATABASE telegram_bot;
+CREATE USER 'bot_user'@'localhost' IDENTIFIED BY 'tu_contraseña_segura';
+GRANT ALL PRIVILEGES ON telegram_bot.* TO 'bot_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+# Importar estructura de BD
+mysql -u bot_user -p telegram_bot < database/database_structure.sql
+```
+
+#### 2. Configurar archivo config.php
+
+```php
+<?php
+// Configuración de Base de Datos para VPS Hostinger
+define('DB_HOST', 'localhost');
+define('DB_USERNAME', 'bot_user');
+define('DB_PASSWORD', 'tu_contraseña_segura');
+define('DB_NAME', 'telegram_bot');
+
+// Token del Bot de Telegram
+$botToken = "TU_BOT_TOKEN_DE_BOTFATHER";
+
+// Tu ID de Telegram (Admin)
+$Mi_Id = "TU_TELEGRAM_ID";
+
+// Configuración adicional para VPS
+define('BASE_URL', 'https://tu-dominio.com/');
+define('LOG_PATH', '/var/www/telegram-bot/logs/');
+?>
+```
+
+#### 3. Configurar Permisos
+
+```bash
+# Establecer propietario correcto
+sudo chown -R www-data:www-data /var/www/telegram-bot
+
+# Permisos de archivos
+sudo find /var/www/telegram-bot -type f -exec chmod 644 {} \;
+
+# Permisos de directorios
+sudo find /var/www/telegram-bot -type d -exec chmod 755 {} \;
+
+# Permisos especiales para logs
+sudo chmod -R 775 /var/www/telegram-bot/logs
+```
+
+#### 4. Configurar Webhook (Recomendado para VPS)
+
+```bash
+# Configurar webhook de Telegram
+curl -F "url=https://tu-dominio.com/index.php" \
+     https://api.telegram.org/botTU_BOT_TOKEN/setWebhook
+```
+
+#### 5. Ejecutar Bot en Segundo Plano
+
+**Opción A: Usando Screen**
+```bash
+# Instalar screen
+sudo apt install screen
+
+# Crear sesión para el bot
+screen -S telegram_bot
+
+# Ejecutar el bot
+php /var/www/telegram-bot/index.php
+
+# Salir de screen sin cerrar (Ctrl+A, luego D)
+```
+
+**Opción B: Usando Systemd (Recomendado)**
+```bash
+# Crear archivo de servicio
+sudo nano /etc/systemd/system/telegram-bot.service
+```
+
+Contenido del archivo:
+```ini
+[Unit]
+Description=Telegram Bot CC Checker
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/telegram-bot
+ExecStart=/usr/bin/php /var/www/telegram-bot/index.php
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+# Habilitar y arrancar el servicio
+sudo systemctl daemon-reload
+sudo systemctl enable telegram-bot
+sudo systemctl start telegram-bot
+
+# Verificar estado
+sudo systemctl status telegram-bot
+```
+
+### 🔐 Configuración de Seguridad VPS
+
+```bash
+# Configurar firewall
+sudo ufw allow 22/tcp    # SSH
+sudo ufw allow 80/tcp    # HTTP
+sudo ufw allow 443/tcp   # HTTPS
+sudo ufw enable
+
+# Instalar SSL con Let's Encrypt
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d tu-dominio.com
+```
+
+### ✅ Verificación Final
+
+```bash
+# Verificar que el bot está corriendo
+sudo systemctl status telegram-bot
+
+# Ver logs en tiempo real
+tail -f /var/www/telegram-bot/logs/*.log
+
+# Probar conexión a la BD
+mysql -u bot_user -p -e "USE telegram_bot; SHOW TABLES;"
+```
+
+### 🆘 Solución de Problemas Comunes
+
+| Problema | Solución |
+|----------|----------|
+| **Error de permisos** | `sudo chown -R www-data:www-data /var/www/telegram-bot` |
+| **Extensión PHP faltante** | `sudo apt install php-curl php-mysqli php-json php-mbstring` |
+| **Bot no responde** | Verificar token y webhook con `curl https://api.telegram.org/botTOKEN/getWebhookInfo` |
+| **Error de BD** | Verificar credenciales en `config.php` y que MySQL esté corriendo |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/fire.png" width="100%"/>
+</div>
+
+---
+
 ## 📱 Uso del Bot
 
 ### 🎮 Comandos Principales
