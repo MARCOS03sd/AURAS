@@ -3247,6 +3247,37 @@ define('API_KEY',$botToken);
 
 
 
+function botSendLocalPhoto($chat_id, $photo_path, $caption, $reply_to = null, $reply_markup = null) {
+    $bot_key = getenv('TELEGRAM_BOT_TOKEN') ?: API_KEY;
+    $api_url = "https://api.telegram.org/bot$bot_key/sendPhoto";
+    
+    $post_fields = [
+        'chat_id' => $chat_id,
+        'photo' => new CURLFile(realpath($photo_path)),
+        'caption' => $caption,
+        'parse_mode' => 'HTML'
+    ];
+    
+    if ($reply_to) {
+        $post_fields['reply_to_message_id'] = $reply_to;
+    }
+    if ($reply_markup) {
+        $post_fields['reply_markup'] = $reply_markup;
+    }
+    
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $api_url);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $post_fields);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    
+    $result = curl_exec($ch);
+    curl_close($ch);
+    
+    return json_decode($result, true);
+}
+
 function bot($method, $data = []) {
     // Usar el token correcto de la variable de entorno
     $bot_key = getenv('TELEGRAM_BOT_TOKEN') ?: API_KEY;

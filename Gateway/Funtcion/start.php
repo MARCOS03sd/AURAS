@@ -67,26 +67,29 @@ if ($gd_result) {
     $gd = $row['total'] ?? 0;
 }
 
-error_log("DEBUG: Sending cmds message to chat $chatId");
-        $result = bot('sendMessage',[
-            'chat_id'=>$chatId,
-            'text'=>"<b>👺 JRUMA CHK BOT 👺
+error_log("DEBUG: Sending cmds photo to chat $chatId");
+        $photo_path = __DIR__ . '/../jruma_banner_new.png';
+        if (!file_exists($photo_path)) {
+            $photo_path = __DIR__ . '/../../jruma_banner_new.png';
+        }
+        
+        $caption = "<b>👺 JRUMA CHK BOT 👺
 ━━━━━━━━━━━━━━━━━━
 🔥 Premium CC Checker Bot
 ⚡ Fast & Reliable Gates
 💎 Multiple Payment Gateways
 ━━━━━━━━━━━━━━━━━━
 📊 Gateways Activos: $gd
-👋 Bienvenido! Usa los botones para navegar.</b>",
-            'parse_mode'=>'HTML',
-            'reply_to_message_id'=>$message_id,
-            'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>'«Gateway»','callback_data'=>"tpgate"],
-                ['text'=> '«Tools»','callback_data'=>"tool"]],
-                [['text'=>"«Language»",'callback_data'=>"Language"]],
-                ],'resize_keyboard'=>true])
-            ]);
-        error_log("DEBUG: sendMessage result: " . json_encode($result));
+👋 Bienvenido! Usa los botones para navegar.</b>";
+
+        $keyboard = json_encode(['inline_keyboard'=>[
+            [['text'=>'«Gateway»','callback_data'=>"tpgate"],
+            ['text'=> '«Tools»','callback_data'=>"tool"]],
+            [['text'=>"«Language»",'callback_data'=>"Language"]],
+        ],'resize_keyboard'=>true]);
+        
+        $result = botSendLocalPhoto($chatId, $photo_path, $caption, $message_id, $keyboard);
+        error_log("DEBUG: sendPhoto result: " . json_encode($result));
         }
 
 
