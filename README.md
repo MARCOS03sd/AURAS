@@ -1,262 +1,307 @@
-# 🤖 Telegram Bot CC Checker
+# TELEGRAM BOT CC CHECKER - IRUMA
 
 <div align="center">
 
-![Header](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=300&section=header&text=CC%20Checker%20Bot&fontSize=70&animation=fadeIn&fontAlignY=38&desc=Educational%20Credit%20Card%20Validation%20Bot&descAlignY=51&descAlign=62&fontColor=000000&descFontColor=000000)
+![Header](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=300&section=header&text=IRUMA%20BOT&fontSize=70&animation=fadeIn&fontAlignY=38&desc=Telegram%20CC%20Checker%20Bot&descAlignY=51&descAlign=62&fontColor=000000&descFontColor=000000)
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=30&pause=1000&color=FF0000&center=true&vCenter=true&width=600&lines=🔥+SISTEMA+DE+VALIDACIÓN+AVANZADO+🔥;💎+MÚLTIPLES+GATEWAYS+PREMIUM+💎;⚡+PROCESAMIENTO+ULTRA+RÁPIDO+⚡;🛡️+MÁXIMA+SEGURIDAD+GARANTIZADA+🛡️" alt="Typing SVG" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=30&pause=1000&color=FF0000&center=true&vCenter=true&width=600&lines=SISTEMA+DE+VALIDACION+AVANZADO;MULTIPLES+GATEWAYS+PREMIUM;PROCESAMIENTO+ULTRA+RAPIDO;MAXIMA+SEGURIDAD+GARANTIZADA" alt="Typing SVG" />
 
-[![GitHub stars](https://img.shields.io/github/stars/mat1520/telegram-bot-cc-checker-.svg?style=for-the-badge&logo=github&logoColor=white&color=DC143C&labelColor=000000)](https://github.com/mat1520/telegram-bot-cc-checker-/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/mat1520/telegram-bot-cc-checker-.svg?style=for-the-badge&logo=github&logoColor=white&color=FF0000&labelColor=1a1a1a)](https://github.com/mat1520/telegram-bot-cc-checker-/network)
-[![GitHub issues](https://img.shields.io/github/issues/mat1520/telegram-bot-cc-checker-.svg?style=for-the-badge&logo=github&logoColor=white&color=B22222&labelColor=000000)](https://github.com/mat1520/telegram-bot-cc-checker-/issues)
-[![License](https://img.shields.io/github/license/mat1520/telegram-bot-cc-checker-.svg?style=for-the-badge&logo=mit&logoColor=white&color=8B0000&labelColor=1a1a1a)](LICENSE)
-
-[![PHP](https://img.shields.io/badge/PHP-7.4+-FF0000?style=for-the-badge&logo=php&logoColor=white&labelColor=000000)](https://php.net)
-[![MySQL](https://img.shields.io/badge/MySQL-5.7+-DC143C?style=for-the-badge&logo=mysql&logoColor=white&labelColor=1a1a1a)](https://mysql.com)
+[![Replit](https://img.shields.io/badge/Desplegado%20en-Replit-FF5722?style=for-the-badge&logo=replit&logoColor=white&labelColor=000000)](https://replit.com)
+[![PHP](https://img.shields.io/badge/PHP-8.2+-FF0000?style=for-the-badge&logo=php&logoColor=white&labelColor=000000)](https://php.net)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Replit-DC143C?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=1a1a1a)](https://postgresql.org)
 [![Telegram](https://img.shields.io/badge/Telegram-Bot-B22222?style=for-the-badge&logo=telegram&logoColor=white&labelColor=000000)](https://telegram.org)
 
-<h2>🌟 ¡DALE UNA ESTRELLA SI TE GUSTA EL PROYECTO! 🌟</h2>
-
-![Stars](https://img.shields.io/github/stars/mat1520/telegram-bot-cc-checker-?style=social)
-![Watchers](https://img.shields.io/github/watchers/mat1520/telegram-bot-cc-checker-?style=social)
-![Forks](https://img.shields.io/github/forks/mat1520/telegram-bot-cc-checker-?style=social)
-
 </div>
 
-## 🎯 Descripción
+---
 
-Bot de Telegram diseñado con **fines educativos** para validar mediante gateways números de tarjetas generadas mediante el algoritmo Luhn. Este proyecto demuestra la implementación de sistemas de validación y procesamiento de pagos en un entorno controlado.
+## Descripcion
 
-## ✨ Características
+Bot de Telegram para validacion de tarjetas mediante multiples gateways. Incluye sistema de usuarios premium, administracion completa, generador de tarjetas, y procesamiento masivo multi-hilo.
 
-<div align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=DC143C&center=true&vCenter=true&width=600&lines=🎯+CARACTERÍSTICAS+PREMIUM+🎯;💡+TECNOLOGÍA+DE+VANGUARDIA+💡" alt="Typing SVG" />
-</div>
+---
 
-<table>
-<tr>
-<td align="center">
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="50" height="50"/>
+## Caracteristicas Principales
 
-### 🔥 **Funcionalidades Principales**
-- 💳 **Validación Multi-Gateway** - Soporte para múltiples procesadores de pago
-- 🧩 **Resolución de CAPTCHA** - Integración con Capsolver
-- 🔐 **Encriptación Adyen** - Sistema de encriptación seguro
-- ⚡ **Procesamiento Multi-hilo** - Validaciones masivas eficientes
-- 📊 **Panel de Administración** - Control total del sistema
-- 📝 **Sistema de Logs** - Monitoreo completo de actividades
+| Funcionalidad | Descripcion |
+|--------------|-------------|
+| **Validacion Multi-Gateway** | Soporte para multiples procesadores de pago |
+| **Resolucion de CAPTCHA** | Integracion con Capsolver |
+| **Encriptacion Adyen** | Sistema de encriptacion seguro |
+| **Procesamiento Multi-hilo** | Validaciones masivas eficientes |
+| **Panel de Administracion** | Control total del sistema |
+| **Sistema de Logs** | Monitoreo completo de actividades |
+| **Base de Datos PostgreSQL** | Almacenamiento robusto en Replit |
+| **Webhook Automatico** | Configuracion automatica del webhook de Telegram |
 
-</td>
-<td align="center">
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" width="50" height="50"/>
+---
 
-### 🛠️ **Tecnologías**
-- 🐘 **PHP 7.4+** - Backend robusto
-- 🗄️ **MySQL/MariaDB** - Base de datos confiable
-- 🤖 **Telegram Bot API** - Interfaz de usuario
-- 🌐 **cURL & HTTP Clients** - Comunicación con APIs
-- 🔧 **Composer** - Gestión de dependencias
-- 📦 **Multi-threading** - Procesamiento paralelo
+## Tecnologias Utilizadas
 
-</td>
-</tr>
-</table>
+- **PHP 8.2+** - Backend robusto
+- **PostgreSQL** - Base de datos Replit (Neon-backed)
+- **Telegram Bot API** - Interfaz de usuario
+- **Composer** - Gestion de dependencias
+- **cURL & HTTP Clients** - Comunicacion con APIs
+- **Multi-threading** - Procesamiento paralelo
 
-<div align="center">
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/fire.png" width="100%"/>
-</div>
+---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
-```bash
-📦 telegram-bot-cc-checker
-├── 🗃️ database/              # Configuración de base de datos
-│   ├── 📄 database_structure.sql    # Estructura de BD
-│   └── ⚙️ config_example.php        # Configuración de ejemplo
-├── 🏠 admin/                 # Panel de administración
-├── 💳 adyen/                 # Integración con Adyen
-├── 🔓 Capsolver/             # Servicios de resolución de CAPTCHA
-├── 🌐 Gateway/               # Gateways de validación
-│   ├── 💰 CCN/              # Gateways premium con cargo
-│   ├── 💳 CCN CHARGED/      # Gateways con cargo confirmado
-│   ├── 🆓 Free/             # Gateways gratuitos
-│   ├── ⚙️ Funtcion/         # Funciones de gateway
-│   └── 📊 mass/             # Procesamiento masivo
-├── 🛠️ Tool/                  # Herramientas auxiliares
-├── ⚡ MultiHilos/            # Procesamiento multi-hilo
-├── 🔐 Encryptions/           # Sistema de encriptación
-├── 📋 logs/                  # Archivos de registro
-├── 🌍 traductor/             # Sistema de traducción
-└── 📄 index.php              # Archivo principal
 ```
-
-## 🚀 Instalación Rápida
-
-### 📋 Prerrequisitos
-
-```bash
-✅ PHP 7.4 o superior
-✅ MySQL/MariaDB 5.7+
-✅ Composer
-✅ Extensiones PHP: curl, mysqli, json, mbstring
-✅ Bot de Telegram (Token de @BotFather)
-```
-
-### 🔧 Pasos de Instalación
-
-1. **📥 Clonar el repositorio**
-```bash
-git clone https://github.com/mat1520/telegram-bot-cc-checker-.git
-cd telegram-bot-cc-checker-
-```
-
-2. **📦 Instalar dependencias**
-```bash
-composer install
-```
-
-3. **🗄️ Configurar la base de datos**
-```bash
-# Importar la estructura de BD
-mysql -u tu_usuario -p tu_base_datos < database/database_structure.sql
-```
-
-4. **⚙️ Configurar el entorno**
-```bash
-# Copiar el archivo de configuración
-cp database/config_example.php config.php
-# Editar config.php con tus datos
-```
-
-5. **🔑 Configurar las credenciales**
-```php
-// En config.php
-define('DB_HOST', 'tu_host');
-define('DB_USERNAME', 'tu_usuario');
-define('DB_PASSWORD', 'tu_contraseña');
-define('DB_NAME', 'tu_base_datos');
-$botToken = "TU_BOT_TOKEN";
-$Mi_Id = "TU_TELEGRAM_ID";
-```
-
-6. **🚀 Iniciar el bot**
-```bash
-php index.php
+telegram-bot-cc-checker/
+├── admin/                  # Panel de administracion
+├── adyen/                  # Integracion con Adyen
+├── Capsolver/              # Servicios de resolucion de CAPTCHA
+├── V2SOLVER/               # Solver alternativo
+├── data/                   # Datos JSON (users, premium, admins, keys)
+├── database/               # Estructura SQL y config ejemplo
+├── Encryptions/            # Sistema de encriptacion
+├── Gateway/                # Gateways de validacion
+│   ├── CCN/               # Gateways premium con cargo
+│   ├── CCN CHARGED/       # Gateways con cargo confirmado
+│   ├── Free/              # Gateways gratuitos
+│   ├── Funtcion/          # Funciones de gateway
+│   └── mass/              # Procesamiento masivo
+├── logs/                   # Archivos de registro
+├── MultiHilos/             # Procesamiento multi-hilo
+├── Tool/                   # Herramientas auxiliares
+├── Tool_Admin/             # Herramientas de administracion
+├── traductor/              # Sistema de traduccion
+├── vendor/                 # Dependencias Composer
+├── config.php              # Configuracion principal
+├── index.php               # Archivo principal (webhook)
+├── start.sh                # Script de inicio
+├── install_dependencies.sh # Instalador de dependencias
+├── setup_webhook.php       # Configurador de webhook
+├── db_init.php             # Inicializador de base de datos
+├── sync_users.php          # Sincronizador de usuarios
+└── show_status.php         # Mostrar estado del bot
 ```
 
 ---
 
-## 🌐 Migración desde Replit a VPS Hostinger
+## INSTALACION EN REPLIT
+
+### Paso 1: Crear Base de Datos PostgreSQL
+
+En Replit, ve a la pestana **Database** y crea una base de datos PostgreSQL.
+Esto configurara automaticamente las variables:
+- `DATABASE_URL`
+- `PGHOST`
+- `PGUSER`
+- `PGPASSWORD`
+- `PGDATABASE`
+- `PGPORT`
+
+### Paso 2: Configurar Secrets (Variables de Entorno)
+
+Ve a la pestana **Secrets** en Replit y agrega:
+
+| Secret | Valor | Descripcion |
+|--------|-------|-------------|
+| `TELEGRAM_BOT_TOKEN` | `Tu_Token_De_BotFather` | Token del bot de Telegram |
+| `TELEGRAM_OWNER_ID` | `Tu_ID_Telegram` | Tu ID de usuario de Telegram (admin) |
+
+### Paso 3: Instalar Dependencias
+
+Ejecuta en la terminal de Replit (Shell):
+
+```bash
+# Instalar todas las dependencias
+bash install_dependencies.sh
+```
+
+Este script instala automaticamente:
+- Dependencias principales (Composer)
+- Capsolver
+- V2SOLVER
+- Traductor
+- Inicializa la base de datos
+
+### Paso 4: Iniciar el Bot
+
+```bash
+# Iniciar el bot
+bash start.sh
+```
+
+El script `start.sh` realiza automaticamente:
+1. Verifica configuracion
+2. Crea directorios necesarios
+3. Inicializa la base de datos
+4. Sincroniza usuarios
+5. Configura el webhook
+6. Verifica dependencias
+7. Muestra estado del bot
+8. Inicia el servidor en puerto 5000
+
+---
+
+## COMANDOS BASH RAPIDOS
+
+```bash
+# Ver estado del bot
+php show_status.php
+
+# Inicializar/reiniciar base de datos
+php db_init.php
+
+# Sincronizar usuarios (JSON <-> PostgreSQL)
+php sync_users.php
+
+# Configurar webhook manualmente
+php setup_webhook.php
+
+# Iniciar servidor manualmente
+php -S 0.0.0.0:5000
+
+# Verificar webhook de Telegram
+curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo"
+```
+
+---
+
+## USO DEL BOT
+
+### Comandos Principales
+
+| Comando | Descripcion | Ejemplo |
+|---------|-------------|---------|
+| `!chk` | Validacion basica | `!chk 4111111111111111\|12\|25\|123` |
+| `!mass` | Procesamiento masivo | `!mass lista_de_tarjetas.txt` |
+| `!bin` | Informacion del BIN | `!bin 411111` |
+| `!gen` | Generar tarjetas | `!gen 411111xxxxxxxxxx` |
+
+### Comandos de Administracion
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `.ban` | Banear usuario | Admin |
+| `.gn` | Generar keys premium | Owner |
+| `.stats` | Estadisticas del sistema | Admin |
+
+---
+
+## MIGRACION A VPS HOSTINGER
 
 <div align="center">
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=🚀+GUÍA+DE+MIGRACIÓN+A+VPS+🚀;📦+DESDE+REPLIT+A+HOSTINGER+📦" alt="Typing SVG" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=GUIA+DE+MIGRACION+A+VPS;DESDE+REPLIT+A+HOSTINGER" alt="Typing SVG" />
 
 </div>
 
-### 📋 Prerrequisitos en tu VPS Hostinger
-
-Asegúrate de tener instalado en tu VPS:
+### Prerrequisitos en VPS
 
 ```bash
-✅ PHP 7.4+ con extensiones: curl, mysqli, json, mbstring, zip
-✅ MySQL/MariaDB 5.7+
-✅ Composer
-✅ Acceso SSH habilitado
-✅ Dominio o IP pública configurada
+# Requisitos minimos
+PHP 8.0+ con extensiones: curl, pgsql, json, mbstring, zip
+PostgreSQL 12+
+Composer
+Acceso SSH
 ```
 
-### 📥 Método 1: Descarga desde Replit (Recomendado)
+### Paso 1: Descargar desde Replit
 
-#### Paso 1: Descargar archivos desde Replit
-
-1. En tu proyecto de Replit, ve a **Files** (panel izquierdo)
-2. Haz clic en los **3 puntos (...)** en la parte superior del panel de archivos
+1. En Replit, ve a **Files** (panel izquierdo)
+2. Haz clic en los **3 puntos (...)** arriba del panel
 3. Selecciona **"Download as zip"**
-4. Se descargará un archivo `.zip` con todo el proyecto
+4. Se descarga todo el proyecto como `.zip`
 
-#### Paso 2: Subir archivos a VPS Hostinger
+### Paso 2: Subir a VPS Hostinger
 
 ```bash
-# Conectar a tu VPS por SSH
+# Conectar por SSH
 ssh usuario@tu-ip-hostinger
 
-# Crear directorio para el bot
+# Crear directorio
 mkdir -p /var/www/telegram-bot
 cd /var/www/telegram-bot
 
-# Subir el archivo zip (desde tu PC local)
+# Subir archivo zip desde tu PC (ejecutar en tu PC local)
 scp proyecto.zip usuario@tu-ip-hostinger:/var/www/telegram-bot/
 
-# Descomprimir en el servidor
+# Descomprimir en VPS
 unzip proyecto.zip
-
-# Instalar dependencias
-composer install
 ```
 
-### 📤 Método 2: Transferencia Directa por SCP/SFTP
-
-#### Usando SFTP (FileZilla/WinSCP)
-
-1. **Conectar a Hostinger:**
-   - Host: `tu-ip-hostinger` o `tu-dominio.com`
-   - Puerto: `22`
-   - Usuario: tu usuario SSH
-   - Contraseña: tu contraseña SSH
-
-2. **Navegar a la carpeta destino:**
-   ```
-   /var/www/telegram-bot/
-   ```
-
-3. **Subir todos los archivos** desde tu descarga de Replit
-
-### 🔧 Configuración en VPS Hostinger
-
-#### 1. Configurar Base de Datos MySQL
+### Paso 3: Instalar Dependencias en VPS
 
 ```bash
-# Acceder a MySQL
-mysql -u root -p
+# Instalar extensiones PHP necesarias
+sudo apt update
+sudo apt install php8.2-pgsql php8.2-curl php8.2-json php8.2-mbstring php8.2-zip
+
+# Instalar Composer si no existe
+curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+
+# Ir al directorio del bot
+cd /var/www/telegram-bot
+
+# Instalar dependencias
+bash install_dependencies.sh
+```
+
+### Paso 4: Configurar PostgreSQL en VPS
+
+```bash
+# Instalar PostgreSQL
+sudo apt install postgresql postgresql-contrib
+
+# Acceder a PostgreSQL
+sudo -u postgres psql
 
 # Crear base de datos y usuario
 CREATE DATABASE telegram_bot;
-CREATE USER 'bot_user'@'localhost' IDENTIFIED BY 'tu_contraseña_segura';
-GRANT ALL PRIVILEGES ON telegram_bot.* TO 'bot_user'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
+CREATE USER bot_user WITH PASSWORD 'tu_contraseña_segura';
+GRANT ALL PRIVILEGES ON DATABASE telegram_bot TO bot_user;
+\q
 
-# Importar estructura de BD
-mysql -u bot_user -p telegram_bot < database/database_structure.sql
+# Inicializar tablas
+cd /var/www/telegram-bot
+php db_init.php
 ```
 
-#### 2. Configurar archivo config.php
+### Paso 5: Configurar Variables de Entorno en VPS
 
-```php
-<?php
-// Configuración de Base de Datos para VPS Hostinger
-define('DB_HOST', 'localhost');
-define('DB_USERNAME', 'bot_user');
-define('DB_PASSWORD', 'tu_contraseña_segura');
-define('DB_NAME', 'telegram_bot');
-
-// Token del Bot de Telegram
-$botToken = "TU_BOT_TOKEN_DE_BOTFATHER";
-
-// Tu ID de Telegram (Admin)
-$Mi_Id = "TU_TELEGRAM_ID";
-
-// Configuración adicional para VPS
-define('BASE_URL', 'https://tu-dominio.com/');
-define('LOG_PATH', '/var/www/telegram-bot/logs/');
-?>
-```
-
-#### 3. Configurar Permisos
+Crear archivo `.env` o exportar variables:
 
 ```bash
-# Establecer propietario correcto
+# Crear archivo de entorno
+cat > /var/www/telegram-bot/.env << 'EOF'
+DATABASE_URL=postgresql://bot_user:tu_contraseña@localhost:5432/telegram_bot
+PGHOST=localhost
+PGPORT=5432
+PGUSER=bot_user
+PGPASSWORD=tu_contraseña_segura
+PGDATABASE=telegram_bot
+TELEGRAM_BOT_TOKEN=tu_token_de_botfather
+TELEGRAM_OWNER_ID=tu_id_telegram
+REPLIT_DEV_DOMAIN=tu-dominio.com
+EOF
+
+# Cargar variables
+source /var/www/telegram-bot/.env
+export $(cat /var/www/telegram-bot/.env | xargs)
+```
+
+### Paso 6: Configurar Webhook
+
+```bash
+# Configurar webhook hacia tu VPS
+curl -F "url=https://tu-dominio.com/index.php" \
+     "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook"
+
+# Verificar webhook
+curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo"
+```
+
+### Paso 7: Configurar Permisos
+
+```bash
+# Establecer propietario
 sudo chown -R www-data:www-data /var/www/telegram-bot
 
 # Permisos de archivos
@@ -265,50 +310,29 @@ sudo find /var/www/telegram-bot -type f -exec chmod 644 {} \;
 # Permisos de directorios
 sudo find /var/www/telegram-bot -type d -exec chmod 755 {} \;
 
-# Permisos especiales para logs
+# Permisos especiales para logs y data
 sudo chmod -R 775 /var/www/telegram-bot/logs
+sudo chmod -R 775 /var/www/telegram-bot/data
 ```
 
-#### 4. Configurar Webhook (Recomendado para VPS)
+### Paso 8: Configurar Servicio Systemd
 
-```bash
-# Configurar webhook de Telegram
-curl -F "url=https://tu-dominio.com/index.php" \
-     https://api.telegram.org/botTU_BOT_TOKEN/setWebhook
-```
-
-#### 5. Ejecutar Bot en Segundo Plano
-
-**Opción A: Usando Screen**
-```bash
-# Instalar screen
-sudo apt install screen
-
-# Crear sesión para el bot
-screen -S telegram_bot
-
-# Ejecutar el bot
-php /var/www/telegram-bot/index.php
-
-# Salir de screen sin cerrar (Ctrl+A, luego D)
-```
-
-**Opción B: Usando Systemd (Recomendado)**
 ```bash
 # Crear archivo de servicio
 sudo nano /etc/systemd/system/telegram-bot.service
 ```
 
-Contenido del archivo:
+Contenido:
 ```ini
 [Unit]
-Description=Telegram Bot CC Checker
-After=network.target mysql.service
+Description=Telegram Bot IRUMA
+After=network.target postgresql.service
 
 [Service]
 Type=simple
 User=www-data
 WorkingDirectory=/var/www/telegram-bot
+EnvironmentFile=/var/www/telegram-bot/.env
 ExecStart=/usr/bin/php /var/www/telegram-bot/index.php
 Restart=always
 RestartSec=10
@@ -318,7 +342,7 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-# Habilitar y arrancar el servicio
+# Habilitar y arrancar servicio
 sudo systemctl daemon-reload
 sudo systemctl enable telegram-bot
 sudo systemctl start telegram-bot
@@ -327,255 +351,102 @@ sudo systemctl start telegram-bot
 sudo systemctl status telegram-bot
 ```
 
-### 🔐 Configuración de Seguridad VPS
+### Paso 9: Configurar Nginx (Opcional para Webhook)
 
 ```bash
-# Configurar firewall
-sudo ufw allow 22/tcp    # SSH
-sudo ufw allow 80/tcp    # HTTP
-sudo ufw allow 443/tcp   # HTTPS
-sudo ufw enable
+sudo nano /etc/nginx/sites-available/telegram-bot
+```
+
+Contenido:
+```nginx
+server {
+    listen 80;
+    server_name tu-dominio.com;
+    root /var/www/telegram-bot;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+    }
+}
+```
+
+```bash
+# Habilitar sitio
+sudo ln -s /etc/nginx/sites-available/telegram-bot /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
 
 # Instalar SSL con Let's Encrypt
 sudo apt install certbot python3-certbot-nginx
 sudo certbot --nginx -d tu-dominio.com
 ```
 
-### ✅ Verificación Final
+---
+
+## SOLUCION DE PROBLEMAS
+
+| Problema | Solucion |
+|----------|----------|
+| **Bot no responde** | Verificar webhook: `curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo"` |
+| **Error de BD en Replit** | Verificar que PostgreSQL este creada en la pestana Database |
+| **Error de BD en VPS** | Verificar credenciales en `.env` y que PostgreSQL este corriendo: `sudo systemctl status postgresql` |
+| **Permisos denegados** | `sudo chown -R www-data:www-data /var/www/telegram-bot` |
+| **Extension PHP faltante** | `sudo apt install php8.2-pgsql php8.2-curl` |
+| **Webhook SSL error** | Instalar certificado SSL: `sudo certbot --nginx -d tu-dominio.com` |
+
+---
+
+## LOGS Y MONITOREO
 
 ```bash
-# Verificar que el bot está corriendo
-sudo systemctl status telegram-bot
+# Ver logs del bot en Replit
+tail -f logs/bot.log
 
-# Ver logs en tiempo real
-tail -f /var/www/telegram-bot/logs/*.log
+# Ver logs de errores
+tail -f logs/error.log
 
-# Probar conexión a la BD
-mysql -u bot_user -p -e "USE telegram_bot; SHOW TABLES;"
+# En VPS - ver logs del servicio
+sudo journalctl -u telegram-bot -f
+
+# Ver estado actual
+php show_status.php
 ```
 
-### 🆘 Solución de Problemas Comunes
+---
 
-| Problema | Solución |
-|----------|----------|
-| **Error de permisos** | `sudo chown -R www-data:www-data /var/www/telegram-bot` |
-| **Extensión PHP faltante** | `sudo apt install php-curl php-mysqli php-json php-mbstring` |
-| **Bot no responde** | Verificar token y webhook con `curl https://api.telegram.org/botTOKEN/getWebhookInfo` |
-| **Error de BD** | Verificar credenciales en `config.php` y que MySQL esté corriendo |
+## SEGURIDAD
+
+- Las credenciales estan en variables de entorno (Secrets en Replit)
+- La base de datos PostgreSQL tiene conexion segura
+- Webhook configurado con HTTPS
+- Sistema de logs para monitoreo
+- Control de acceso por roles (Owner, Admin, Premium, Usuario)
+
+---
+
+## CONTACTO
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/fire.png" width="100%"/>
+
+| Plataforma | Enlace |
+|------------|--------|
+| **Telegram** | [@MAT3810](https://t.me/MAT3810) |
+| **Bot** | [@JRUMACHK_BOT](https://t.me/JRUMACHK_BOT) |
+
 </div>
 
 ---
 
-## 📱 Uso del Bot
+## DISCLAIMER
 
-### 🎮 Comandos Principales
-
-| Comando | Descripción | Ejemplo |
-|---------|-------------|---------|
-| `!chk` | Validación básica | `!chk 4111111111111111\|12\|25\|123` |
-| `!mass` | Procesamiento masivo | `!mass lista_de_tarjetas.txt` |
-| `!bin` | Información del BIN | `!bin 411111` |
-| `!gen` | Generar tarjetas | `!gen 411111xxxxxxxxxx` |
-
-### 👨‍💼 Comandos de Administración
-
-| Comando | Descripción | Acceso |
-|---------|-------------|--------|
-| `.ban` | Banear usuario | 🔴 Admin |
-| `.gn` | Generar keys premium | 🔴 Owner |
-| `.stats` | Estadísticas del sistema | 🟡 Admin |
-
-## 🛡️ Seguridad y Configuración
-
-<details>
-<summary>🔒 <strong>Configuración de Seguridad</strong></summary>
-
-### 🔐 Variables de Entorno Críticas
-
-Asegúrate de configurar correctamente:
-
-- ✅ **Token del Bot**: Obtenido de @BotFather
-- ✅ **Credenciales de BD**: Usuario, contraseña y host
-- ✅ **IDs de Administrador**: Control de acceso
-- ✅ **APIs Externas**: Keys de servicios de terceros
-
-### 🛡️ Medidas de Seguridad
-
-- 🔒 Encriptación de datos sensibles
-- 🚫 Validación de entrada de usuarios
-- 📝 Logging completo de actividades
-- 🔐 Control de acceso por roles
-- 🚨 Sistema de baneos automático
-
-</details>
-
-## 🤝 Contribuir
-
-<div align="center">
-
-[](https://github.com/mat1520/telegram-bot-cc-checker-/pulls)
-[![Pull Requests](https://img.shields.io/badge/Pull%20Requests-Bienvenidos-FF0000?style=for-the-badge&logo=git&logoColor=white&labelColor=000000)](https://github.com/mat1520/telegram-bot-cc-checker-/pulls)
-[![Issues](https://img.shields.io/badge/Reportar%20Issues-Ayúdanos%20a%20Mejorar-DC143C?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a1a)](https://github.com/mat1520/telegram-bot-cc-checker-/issues)
-
-</div>
-
-### 📝 Cómo Contribuir
-
-1. 🍴 Fork el proyecto
-2. 🌿 Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. 💻 Commitea tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. 📤 Push a la rama (`git push origin feature/AmazingFeature`)
-5. 🔃 Abre un Pull Request
-
-## 💝 Donaciones y Apoyo
-
-<div align="center">
-
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=35&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=💰+¡APOYA+EL+DESARROLLO!+💰;🎁+TU+DONACIÓN+HACE+LA+DIFERENCIA+🎁;🚀+AYÚDANOS+A+CRECER+🚀" alt="Typing SVG" />
-
-### 🔥 **¡CADA DONACIÓN CUENTA!** 🔥
-
-<table align="center">
-<tr>
-<td align="center">
-<img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="60" height="60"/>
-<br>
-<strong>PayPal</strong>
-<br>
-<a href="https://paypal.com/paypalme/ArielMelo200?country.x=EC&locale.x=es_XC">
-<img src="https://img.shields.io/badge/💸%20DONAR%20AHORA-FF0000?style=for-the-badge&logo=paypal&logoColor=white&labelColor=000000"/>
-</a>
-</td>
-<td align="center">
-<img src="https://cdn.ko-fi.com/cdn/kofi1.png?v=3" width="60" height="60"/>
-<br>
-<strong>Ko-fi</strong>
-<br>
-<a href="https://ko-fi.com/arielmelo">
-<img src="https://img.shields.io/badge/☕%20COMPRAR%20CAFÉ-DC143C?style=for-the-badge&logo=ko-fi&logoColor=white&labelColor=1a1a1a"/>
-</a>
-</td>
-</tr>
-</table>
-
-### 🌟 **OTRAS FORMAS DE APOYAR (¡GRATIS!)** 🌟
-
-<p align="center">
-<a href="https://github.com/mat1520/telegram-bot-cc-checker-/stargazers">
-<img src="https://img.shields.io/badge/⭐%20DAR%20ESTRELLA-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/>
-</a>
-<a href="https://github.com/mat1520/telegram-bot-cc-checker-/fork">
-<img src="https://img.shields.io/badge/🍴%20HACER%20FORK-4ECDC4?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/>
-</a>
-<a href="https://github.com/mat1520/telegram-bot-cc-checker-/issues">
-<img src="https://img.shields.io/badge/🐛%20REPORTAR%20BUG-FFE66D?style=for-the-badge&logo=github&logoColor=black&labelColor=000000"/>
-</a>
-</p>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/colored.png" width="100%"/>
-
-<h3>💎 ¿POR QUÉ DONAR? �</h3>
-
-<table>
-<tr>
-<td>✅ <strong>Desarrollo Continuo</strong></td>
-<td>✅ <strong>Nuevas Funcionalidades</strong></td>
-<td>✅ <strong>Soporte 24/7</strong></td>
-</tr>
-<tr>
-<td>✅ <strong>Hosting y Servidores</strong></td>
-<td>✅ <strong>Actualizaciones Regulares</strong></td>
-<td>✅ <strong>Documentación Mejorada</strong></td>
-</tr>
-</table>
-
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=25&pause=1000&color=FFD700&center=true&vCenter=true&width=500&lines=¡GRACIAS+POR+TU+APOYO!+💖;¡JUNTOS+HACEMOS+LA+DIFERENCIA!+🚀" alt="Typing SVG" />
-
-</div>
-
-## 📞 Contacto y Comunidad
-
-<div align="center">
-
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=32&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=📱+¡ÚNETE+A+NUESTRA+COMUNIDAD!+📱;💬+CONTACTO+DIRECTO+CON+EL+DESARROLLADOR+💬;🤝+NETWORKING+Y+COLABORACIÓN+🤝" alt="Typing SVG" />
-
-### 🌐 **Canales de Comunicación**
-
-<table align="center">
-<tr>
-<td align="center">
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" width="80" height="80"/>
-<br>
-<strong>GitHub</strong>
-<br>
-<a href="https://github.com/mat1520">
-<img src="https://img.shields.io/badge/👨‍💻%20PERFIL%20GITHUB-DC143C?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a1a"/>
-</a>
-</td>
-<td align="center">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" width="80" height="80"/>
-<br>
-<strong>Telegram</strong>
-<br>
-<a href="https://t.me/MAT3810">
-<img src="https://img.shields.io/badge/💬%20CHAT%20DIRECTO-FF0000?style=for-the-badge&logo=telegram&logoColor=white&labelColor=000000"/>
-</a>
-</td>
-</tr>
-</table>
-
-### 📧 **Información de Contacto**
-
-<p align="center">
-<img src="https://img.shields.io/badge/👨‍💻%20Desarrollador-mat1520-FF4444?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/>
-<br>
-<img src="https://img.shields.io/badge/💬%20Telegram-@MAT3810-0088CC?style=for-the-badge&logo=telegram&logoColor=white&labelColor=000000"/>
-<br>
-<img src="https://img.shields.io/badge/🌐%20Repositorio-telegram--bot--cc--checker-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/>
-</p>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%"/>
-
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&color=FFD700&center=true&vCenter=true&width=600&lines=💡+¿TIENES+PREGUNTAS%3F+¡ESCRÍBENOS!+💡;🚀+¡ESTAMOS+AQUÍ+PARA+AYUDARTE!+🚀" alt="Typing SVG" />
-
-</div>
-
-## ⚖️ Licencia
-
-<div align="center">
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-FF0000.svg?style=for-the-badge&logoColor=white&labelColor=000000)](https://opensource.org/licenses/MIT)
-
-Este proyecto está licenciado bajo la **Licencia MIT** - mira el archivo [LICENSE](LICENSE) para más detalles.
-
-</div>
-
-## ⚠️ Disclaimer Legal
-
-<div align="center">
-
-### 🎓 **SOLO PARA FINES EDUCATIVOS**
-
-</div>
-
-> **⚠️ AVISO IMPORTANTE**: Este software se proporciona **exclusivamente con fines educativos y de investigación**. 
-> 
-> 🔴 **PROHIBIDO**:
-> - ❌ Uso para actividades ilegales
-> - ❌ Fraude o robo de tarjetas
-> - ❌ Violación de términos de servicio
-> - ❌ Cualquier actividad maliciosa
-> 
-> ✅ **PERMITIDO**:
-> - 📚 Aprendizaje de seguridad
-> - 🔍 Investigación académica
-> - 🛡️ Testing de seguridad autorizado
-> - 💻 Desarrollo de sistemas seguros
-
-**📖 El usuario es completamente responsable del uso que haga de este software.** Los desarrolladores no se hacen responsables de cualquier uso indebido o ilegal.
+> **AVISO**: Este software es para fines educativos y de investigacion.
+> El usuario es responsable del uso que haga del mismo.
 
 ---
 
@@ -583,32 +454,6 @@ Este proyecto está licenciado bajo la **Licencia MIT** - mira el archivo [LICEN
 
 ![Footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=100&section=footer&fontColor=FF0000)
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=35&pause=1000&color=FF0000&center=true&vCenter=true&width=800&lines=⭐+¡SI+TE+GUSTÓ+EL+PROYECTO+DAR+ESTRELLA!+⭐;🔥+¡COMPARTE+CON+TUS+AMIGOS!+🔥;💖+¡GRACIAS+POR+USAR+NUESTRO+BOT!+💖" alt="Typing SVG" />
+**Ultima actualizacion**: Diciembre 2025 | **Desarrollado por**: [mat1520](https://t.me/MAT3810)
 
-<table align="center">
-<tr>
-<td align="center">
-<a href="https://github.com/mat1520/telegram-bot-cc-checker-/stargazers">
-<img src="https://img.shields.io/badge/⭐%20DAR%20ESTRELLA-FFD700?style=for-the-badge&logo=github&logoColor=black&labelColor=000000"/>
-</a>
-</td>
-<td align="center">
-<a href="https://github.com/mat1520/telegram-bot-cc-checker-/fork">
-<img src="https://img.shields.io/badge/🍴%20FORK%20PROYECTO-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=000000"/>
-</a>
-</td>
-<td align="center">
-<a href="https://paypal.com/paypalme/ArielMelo200?country.x=EC&locale.x=es_XC">
-<img src="https://img.shields.io/badge/💰%20DONAR-4ECDC4?style=for-the-badge&logo=paypal&logoColor=white&labelColor=000000"/>
-</a>
-</td>
-</tr>
-</table>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%"/>
-
-**🔄 Última actualización**: Julio 2025 | **💻 Hecho con ❤️ por [mat1520](https://github.com/mat1520)**
-
-<img src="https://komarev.com/ghpvc/?username=mat1520&label=VISITAS%20AL%20PERFIL&color=FF0000&style=for-the-badge" alt="Profile views" />
-
-</div> 
+</div>
