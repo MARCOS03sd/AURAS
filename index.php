@@ -124,7 +124,17 @@ Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
 return $template;
 }
 
-$db = null;
+// Inicializar conexión MySQL externa para $db
+try {
+    $mysql_host = getenv('DB_HOST') ?: 'localhost';
+    $mysql_user = getenv('DB_USERNAME') ?: 'root';
+    $mysql_pass = getenv('DB_PASSWORD') ?: '';
+    $mysql_name = getenv('DB_NAME') ?: 'database';
+    $db = new MysqliDb($mysql_host, $mysql_user, $mysql_pass, $mysql_name);
+} catch (Exception $e) {
+    $db = null;
+    error_log("Error MySQL: " . $e->getMessage());
+}
 
 $telegram = new Telegram(getenv('TELEGRAM_BOT_TOKEN') ?: '');
 
