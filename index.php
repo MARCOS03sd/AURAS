@@ -3666,7 +3666,7 @@ function getUserRankAndInfo($userId, $telegramUsername = '', $telegramFirstname 
     $finalName = !empty($dbName) ? $dbName : $userFirstname;
     $finalUsername = !empty($dbUsername) ? $dbUsername : $telegramUsername;
     
-    if ($userId == $Mi_Id) {
+    if (isOwner($userId)) {
         $displayName = formatDisplayUsername($finalName, $finalUsername);
         return ['rank' => 'Owner', 'username' => $displayName ?: 'Owner'];
     }

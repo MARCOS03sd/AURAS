@@ -60,7 +60,7 @@ bot('sendMessage', [
             'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>"
+            'text' =>"<b>Error: Este usuario ya tiene una suscripcion Premium activa.</b>"
         ]);
     }
     }
