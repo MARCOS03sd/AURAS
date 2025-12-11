@@ -51,11 +51,28 @@ A PHP Telegram bot designed for educational purposes. This bot interacts with us
 ```
 
 ## Running the Bot
-The bot runs as a PHP server via `php -S 0.0.0.0:5000`. It receives webhook updates from Telegram.
+The bot runs via `bash start.sh` which automatically:
+1. Creates all necessary directories (data/, logs/, UserAntscript/, etc.)
+2. Initializes the PostgreSQL database and creates all tables
+3. Syncs users between database and local JSON files (bidirectional)
+4. Configures the Telegram webhook
+5. Starts the PHP server on port 5000
 
 ## First Time Setup
-1. Run `./install_dependencies.sh` in the console to install everything automatically
-2. Or just start the server - the database and webhook configure automatically on first run
+1. Set the required secrets (TELEGRAM_BOT_TOKEN, TELEGRAM_OWNER_ID)
+2. Run the bot - everything configures automatically on first run
+
+## User Data Persistence
+Premium users are saved in both the database AND local JSON files:
+- `data/premium.json` - Premium users with expiration dates
+- `data/users.json` - All registered users
+- `data/admins.json` - Admin user IDs
+- `data/keys.json` - Generated keys
+
+On restart, the `sync_users.php` script:
+- If database has premium users -> saves them to JSON files
+- If database is empty but JSON has users -> restores them to database
+This ensures users NEVER lose their premium status even if the database resets
 
 ## Required Environment Variables
 Set these in Replit Secrets:
