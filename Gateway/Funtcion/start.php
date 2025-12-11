@@ -54,6 +54,89 @@ Usa /cmds para ver todos mis comandos~
         ]);    
 }
 
+if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0){
+    sendaction($chatId, typing);
+    
+    $userInfo = getUserInfo($userId);
+    $role = $userInfo['role'] ?? 'Free';
+    $apodo = $userInfo['apodo'] ?? '';
+    $premiumExpires = '';
+    
+    if (!empty($userInfo['premium_expires'])) {
+        $expireTime = (int)$userInfo['premium_expires'];
+        if ($expireTime > time()) {
+            $remainingDays = floor(($expireTime - time()) / 86400);
+            $premiumExpires = "\n⏳ Premium expires in: {$remainingDays} days";
+        }
+    }
+    
+    $rankText = $role;
+    if (!empty($apodo) && $role == 'Premium') {
+        $rankText = $apodo;
+    }
+    
+    bot('sendMessage', [
+        'chat_id' => $chatId,
+        'reply_to_message_id' => $message_id,
+        'parse_mode' => 'HTML',
+        'text' => "<b>👤 Your Information
+━━━━━━━━━━━━━━━━━━
+🆔 User ID: <code>$userId</code>
+👤 Username: @$username
+📛 Name: $firstname
+🎖️ Rank: $rankText$premiumExpires
+━━━━━━━━━━━━━━━━━━
+📋 Copy your ID to share it!</b>"
+    ]);
+}
+
+if (strpos($message, "/info ")===0 or strpos($message, "!info ")===0 or strpos($message, ".info ")===0){
+    sendaction($chatId, typing);
+    
+    $searchTerm = trim(substr($message, 6));
+    $foundUser = null;
+    
+    if (is_numeric($searchTerm)) {
+        $foundUser = getUserInfo($searchTerm);
+    } else {
+        $byUsername = findUserByUsername($searchTerm);
+        if ($byUsername) {
+            $foundUser = getUserInfo($byUsername['iduser']);
+        }
+    }
+    
+    if ($foundUser) {
+        $role = $foundUser['role'] ?? 'Free';
+        $apodo = $foundUser['apodo'] ?? '';
+        $rankText = $role;
+        if (!empty($apodo) && $role == 'Premium') {
+            $rankText = $apodo;
+        }
+        
+        bot('sendMessage', [
+            'chat_id' => $chatId,
+            'reply_to_message_id' => $message_id,
+            'parse_mode' => 'HTML',
+            'text' => "<b>👤 User Found
+━━━━━━━━━━━━━━━━━━
+🆔 User ID: <code>{$foundUser['iduser']}</code>
+👤 Username: {$foundUser['username']}
+📛 Name: {$foundUser['name']}
+🎖️ Rank: $rankText
+━━━━━━━━━━━━━━━━━━</b>"
+        ]);
+    } else {
+        bot('sendMessage', [
+            'chat_id' => $chatId,
+            'reply_to_message_id' => $message_id,
+            'parse_mode' => 'HTML',
+            'text' => "<b>❌ User not found
+━━━━━━━━━━━━━━━━━━
+Use: /info @username or /info 123456789</b>"
+        ]);
+    }
+}
+
 if (strpos($message, "/cmds")===0 or strpos($message, "!cmds")===0 or strpos($message, ".cmds")===0){
     global $roles;
     error_log("DEBUG: /cmds command received from user $userId");

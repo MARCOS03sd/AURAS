@@ -120,8 +120,19 @@ $json = $curl::Post('https://gfr.4p15f0rchk.work/PremiumService/',$data = 'type=
 
 $data = json_decode($json, true);
 
-$response = $data["result"]["response"];
-$status = $data["result"]["status"];
+if (!is_array($data) || !isset($data["result"])) {
+    $data = ["result" => ["response" => "", "status" => ""]];
+}
+
+$response = $data["result"]["response"] ?? '';
+$status = $data["result"]["status"] ?? '';
+
+if (empty($response)) {
+    $response = "Error: No response from gateway";
+}
+if (empty($status)) {
+    $status = "Unknown";
+}
 
 
 

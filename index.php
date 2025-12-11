@@ -58,6 +58,7 @@ use GuzzleHttp\RequestOptions;
 
 
 function Command($text) { 
+        $text = preg_replace('/\s+/', ' ', trim($text));
         preg_match('/^[\W]+([\w]+)\s*([\s\S]*)/iu', $text, $matches); 
         return [ 
             'command' => $matches[1] ?? null, 
