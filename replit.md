@@ -90,6 +90,15 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Auto Registration** - Fixed user auto-registration to properly save users when they interact with the bot
+  - Moved require_once to correct position after database connection
+  - Function now executes properly when userId and message are available
+- **Bug Fix: Fake Address Command** - Fixed /addr command error (removed undefined $nb variable)
+  - Added global variable declarations for proper scoping
+- **Bug Fix: Buy Button URLs** - Unified all "Buy" button URLs using centralized config
+  - New OWNER_CONTACT_URL constant in config.php
+  - New getOwnerContactUrl() function for consistent URLs across all files
+  - Updated: Fucnew.php, index.php, Gateway/Free/ay.php, Gateway/Free/mbt.php, Gateway/Free/nks.php
 - **Broadcast System** - New /broadcast command for owner to send messages to all users (Tool/seedmesaa.php)
 - **Template System** - Configurable templates for gateway responses (Tool/templates.php)
   - Commands: /settemplate, /viewtemplates, /showtemplate, /resettemplate
