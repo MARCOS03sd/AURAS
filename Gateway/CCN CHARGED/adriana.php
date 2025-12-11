@@ -329,15 +329,15 @@ antisppre($gId);
 if(substr_count($req2->body, 'CVV2 Mismatch: 15004-This transaction cannot be processed. Please enter a valid Credit Card Verification Number.')){
 $status = "APPROVED ✅ ";
 $response = "CVV2 Mismatch: 15004-This transaction cannot be processed. Please enter a valid Credit Card Verification Number.";
-}elseif ($error_messages == "Incorrect credit card expiration date."){ 
+}elseif (strpos($req2->body, "Incorrect credit card expiration date.") !== false){ 
 $status = "Rejected! 🔴";
 $response = "Card Declined 🔴";
-}elseif ($error_messages == 'Your order is confirmed'){ 
+}elseif (strpos($req2->body, 'Your order is confirmed') !== false){ 
 $status = "Approved!🟩";
 $response = "Your order is confirmed(39$)🟩";
 }else{
 $status = "DECLINED #DEAD ❌";
-$response = "$mgs";
+$response = !empty($mgs) ? $mgs : "Unknown Error";
    }
    
    

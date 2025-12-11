@@ -304,7 +304,7 @@ bot('editMessageText',[
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
-if($response == "Maximun retries reached (3/3)"){
+if($mgs == "Maximun retries reached (3/3)"){
 $status = "Error: Unknown !⚠️";
 $response = "Maximun retries reached (3/3)";
 }elseif(!substr_count($req5->body, "Please fix the following errors")){
@@ -325,7 +325,7 @@ $response = "$mgs";
 }elseif(substr_count($req5->body, "DO NOT HONOR (05) - THE DECISION TO DENY YOUR CARD IS BASED UPON INFORMATION PROVIDED BY YOUR ISSUING BANK")){
 $status = "DECLINED!🔴";
 $response = "DO NOT HONOR (05) - THE DECISION TO DENY YOUR CARD IS BASED UPON INFORMATION PROVIDED BY YOUR ISSUING BANK";
-}elseif(substr_count($response, "")){
+}elseif(empty($mgs)){
 $status = "DECLINED!🔴";
 $response = "Declined";
 }else{

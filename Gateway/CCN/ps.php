@@ -364,21 +364,21 @@ $response = "CVV2 VALUE MISMATCH";
 }elseif (strpos($req2->body, "Not sufficient funds")){ 
 $status = "Approved ✅";
 $response = "Not sufficient funds";
-}elseif (strpos($result2, "three_d_secure_2_source") ||(strpos($result2,'three_d_secure_redirect'))){ 
+}elseif (strpos($curl, "three_d_secure_2_source") ||(strpos($curl,'three_d_secure_redirect'))){ 
 $status = "Declined! 🔴";
 $response = "3D Card.❌";
-}elseif (strpos($result2, "Your card does not support this type of purchase")){ 
+}elseif (strpos($curl, "Your card does not support this type of purchase")){ 
 $status = "Declined! 🔴";
 $response = "Your card does not support this type of purchase🟥";
-}elseif (strpos($result2, "do_not_honor")){ 
+}elseif (strpos($curl, "do_not_honor")){ 
 $status = "Declined! 🔴";
 $response = "do_not_honor";
-}elseif (strpos($result2, "invalid_account")){ 
+}elseif (strpos($curl, "invalid_account")){ 
 $status = "Declined! 🔴";
 $response = "invalid_account";
 }else{
 $status = "Declined! 🔴";
-$response = "$response";
+$response = !empty($mgs) ? $mgs : "Unknown Error";
    }
 
 bot('editMessageText',[

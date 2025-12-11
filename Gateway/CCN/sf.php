@@ -549,7 +549,7 @@ $status = "APPROVED ✅ ";
 $response = "APPROVED";
 }else{
 $status = "DECLINED #DEAD ❌";
-$response = $Error;
+$response = !empty($Error) ? $Error : "Unknown Error";
 }
 
 bot('editMessageText',[

@@ -288,13 +288,13 @@ antisppre($gId);
 if($Message == "The CVD/CVV value supplied was incorrect. Please review your billing information."){ 
 $status = "Approved #CCN! ✅";
 $response = "The CVD/CVV value supplied was incorrect.  ✅";
-}elseif($msg == "Invalid CVV CVC"){
+}elseif($Message == "Invalid CVV CVC"){
 $status = "CARD CCN! ✅";
 $response = "This transaction was declined due to an incorrect security code. ✅";
-}elseif ($msg == "Insufficient funds"){ 
+}elseif ($Message == "Insufficient funds"){ 
 $status = "Approved!🟩";
 $response = "Insufficient funds 🟩";
-}elseif ($msg == "3D secure failed"){ 
+}elseif ($Message == "3D secure failed"){ 
 $status = "Approved (Posible Aliexpress)!🟩";
 $response = "3D secure failed 🟩";
 }else{

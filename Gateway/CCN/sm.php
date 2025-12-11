@@ -171,64 +171,64 @@ bot('editMessageText',[
 'reply_to_message_id'=> $message_id]);
 antisppre($gId);
 
-if ($result2 == "Security code was not matched by the processor"){
+if ($curl == "Security code was not matched by the processor"){
 $status = "Approved! CNN 🟩";
 $response = "CVV incorrecto! 🟩";
-}elseif ($result2 == 'Security codes does not match correct format (3-4 digits)'){ 
+}elseif ($curl == 'Security codes does not match correct format (3-4 digits)'){ 
 $status = "Approved CCN!🟩";
 $response = "CVV incorrecto! 🟩";
-}elseif ($result2 == 'Street address and postal code do not match.'){ 
+}elseif ($curl == 'Street address and postal code do not match.'){ 
 $status = "Approved AVS!🟩";
 $response = "Street address and postal code do not match.!🟩";
-}elseif ($result2 == ''){ 
+}elseif ($curl == ''){ 
 $status = "Declined! 🔴";
 $response = "3D verification, fraud. 🔴";
-}elseif ($result2 == 'idship Empty'){ 
+}elseif ($curl == 'idship Empty'){ 
 $status = "Declined! 🔴";
 $response = "Card was declined.";
-}elseif(strpos($result2, 'Your account is almost ready!')){ 
+}elseif(strpos($curl, 'Your account is almost ready!')){ 
 $status = "Approved!🟩";
 $response = "Your account is almost ready!🟩";
-}elseif ($result2 ==  'No Match'){ 
+}elseif ($curl ==  'No Match'){ 
 $status = "Live CCN! 🟩";
 $response = 'No Match🟩';
-}elseif (strpos($result2, "No Match")){ 
+}elseif (strpos($curl, "No Match")){ 
 $status = "Approved!🟩";
 $response = "No Match🟩";
-}elseif (strpos($result2, 'Street address and postal code do not match') || (strpos($result2,"Verification steps confirmed. Your payment is processing"))) {
+}elseif (strpos($curl, 'Street address and postal code do not match') || (strpos($curl,"Verification steps confirmed. Your payment is processing"))) {
     $status = "Approved!🟩";
     $response = "Street address and postal code do not match🟩";
 }
-elseif (strpos($result2, "invalid_account")){ 
+elseif (strpos($curl, "invalid_account")){ 
 $status = "Declined! 🔴";
 $response = "invalid_account";
 
-}elseif ((strpos($result2, "Your card does not support this type of purchase.")) || (strpos($result2, "transaction_not_allowed"))){
+}elseif ((strpos($curl, "Your card does not support this type of purchase.")) || (strpos($curl, "transaction_not_allowed"))){
     $status = "<b>CARD DECLINED ❌</b>";
     $response = "Your card does not support this type of purchase🟥";
-}elseif ((strpos($result2, "pickup_card")) || (strpos($result2, "lost_card")) || (strpos($result2, "stolen_card"))){
+}elseif ((strpos($curl, "pickup_card")) || (strpos($curl, "lost_card")) || (strpos($curl, "stolen_card"))){
     $status = "<b>CARD DECLINED ❌</b>";
     $response = "<b>LOST CARD</b>";
   }
-  elseif ((strpos($result2, "fraudulent")) || (strpos($result2, "lost_card")) || (strpos($result2, "fraudulent card"))){
+  elseif ((strpos($curl, "fraudulent")) || (strpos($curl, "lost_card")) || (strpos($curl, "fraudulent card"))){
     $status = "<b>Declined! 🔴</b>";
     $response = "<b>FRAUDULENT CARD</b>";
-  }elseif ((strpos($result2, 'Your card has expired.')) || (strpos($result1, 'expired_card'))){
+  }elseif ((strpos($curl, 'Your card has expired.')) || (strpos($result1, 'expired_card'))){
     $status = "<b>CARD EXPIRED ❌</b>";
     $response = "<b>EXPIRED CARD</b>";
   }
-  elseif ((strpos($result2, 'The card number is incorrect.')) || (strpos($result2, 'Your card number is incorrect.')) || (strpos($result2, 'Call to a member function')) || (strpos($result2, 'incorrect_number'))){
+  elseif ((strpos($curl, 'The card number is incorrect.')) || (strpos($curl, 'Your card number is incorrect.')) || (strpos($curl, 'Call to a member function')) || (strpos($curl, 'incorrect_number'))){
     $status = "<b>INVALID CARD ❌</b>";
     $response = "<b>INCORRECT NUMBER</b>";
   }
-  elseif ((strpos($result2, 'Sorry, there was an error completing your purchase -- please try again.')) || (strpos($result2, 'Your card number is incorrect.')) || (strpos($result2, 'Call to a member function')) || (strpos($result2, 'incorrect_number'))){
+  elseif ((strpos($curl, 'Sorry, there was an error completing your purchase -- please try again.')) || (strpos($curl, 'Your card number is incorrect.')) || (strpos($curl, 'Call to a member function')) || (strpos($curl, 'incorrect_number'))){
     $status = "<b>Declined! 🔴</b>";
     $response = "<b>try again</b>";
   }
-  elseif ((strpos($result2, 'The card number is incorrect.')) || (strpos($result2, 'incorrect-number')) || (strpos($result2, 'incorrect_number'))){
+  elseif ((strpos($curl, 'The card number is incorrect.')) || (strpos($curl, 'incorrect-number')) || (strpos($curl, 'incorrect_number'))){
 $status = "<b>Declined! 🔴</b>";
 $response = "<b>INCORRECT NUMBER</b>";
-}elseif (strpos($result2, "generic_decline")){
+}elseif (strpos($curl, "generic_decline")){
 $status = "<b>Declined! 🔴</b>";
 $response = "<b>GENERIC DECLINE</b>";
 }else{

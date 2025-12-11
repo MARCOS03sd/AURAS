@@ -313,7 +313,7 @@ bot('editMessageText',[
 if($message == ""){ 
 $status = "Approved! ✅";
 $response = "Approved! ✅";
-}elseif(strpos($result2, "TRANSACTION_LIMIT")){ 
+}elseif(strpos($curl, "TRANSACTION_LIMIT")){ 
 $status = "Approved CVV ✅!";
 $response = $message;
 }else{

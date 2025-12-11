@@ -425,15 +425,15 @@ $response = "CVV data is not correct";
 }elseif(substr_count($req2->body, 'Insufficient funds')){
 $status = "Approved! ✅";
 $response = "Insufficient funds ";
-}elseif(substr_count($result2, 'CVV Note: No Match')){
+}elseif(substr_count($req2->body, 'CVV Note: No Match')){
 $status = "Live! ✅";
 $response = $mgs;
-}elseif(substr_count($result2, 'Insufficient Funds')){
+}elseif(substr_count($req2->body, 'Insufficient Funds')){
 $status = "Approved CVV! ✅";
 $response = $mgs;
 }else{
 $status = "DECLINED 🔴";
-$response = "$mgs";
+$response = !empty($mgs) ? $mgs : "Unknown Error";
    }
 
 

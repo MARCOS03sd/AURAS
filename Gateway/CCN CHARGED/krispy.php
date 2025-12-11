@@ -378,7 +378,7 @@ $status = "Approved ✅";
 $response = "Address not Verified - Approved 🟩";
 }else{
 $status = "[ DECLINED 🔴 ]";
-$response = "Transaction Normal - Declined";
+$response = !empty($mgs) ? $mgs : "Unknown Error";
 }
 
 

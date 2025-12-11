@@ -372,21 +372,21 @@ if(strlen($mes) == 1){
 if(substr_count($req1->body, 'CVC Declined')){
 $status = "APPROVED ✅ ";
 $response = "CVC Declined";
-}elseif(substr_count($req2->body, 'Gateway Rejected: cvv')){
+}elseif(substr_count($req1->body, 'Gateway Rejected: cvv')){
 $status = "APPROVED ✅ ";
 $response = "Gateway Rejected: cvv";
 }elseif(substr_count($req1->body, 'Not enough balance')){
 $status = "APPROVED ✅ ";
 $response = "Not enough balance";
-}elseif(substr_count($req2->body, 'Gateway Rejected: avs')){
+}elseif(substr_count($req1->body, 'Gateway Rejected: avs')){
 $status = "APPROVED ✅ ";
 $response = "Gateway Rejected: avs";
-}elseif(substr_count($req2->body, 'Add a new payment method')){
+}elseif(substr_count($req1->body, 'Add a new payment method')){
 $status = "APPROVED ✅ ";
 $response = "APPROVED";
 }else{
 $status = "Declined! ❌";
-$response = $message;
+$response = !empty($message) ? $message : "Unknown Error";
 }
 
 
