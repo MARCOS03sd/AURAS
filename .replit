@@ -27,3 +27,11 @@ args = "php index.php"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[userenv]
+
+[userenv.shared]
+DB_HOST = "mysql-arturo.alwaysdata.net"
+DB_USERNAME = "arturo"
+DB_NAME = "arturo_dior"
+TELEGRAM_OWNER_ID = "5466915332"

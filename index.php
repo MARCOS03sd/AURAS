@@ -117,9 +117,9 @@ Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
 return $template;
 }
 
-$db = new MysqliDb ('mysql-arturo.alwaysdata.net','arturo','15112003Aa!','arturo_dior');
+$db = new MysqliDb (getenv('DB_HOST') ?: 'mysql-arturo.alwaysdata.net', getenv('DB_USERNAME') ?: 'arturo', getenv('DB_PASSWORD') ?: '', getenv('DB_NAME') ?: 'arturo_dior');
 
-$telegram = new Telegram("5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA");
+$telegram = new Telegram(getenv('TELEGRAM_BOT_TOKEN') ?: '');
 
 
 
