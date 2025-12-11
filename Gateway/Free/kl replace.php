@@ -340,18 +340,49 @@ bot('editMessageText',[
 'reply_to_message_id'=> $message_id]);
 antisppre($gId);
 
-if(substr_count($req2->body, 'CVC Declined') || substr_count($req2->body, 'CVC declined') ){
+$bodyContent = isset($req2->body) ? $req2->body : '';
+$mgs = '';
+$jsonData = @json_decode($bodyContent, true);
+if ($jsonData) {
+    if (!empty($jsonData['error']['message'])) {
+        $mgs = $jsonData['error']['message'];
+    } elseif (!empty($jsonData['message'])) {
+        $mgs = $jsonData['message'];
+    } elseif (!empty($jsonData['decline_code'])) {
+        $mgs = $jsonData['decline_code'];
+    }
+}
+if (empty($mgs)) {
+    $mgs = trim(strip_tags(getStr($bodyContent, '"message":"', '"')));
+}
+
+if(substr_count($bodyContent, 'CVC Declined') || substr_count($bodyContent, 'CVC declined') ){
 $status = "APPROVED ✅";
-$response = "Unknown Error";
-}elseif(substr_count($req2->body, 'Not enough balance')){
+$response = "CVC Declined - Card Valid";
+}elseif(substr_count($bodyContent, 'Not enough balance') || substr_count($bodyContent, 'insufficient_funds')){
 $status = "APPROVED ✅";
-$response = "Unknown Error";
-}elseif(substr_count($req2->body, '"Address":{},"id":')){
+$response = "Insufficient Funds - Card Valid";
+}elseif(substr_count($bodyContent, '"Address":{},"id":')){
 $status = "APPROVED ✅";
 $response = "CHARGED 1$";
+}elseif(substr_count($bodyContent, 'card_declined') || substr_count($bodyContent, 'do_not_honor')){
+$status = "DECLINED ❌";
+$response = !empty($mgs) ? $mgs : "Card Declined";
+}elseif(substr_count($bodyContent, 'expired_card')){
+$status = "DECLINED ❌";
+$response = "Expired Card";
+}elseif(substr_count($bodyContent, 'incorrect_number')){
+$status = "DECLINED ❌";
+$response = "Incorrect Number";
+}elseif(substr_count($bodyContent, 'generic_decline')){
+$status = "DECLINED ❌";
+$response = "Generic Decline";
+}elseif(substr_count($bodyContent, 'fraudulent') || substr_count($bodyContent, 'stolen_card') || substr_count($bodyContent, 'lost_card')){
+$status = "DECLINED ❌";
+$response = "Fraudulent/Stolen Card";
 }else{
 $status = "DECLINED ❌";
-$response = "Unknown Error";
+$response = !empty($mgs) ? $mgs : "Unknown Error";
 }
 
 file_put_contents("resp.txt",$curl);
