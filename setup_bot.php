@@ -62,7 +62,7 @@ if (!empty($ownerId)) {
     }
     
     if (!$ownerExists) {
-        $insertOwner = @pg_query($conn, "INSERT INTO userpublic (iduser, apodo) VALUES ('$ownerIdEscaped', 'Owner') ON CONFLICT (iduser) DO NOTHING");
+        $insertOwner = @pg_query($conn, "INSERT INTO userpublic (iduser, username, name) VALUES ('$ownerIdEscaped', 'Owner', 'Owner') ON CONFLICT (iduser) DO NOTHING");
         if ($insertOwner) {
             echo "   Owner registrado automaticamente (ID: $ownerId)\n";
         } else {
