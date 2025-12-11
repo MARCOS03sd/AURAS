@@ -116,12 +116,33 @@ function initializeDatabase() {
         }
     }
     
-    if (empty($errors)) {
-        return true;
+    if (!empty($errors)) {
+        error_log("DB Init errors: " . implode(", ", $errors));
+        return false;
     }
     
-    error_log("DB Init errors: " . implode(", ", $errors));
-    return false;
+    initializeGates($conn);
+    return true;
+}
+
+function initializeGates($conn) {
+    $check = @pg_query($conn, "SELECT COUNT(*) as cnt FROM gater_status");
+    if ($check) {
+        $row = pg_fetch_assoc($check);
+        if ($row['cnt'] > 0) return;
+    }
+    
+    $gates = [
+        'Michilopotzli', 'Recurly', 'Anya', 'AliNova', 'Trvil', 'Morbiut', 'Auth', 'Nova',
+        'Auth 2', 'Kroon', 'Lazarus', 'Dreyfus', 'Mons', 'Braintre', 'Citlalli', 'ShBraintre',
+        'Mass1', 'Mass2', 'Mass3', 'Paypal', 'Shopify', 'Isola', 'Goblin', 'Poseidón',
+        'Yiris', 'Rita', 'Alexa', 'Lytos', 'Samael', 'Kindom', 'Lwvi', 'Telcel', 'Tang',
+        'Holger', 'Stranger', 'Queen', 'Adriana', 'Lucky', 'Krispy'
+    ];
+    
+    foreach ($gates as $gate) {
+        @pg_query($conn, "INSERT INTO gater_status (gateway, status) VALUES ('$gate', 'ONLINE') ON CONFLICT (gateway) DO NOTHING");
+    }
 }
 
 function checkDbInitialized() {
