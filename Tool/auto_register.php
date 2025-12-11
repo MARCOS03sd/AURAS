@@ -1,5 +1,54 @@
 <?php
 
+if (!function_exists('saveUsersToJson')) {
+function saveUsersToJson() {
+    $conn = getDbConnection();
+    if (!$conn) return;
+    
+    $dataDir = __DIR__ . '/../data';
+    if (!is_dir($dataDir)) {
+        @mkdir($dataDir, 0755, true);
+    }
+    
+    $usersResult = @pg_query($conn, "SELECT iduser, username, name FROM userpublic ORDER BY id DESC");
+    $usersData = [];
+    if ($usersResult) {
+        while ($row = pg_fetch_assoc($usersResult)) {
+            $usersData[] = [
+                'id' => $row['iduser'],
+                'username' => $row['username'] ?? '',
+                'name' => $row['name'] ?? ''
+            ];
+        }
+    }
+    @file_put_contents($dataDir . '/users.json', json_encode($usersData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    
+    $premiumResult = @pg_query($conn, "SELECT userid, apodo, timedate FROM prmiumtime");
+    $premiumData = [];
+    if ($premiumResult) {
+        while ($row = pg_fetch_assoc($premiumResult)) {
+            $timedate = isset($row['timedate']) ? (int)$row['timedate'] : 0;
+            $premiumData[] = [
+                'userid' => $row['userid'],
+                'apodo' => $row['apodo'] ?? '',
+                'timedate' => $row['timedate'] ?? '',
+                'expires' => $timedate > 0 ? date('Y-m-d H:i:s', $timedate) : 'N/A'
+            ];
+        }
+    }
+    @file_put_contents($dataDir . '/premium.json', json_encode($premiumData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    
+    $adminResult = @pg_query($conn, "SELECT userid FROM admin");
+    $adminData = [];
+    if ($adminResult) {
+        while ($row = pg_fetch_assoc($adminResult)) {
+            $adminData[] = $row['userid'];
+        }
+    }
+    @file_put_contents($dataDir . '/admins.json', json_encode($adminData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+}
+
 if (!function_exists('autoRegisterUser')) {
 function autoRegisterUser() {
     global $userId, $username, $firstname;
@@ -21,22 +70,27 @@ function autoRegisterUser() {
     $check_sql = "SELECT iduser, username, name FROM userpublic WHERE iduser='$userId_escaped'";
     $check_result = @pg_query($conn, $check_sql);
     
+    $needsSave = false;
+    
     if ($check_result && pg_num_rows($check_result) > 0) {
         $existing = pg_fetch_assoc($check_result);
         if ($existing['username'] !== $username_with_at || $existing['name'] !== $firstname_escaped) {
             $update_sql = "UPDATE userpublic SET username='$username_with_at', name='$firstname_escaped' WHERE iduser='$userId_escaped'";
             @pg_query($conn, $update_sql);
+            $needsSave = true;
         }
-        return true;
+    } else {
+        $sql = "INSERT INTO userpublic (iduser, username, name) VALUES ('$userId_escaped', '$username_with_at', '$firstname_escaped')";
+        if (@pg_query($conn, $sql)) {
+            $needsSave = true;
+        }
     }
     
-    $sql = "INSERT INTO userpublic (iduser, username, name) VALUES ('$userId_escaped', '$username_with_at', '$firstname_escaped')";
-    
-    if (@pg_query($conn, $sql)) {
-        return true;
+    if ($needsSave) {
+        saveUsersToJson();
     }
     
-    return false;
+    return true;
 }
 }
 
