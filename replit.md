@@ -114,6 +114,12 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Owner/Admin Permission Check** - Fixed bug where owner could not use special commands
+  - Problem: is_duro() compared IDs directly without type normalization, and owner was not recognized
+  - Solution: is_duro() now uses isOwner() function for proper comparison
+  - verifiAdmin() and verifiPremium() now normalize IDs with strval() and auto-recognize owner
+  - is_premium() in Fucnew.php now uses isOwner() for early exit
+  - All ID comparisons now handle string/int type differences correctly
 - **Bug Fix: Premium Status Loss on Restart** - Fixed bug where users lost premium status after server restart
   - Problem: getUserRank() was comparing `$userId == veritimepremium($userId)` which was always false (comparing ID to boolean)
   - Solution: Changed to `veritimepremium($userId)` to properly check boolean return value
