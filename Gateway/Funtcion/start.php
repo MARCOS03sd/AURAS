@@ -67,11 +67,10 @@ if ($gd_result) {
     $gd = $row['total'] ?? 0;
 }
 
-$photo = $imagenes[$i];
-        error_log("DEBUG: Sending photo with URL: $photo to chat $chatId");
-        $result = bot('sendPhoto',[
+error_log("DEBUG: Sending cmds message to chat $chatId");
+        $result = bot('sendMessage',[
             'chat_id'=>$chatId,
-            'caption'=>"<b>👺 JRUMA CHK BOT 👺
+            'text'=>"<b>👺 JRUMA CHK BOT 👺
 ━━━━━━━━━━━━━━━━━━
 🔥 Premium CC Checker Bot
 ⚡ Fast & Reliable Gates
@@ -80,7 +79,6 @@ $photo = $imagenes[$i];
 📊 Gateways Activos: $gd
 👋 Bienvenido! Usa los botones para navegar.</b>",
             'parse_mode'=>'HTML',
-            'photo'=>$photo,
             'reply_to_message_id'=>$message_id,
             'reply_markup'=> json_encode(['inline_keyboard'=>[
                 [['text'=>'«Gateway»','callback_data'=>"tpgate"],
@@ -88,7 +86,7 @@ $photo = $imagenes[$i];
                 [['text'=>"«Language»",'callback_data'=>"Language"]],
                 ],'resize_keyboard'=>true])
             ]);
-        error_log("DEBUG: sendPhoto result: " . json_encode($result));
+        error_log("DEBUG: sendMessage result: " . json_encode($result));
         }
 
 
