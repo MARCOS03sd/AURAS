@@ -133,11 +133,11 @@ function initializeGates($conn) {
     }
     
     $gates = [
-        'Michilopotzli', 'Recurly', 'Anya', 'AliNova', 'Trvil', 'Morbiut', 'Auth', 'Nova',
-        'Auth 2', 'Kroon', 'Lazarus', 'Dreyfus', 'Mons', 'Braintre', 'Citlalli', 'ShBraintre',
-        'Mass1', 'Mass2', 'Mass3', 'Paypal', 'Shopify', 'Isola', 'Goblin', 'Poseidón',
-        'Yiris', 'Rita', 'Alexa', 'Lytos', 'Samael', 'Kindom', 'Lwvi', 'Telcel', 'Tang',
-        'Holger', 'Stranger', 'Queen', 'Adriana', 'Lucky', 'Krispy'
+        'Auth', 'Nova', 'Recurly', 'Morbiut', 'Auth 2', 'AliNova', 'Trvil', 'Kroon',
+        'Dreyfus', 'Mons', 'Citlalli', 'ShBraintre', 'Isola', 'Goblin', 'Poseidón',
+        'Yiris', 'Rita', 'Alexa', 'Lytos', 'Samael', 'Kindom', 'Tang', 'Holger',
+        'Stranger', 'Queen', 'Adriana', 'Lucky', 'Krispy', 'Mass1', 'Mass2', 'Mass3',
+        'Paypal', 'Michilopotzli'
     ];
     
     foreach ($gates as $gate) {

@@ -1964,26 +1964,27 @@ function StateGater($Gas,$comando) {
 
 
 function gaterfrom($name,$comando,$type,$pasarela) {
-    global $db;
-$db->where ("name", $name);
-$user = $db->getOne ("gater_status");
-$ays = $user['status'];
-$ayr = $user['reason'];
-$ayd = $user['date'];
-if($ays == 'ONLINE'){
-$text = "<b>Name: <code>$name</code> | Pasarela: <code>$pasarela</code>
-Format: <code>$$comando card|month|year|cvv</code>
-Plan: <code>$type</code> | Status: <code>ON! ✅</code>
-Review: <code>$ayr | $ayd</code>
- </b>";
-return $text;
-}else{
-$text = "<b>Name: <code>$name</code> | Pasarela: <code>$pasarela</code>
-Format: <code>$$comando card|month|year|cvv</code>
-Plan: <code>$type</code> | Status: <code>Mant! ⚠️</code>
-Review: <code>$ayr | $ayd</code> </b>";
-return $text;
-}}
+    global $roles;
+    $name_escaped = pg_escape_string($roles, $name);
+    $result = @pg_query($roles, "SELECT status FROM gater_status WHERE gateway = '$name_escaped'");
+    $ays = 'OFF';
+    if ($result && pg_num_rows($result) > 0) {
+        $row = pg_fetch_assoc($result);
+        $ays = $row['status'] ?? 'OFF';
+    }
+    
+    if($ays == 'ONLINE'){
+        $text = "<b>Name: <code>$name</code> | Pasarela: <code>$pasarela</code>
+Format: <code>/$comando card|month|year|cvv</code>
+Plan: <code>$type</code> | Status: <code>ON! ✅</code></b>";
+        return $text;
+    } else {
+        $text = "<b>Name: <code>$name</code> | Pasarela: <code>$pasarela</code>
+Format: <code>/$comando card|month|year|cvv</code>
+Plan: <code>$type</code> | Status: <code>Mant! ⚠️</code></b>";
+        return $text;
+    }
+}
 
 
 #GATER Auth
