@@ -57,11 +57,9 @@ $telegram->sendMessage($content);
 die();
 }
 
-if ($gId == $Mi_Id) $Rank = "Owner";
-elseif (verifiAdmin($userId)) $Rank = "Admin";
-elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'];
-elseif (verifiCharAdmin($chatId)) $Rank = "Free User";
-elseif (verifiUser($userId)) $Rank = "Free user";
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 
 AntiScript();
@@ -89,7 +87,7 @@ $messageidtoedit1 = $telegram->sendMessage( [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » $NameGater
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>"
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 
 
@@ -329,7 +327,7 @@ $telegram->editMessageText([
 [ ALMOST FINISHED 🟩 ]
 Gateway » Zara
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>",
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
@@ -361,7 +359,7 @@ Country - 🝂 <code>$country </code>$emoji
 －－－－－－－－－－－－－－－－
 Proxy  - 🝂 Live! ✅ 
 Time in Progress - 🝂 $tiempo s
-Checked by: <a href='tg://user?id=$userId'>$username</a>[$Rank]
+Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]
 Bot by  - 🝂 Thkss
 －－－－－－－－－－－－－－－－</b>",
 'parse_mode'=>'html',

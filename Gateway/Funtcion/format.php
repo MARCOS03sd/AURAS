@@ -104,8 +104,11 @@ if (!function_exists('formatGatewayInfo')) {
 
 if (!function_exists('formatCheckedBy')) {
     function formatCheckedBy($userId, $username, $Rank) {
-        $displayName = getDisplayName($username);
-        return "<a href='tg://user?id=$userId'>$displayName</a>[<code>$Rank</code>]";
+        $userInfo = getUserRankAndInfo($userId, $username);
+        $finalRank = !empty($Rank) && $Rank !== 'User' ? $Rank : $userInfo['rank'];
+        $displayUsername = !empty($userInfo['username']) ? $userInfo['username'] : $username;
+        $displayName = getDisplayName($displayUsername);
+        return "<a href='tg://user?id=$userId'>$displayName</a>[<code>$finalRank</code>]";
     }
 }
 

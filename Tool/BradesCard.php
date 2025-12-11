@@ -43,11 +43,9 @@ $ano = $card["ANO"];
 $cvv = $card["CVV"];
 $valid = $card["valid"];
 
-if ($gId == $Mi_Id) $Rank = "Owner";
-elseif (verifiAdmin($userId)) $Rank = "Admin";
-elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'];
-elseif (verifiCharAdmin($chatId)) $Rank = "Free User";
-elseif (verifiUser($userId)) $Rank = "Free user";
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 $res = bininfo(substr($cc, 0,6));
 $type = $res['type'] ?? 'Unknown';
@@ -83,7 +81,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
 ]);
 
@@ -219,7 +217,7 @@ if (empty($data) || !is_array($data)) {
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Message: <code>Could not retrieve card data</code>
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
         'parse_mode' => 'html',
         'reply_to_message_id' => $message_id
@@ -248,7 +246,7 @@ if ($NumCuentaPersona === 'N/A' && $DisponibleComprasPersona === 'N/A' && $Saldo
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Message: <code>Card not valid or no account found</code>
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
         'parse_mode' => 'html',
         'reply_to_message_id' => $message_id
@@ -278,7 +276,7 @@ bot('editMessageText',[
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
     'parse_mode' => 'html',
     'reply_to_message_id' => $message_id

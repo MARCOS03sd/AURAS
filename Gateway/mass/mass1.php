@@ -35,27 +35,9 @@ $antispmatim = antispamCheckperemium($userId);
        reply_to($chatId,$message_id,$keyboard,"<b>[ANTI SPAM] Try again after $antispmatim</b><b>s</b>.");
         exit();
     }
-#Rango 
-$nui = infouser($userId);
-    $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
-    $Rank = "Owner";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-    $Rank ="Admin";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-   $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
-    $Rank = "Free User";
-    $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verificadroCrdediuser($userId)){
-    $Rank ="Free user";
-    $GLOBALS['Rank'] =$Rank;
-}
-
-#fin 
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username']; 
 
 
     $m1 = bot("sendmessage", [
@@ -107,7 +89,7 @@ if (count($allcards) <= 5) {
     $resultados .= "<b>━━━━━━━━━━━━━━━━
 [ϟ] Card Check info: Proxy's: <code>Live ✅</code> 
 [ϟ] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[ϟ] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[ϟ] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>";
 
     // Actualizar el mensaje

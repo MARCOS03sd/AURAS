@@ -75,7 +75,7 @@ $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',')
             'chat_id'=>$chatId,
             'message_id'=>$messageidtoedit,
             'text'=>"<b>❌BIN INVALIDO
-➤Checked by: <a href='tg://user?id=$gId'>$username</a>
+➤Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>
 ➤Bot by: Thkss</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
@@ -92,7 +92,7 @@ $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',')
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bk</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$ct </code>-[$emoji]
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 </b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

@@ -10,6 +10,10 @@ if ($gId != $Mi_Id)
             die();
     
     }
+
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
     
     //-------------------------------------------------------------
 $m1 = bot("sendmessage", [
@@ -43,7 +47,7 @@ $response = curl_exec($ch);
         "chat_id" => $chatId,
         "text" => $response."<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
         'disable_web_page_preview' => true,
         "parse_mode" => "html",

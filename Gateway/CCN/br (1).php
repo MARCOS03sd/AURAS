@@ -54,12 +54,9 @@ reply_to($chatId,$message_id,$keyboard,"<b>Bin Banned</b>.");
 exit();
 }
 
-if ($gId == $Mi_Id) $Rank = "Owner";
-elseif (verifiAdmin($userId)) $Rank = "Admin";
-elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'] ?? 'Premium';
-elseif (verifiCharAdmin($chatId)) $Rank = "Free User";
-elseif (verifiUser($userId)) $Rank = "Free User";
-else $Rank = "User";
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 is_Antispma($userId, $chatId, $messageId, $keyboard);
     

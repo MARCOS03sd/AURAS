@@ -56,24 +56,9 @@ if ($userId != $Mi_Id ){
     die();
 }}}}}
 
-$nui = infouser($userId);
-    $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
-    $Rank = "Owner";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-    $Rank ="Admin";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-   $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
-    $Rank = "Free User";
-    $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verifiUser($userId)){
-    $Rank ="Free user";
-    $GLOBALS['Rank'] =$Rank;
-}
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 $lista = clean($lista);
 $check = strlen($lista);
 $chem = substr($lista, 0,1);
@@ -131,7 +116,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » Braintree 3D
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>"
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -266,7 +251,7 @@ edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>ϟ CHECKING YOUR C
 [ ALMOST FINISHED 🟩 ]
 Gateway » Braintree 3D
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>"));
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"));
 
 
 if (strpos($req2->body, 'authenticate_successful') || strpos($req2->body, 'authenticate_attempt_successful')){
@@ -292,7 +277,7 @@ Country - 🝂 <code>$country </code>$emoji
 ──────────────────────
 Time in Progress - 🝂 $tiempo s
 @JRUMACHK_BOT
-Checked by: <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>",
+Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 

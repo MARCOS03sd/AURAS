@@ -12,26 +12,9 @@ if (empty($skey)){
         die();
     }
 
-if($gId == $Mi_Id){
-        $Rank = "Owner";
-        $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-        $Rank ="Admin";
-        $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiPremium($userId)){
-        $Rank = "Premium";
-        $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-        $Rank = "Premium";
-        $GLOBALS['Rank'] = $Rank;
-}elseif($chatId == verifiCharAdmin($chatId)){
-        $Rank = "Free User";
-        $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verifiUser($userId)){
-        $Rank ="Free user";
-        $GLOBALS['Rank'] =$Rank;
-}
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 
 $ch = curl_init();
@@ -88,7 +71,7 @@ Stripe sk - 🝂 <code>$skey</code>
 －－－－－－－－－－－－－－－－
 Status - 🝂 $status
 Response - 🝂 $response
-Checked by: <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>",
+Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]</b>",
     'parse_mode'=>'html',
     'reply_to_message_id'=> $message_id]);
     

@@ -60,11 +60,9 @@ reply_to($chatId,$message_id,$keyboard,"<b>Bin Banned</b>.");
 exit();
 }
 
-if ($gId == $Mi_Id) $Rank = "Owner";
-elseif (verifiAdmin($userId)) $Rank = "Admin";
-elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'];
-elseif (verifiCharAdmin($chatId)) $Rank = "Free User";
-elseif (verifiUser($userId)) $Rank = "Free user";
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 is_Antispma($userId, $chatId, $messageId, $keyboard);
     
@@ -97,7 +95,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>
 "
 ]);
@@ -332,7 +330,7 @@ if(strpos($result2, 'Your card was declined.')){
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, 'status: "incomplete"') || (strpos($result2,"Verification steps confirmed. Your payment is processing"))) {
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -347,7 +345,7 @@ if(strpos($result2, 'Your card was declined.')){
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif(strpos($result2, "Your card\u0027s security code is incorrect") || (strpos($result2,"Your card\u0027s security code is invalid."))){ 
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -362,7 +360,7 @@ if(strpos($result2, 'Your card was declined.')){
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif(strpos($result2, "Your card has insufficient funds")){ 
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -377,7 +375,7 @@ if(strpos($result2, 'Your card was declined.')){
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }
 elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"Your card number is incorrect"))){ 
@@ -393,7 +391,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result, "generic_decline")){ 
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -408,7 +406,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, "Your card has expired")){ 
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -423,7 +421,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, "requires_action")){ 
     edit_message($chatId,$message_id_1,$keyboard, $result = urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -438,7 +436,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, "Your card does not support this type of purchase")|| (strpos($result,"Your card is not supported"))){ 
     edit_message($chatId,$message_id_1,$keyboard, $result = urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -453,7 +451,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, "Invalid account.")|| (strpos($result,"Your card is not supported"))){ 
     edit_message($chatId,$message_id_1,$keyboard, $result = urlencode("<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
@@ -468,7 +466,7 @@ elseif(strpos($result, "Your card number is incorrect.")|| (strpos($result2,"You
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"));
 }elseif (strpos($result2, "We are not able to complete your purchase at this time. Please contact us for more information") ) {
     edit_message($chatId,$message_id_1,$keyboard, urlencode("<b>Error Retry</b>"));

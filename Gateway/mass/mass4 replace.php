@@ -110,7 +110,7 @@ $mensaje = str_replace('\/', '/', $response);
 
     bot("editMessageText", [
         "chat_id" => $chatId,
-        "text" => $mensaje."| <b>Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]</b>",
+        "text" => $mensaje."| <b>Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]</b>",
         'disable_web_page_preview' => true,
         "parse_mode" => "html",
         "message_id" => $ms1,]);

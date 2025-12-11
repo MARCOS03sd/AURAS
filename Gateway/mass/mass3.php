@@ -36,24 +36,9 @@ $bines = bannedbin($bin);
         }
 
 
-$nui = infouser($userId);
-    $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
-    $Rank = "Owner";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-    $Rank ="Admin";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-   $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
-    $Rank = "Free User";
-    $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verificadroCrdediuser($userId)){
-    $Rank ="Free user";
-    $GLOBALS['Rank'] =$Rank;
-}
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 $db->where ("userdid", $userId);
 $user = $db->getOne ("creditos");
@@ -703,7 +688,7 @@ if (count($allcards) <= 6) {
     $resultados .= "<b>━━━━━━━━━━━━━━━━
 [ϟ] Card Check info: Proxy's: <code>Live ✅</code> 
 [ϟ] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[ϟ] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[ϟ] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>";
 
 

@@ -3640,6 +3640,53 @@ function veritimepremium($userID){
     return false;
 }
 
+function getUserRankAndInfo($userId, $telegramUsername = '') {
+    global $roles, $Mi_Id;
+    
+    if (empty($userId)) {
+        return ['rank' => 'User', 'username' => $telegramUsername ?: 'User'];
+    }
+    
+    if ($userId == $Mi_Id) {
+        $dbUsername = getDbUsername($userId);
+        return ['rank' => 'Owner', 'username' => $dbUsername ?: $telegramUsername ?: 'Owner'];
+    }
+    
+    if (verifiAdmin($userId)) {
+        $dbUsername = getDbUsername($userId);
+        return ['rank' => 'Admin', 'username' => $dbUsername ?: $telegramUsername ?: 'Admin'];
+    }
+    
+    if (veritimepremium($userId)) {
+        $userInfo = infouser($userId);
+        $apodo = isset($userInfo['apodo']) && !empty($userInfo['apodo']) ? $userInfo['apodo'] : 'Premium';
+        $dbUsername = getDbUsername($userId);
+        return ['rank' => $apodo, 'username' => $dbUsername ?: $telegramUsername ?: 'Premium'];
+    }
+    
+    if (FreeUserRegister($userId)) {
+        $dbUsername = getDbUsername($userId);
+        return ['rank' => 'Free', 'username' => $dbUsername ?: $telegramUsername ?: 'User'];
+    }
+    
+    return ['rank' => 'User', 'username' => $telegramUsername ?: 'User'];
+}
+
+function getDbUsername($userId) {
+    global $roles;
+    if (empty($userId) || !$roles) {
+        return '';
+    }
+    $userId_escaped = pg_escape_string($roles, $userId);
+    $sql = "SELECT username FROM userpublic WHERE iduser='$userId_escaped' LIMIT 1";
+    $result = @pg_query($roles, $sql);
+    if ($result && pg_num_rows($result) > 0) {
+        $row = pg_fetch_assoc($result);
+        return $row['username'] ?? '';
+    }
+    return '';
+}
+
 function timepremi($bin){ 
     global $roles; 
     $verivum = "SELECT timedate FROM prmiumtime WHERE userid=$bin"; 

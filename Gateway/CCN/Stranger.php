@@ -29,24 +29,9 @@ if($userId == verifniBan($userId)){
 }
 
 
-$nui = infouser($userId);
-    $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
-    $Rank = "Owner";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-    $Rank ="Admin";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-   $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
-    $Rank = "Free User";
-    $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verifiUser($userId)){
-    $Rank ="Free user";
-    $GLOBALS['Rank'] =$Rank;
-}
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 
 $lista = clean($lista);
@@ -115,7 +100,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
 ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
@@ -460,7 +445,7 @@ bot('editMessageText',[
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
@@ -496,7 +481,7 @@ bot('editMessageText',[
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

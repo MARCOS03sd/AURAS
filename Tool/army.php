@@ -48,24 +48,9 @@ if ($userId != $Mi_Id ){
 }}}}
 
 
-$nui = infouser($userId);
-    $Rank = $nui['apodo'];
-if($gId == $Mi_Id){
-    $Rank = "Owner";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == verifiAdmin($userId)){
-    $Rank ="Admin";
-    $GLOBALS['Rank'] = $Rank;
-}elseif($userId == veritimepremium($userId)){
-   $Rank = $nui['apodo'];
-}elseif($chatId == verifiCharAdmin($chatId)){
-    $Rank = "Free User";
-    $GLOBALS['Rank'] = $Rank;
-}
-elseif($userId == verifiUser($userId)){
-    $Rank ="Free user";
-    $GLOBALS['Rank'] =$Rank;
-}
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 $lista = clean($lista);
 $check = strlen($lista);
@@ -128,7 +113,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » Arman
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>"
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -152,7 +137,7 @@ bot('editMessageText',[
 [ WAIT A FEW SECONDS 🟨 ]
 Gateway » Arman
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>",
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
@@ -459,7 +444,7 @@ bot('editMessageText',[
 [ ALMOST FINISHED 🟩 ]
 Gateway » Arman
 CARD » <code>$cc|$mes|$ano|$cvv</code>
-CHECKED BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>",
+CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
 
@@ -542,7 +527,7 @@ Country - 🝂 <code>$country </code>$emoji
 －－－－－－－－－－－－－－－－
 Proxy  - 🝂 Live! ✅ 
 Time in Progress - 🝂 $tiempo s
-Checked by: <a href='tg://user?id=$userId'>$username</a>[$Rank]
+Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[$Rank]
 Bot by  - 🝂 Thkss
 －－－－－－－－－－－－－－－－</b>",
 'parse_mode'=>'html',

@@ -24,11 +24,11 @@ if (!in_array($aomu, $vlr)) {
 }
     
 $messageidtoedit1 = bot('sendMessage', [
-		'chat_id' =>$chatId,
+                'chat_id' =>$chatId,
     'disable_web_page_preview' => true,
-	'reply_to_message_id'=>$message_id,
-	'parse_mode'=>'HTML',
-		'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
+        'reply_to_message_id'=>$message_id,
+        'parse_mode'=>'HTML',
+                'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$input</code>
@@ -38,10 +38,12 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Email: <code>$email</code>
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Monto MX: <code>$aomu</code>
 ━━━━━━━━━━━━━━━━</b>"
-	]);
+        ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
 
-$Rank = getUserRank($userId, $chatId, $Mi_Id);
+$userRankInfo = getUserRankAndInfo($userId, $username);
+$Rank = $userRankInfo['rank'];
+$displayUsername = $userRankInfo['username'];
 
 $card = explode("|", $cc);
 $cc = $card[0];
@@ -307,7 +309,7 @@ $response = "Tu compra no fue autorizada por el banco. Intenta con otra forma de
 ━━━━━━━━━━━━━━━━
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo s</code> | Gate: <code>$input $aomu</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
