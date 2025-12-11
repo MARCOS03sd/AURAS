@@ -1,7 +1,8 @@
 <?php 
 
-$cmd = Command($message);
-if (strtolower($cmd['command']) == "ge" || strtolower($cmd['command']) == "premium" || strtolower($cmd['command']) == "listpremium") {
+$cmd = Command($message ?? '');
+$cmdName = strtolower($cmd['command'] ?? '');
+if ($cmdName == "ge" || $cmdName == "premium" || $cmdName == "listpremium") {
     is_duro();
     
     $conn = getDbConnection();
