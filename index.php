@@ -3242,9 +3242,9 @@ function bot($method, $data = []) {
     $api_url = "https://api.telegram.org/bot$bot_key/$method";
 
     $client = new Client([
-        'timeout'  => 5.0, 
+        'timeout'  => 30.0, 
         RequestOptions::SYNCHRONOUS => true,
-        'connect_timeout' => 2.0, // Tiempo de espera para conectar en segundos
+        'connect_timeout' => 10.0, // Tiempo de espera para conectar en segundos
         'max_redirects' => 3, // Número máximo de redirecciones
         'http_errors' => false, // No lanzar excepciones en códigos de error HTTP
     ]);
