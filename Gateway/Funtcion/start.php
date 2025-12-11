@@ -2,7 +2,7 @@
 
 
 $imagenes = array(); 
-    $imagenes[0] = 'https://abcac3e0-e2ed-4fdc-b672-82deaacc8c25-00-w8xiayp95p1u.picard.replit.dev/banner_jruma.png'; // JRUMA CHK Banner 
+    $imagenes[0] = 'https://abcac3e0-e2ed-4fdc-b672-82deaacc8c25-00-w8xiayp95p1u.picard.replit.dev/jruma_banner_new.png'; // JRUMA CHK Banner 
 
     $i = rand(0, 0); 
  
@@ -20,7 +20,7 @@ $imagenes = array();
         'text' =>"<b>👺Hey You <a href='tg://user?id=$gId'>$firstname</a>[<code>$userId</code>]\nWelcome, to see my commands use /cmds\nCurrent time in Florida: $currentTime $flag</b>",
         'parse_mode'=>'HTML',
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Group",'url'=>"https://t.me/IRUMACHK_BOT"]]
+            [['text'=>"Group",'url'=>"https://t.me/JRUMACHK_BOT"]]
             ],'resize_keyboard'=>true])
         ]);    
 }
@@ -45,14 +45,13 @@ if ($gd_result) {
 $photo = $imagenes[$i];
         bot('sendPhoto',[
             'chat_id'=>$chatId,
-            'caption'=>traducir("<b>👋Click on the different buttons that I offer to have more information about my different commands.\n Gateway Total Disponibles : $gd </b>", $idioma_cambiar),
+            'caption'=>"<b>👋Click on the different buttons that I offer to have more information about my different commands.\n Gateway Total Disponibles : $gd </b>",
             'parse_mode'=>'HTML',
             'photo'=>$photo,
             'reply_to_message_id'=>$message_id,
-            'parse_mode'=>'HTML',
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>'«'.traducir("Gateway",$idioma_cambiar).'»','callback_data'=>"tpgate"],
-                ['text'=> '«'.traducir("tools",$idioma_cambiar).'»','callback_data'=>"tool"]],
+                [['text'=>'«Gateway»','callback_data'=>"tpgate"],
+                ['text'=> '«Tools»','callback_data'=>"tool"]],
                 [['text'=>"«Language»",'callback_data'=>"Language"]],
                 ],'resize_keyboard'=>true])
             ]);

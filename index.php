@@ -60,8 +60,19 @@ function Command($text) {
 
 
 function traducir($texto,$idioma_destino) {
+    // Si no hay idioma destino o es inglés, retornar texto original
+    if (empty($idioma_destino) || $idioma_destino == 'en') {
+        return $texto;
+    }
+    
     // ⚠️ CONFIGURAR API KEY EN config.php
     $google_api_key = getGoogleTranslateApiKey();
+    
+    // Si no hay API key, retornar texto original
+    if (empty($google_api_key)) {
+        return $texto;
+    }
+    
     $url = 'https://translation.googleapis.com/language/translate/v2?key=' . $google_api_key;
     $data = array(
         'q' => $texto,
@@ -75,7 +86,8 @@ function traducir($texto,$idioma_destino) {
     $response = curl_exec($ch);
     curl_close($ch);
     
-    $translation = json_decode($response, true)['data']['translations'][0]['translatedText'];
+    $result = json_decode($response, true);
+    $translation = $result['data']['translations'][0]['translatedText'] ?? $texto;
     
     return $translation;
 }
