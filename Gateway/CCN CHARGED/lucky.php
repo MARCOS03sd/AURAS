@@ -401,7 +401,7 @@ Gateway ⤿ $NameGater
 ◈Bank ⤿ <code>$bank </code> 
 ──────────────────────
 Time ⤿  $tiempo s | retries $retries
-@RitaaChk_Bot
+@IRUMACHK_BOT
 Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

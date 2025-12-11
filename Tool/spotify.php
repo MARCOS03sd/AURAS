@@ -85,7 +85,7 @@ bot('sendMessage', [
     'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-    'text' =>"<b>Account by Rita Chk
+    'text' =>"<b>Account by IRUMA CHK
 Correo: <code>$email</code>
 Password: <code>$pass</code>
 Created BY: <a href='tg://user?id=$userId'>$username</a> [<code>$Rank</code>]</b>"

@@ -2,7 +2,7 @@
 
 
 $imagenes = array(); 
-    $imagenes[0] = 'https://graph.org/file/d0581871c11b5921dc9e2.jpg'; 
+    $imagenes[0] = 'https://graph.org/file/d0581871c11b5921dc9e2.jpg'; // IRUMA CHK Banner 
 
     $i = rand(0, 0); 
  
@@ -20,7 +20,7 @@ $imagenes = array();
         'text' =>"<b>👺Hey You <a href='tg://user?id=$gId'>$firstname</a>[<code>$userId</code>]\nWelcome, to see my commands use /cmds\nCurrent time in Florida: $currentTime $flag</b>",
         'parse_mode'=>'HTML',
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Group",'url'=>"https://t.me/ritagroupOfc"]]
+            [['text'=>"Group",'url'=>"https://t.me/IRUMACHK_BOT"]]
             ],'resize_keyboard'=>true])
         ]);    
 }

@@ -118,7 +118,7 @@ Gateway ⤿ $NameGater
 ◈Bank ⤿ <code>$bank</code> 
 ──────────────────────
 Time ⤿  $tiempo s
-@RitaaChk_Bot
+@IRUMACHK_BOT
 Chk By ⤿ <a href='tg://user?id=$userId'>$username</a>[$Rank]</b>";
     
 return $template;
@@ -2003,7 +2003,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Auth! Gateways = Page: (2/2
 
 
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
         
         
@@ -2051,7 +2051,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Auth! Gateways = Page: (1/2
 
 
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 
@@ -2096,7 +2096,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("ShBraintre","sf","Premium","Shopify+B3")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 
@@ -2131,7 +2131,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-MassChk! Gateways = Page: (
 ".gaterfrom("Mass3","mass3","Creditos","Payeezy")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 // ============================================
@@ -2174,7 +2174,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Poseidón","ps","Premium","Spreedly")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 
@@ -2213,7 +2213,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Samael","sm","Premium","Shopify")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
    
    
@@ -2253,7 +2253,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Roxy","rx","Premium","Shopify + braintree")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
         
 if ($cdata2 == "charged5"){
@@ -2293,7 +2293,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Inumaki","inu","Premium","Braintre Auth")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
         
         
@@ -2333,7 +2333,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Noelle","nl","Premium","Charged AVS")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
         
         
@@ -2367,7 +2367,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-VBV! Gateways = Page: (1/1)
 ".gaterfrom("VBV","vbv","Free User","3D Braintre")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 
@@ -2475,7 +2475,7 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-CCN! Gateways = Page: (1/1)
 ".gaterfrom("Kali","kl","Premium","Adyen")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 }  
 
 
@@ -2515,7 +2515,7 @@ if(empty($idioma_cambiar)){
 ".gaterfrom("Tang","tg","Premium","Conekta MX")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 if ($cdata2 == "tpgate"){
@@ -2550,22 +2550,24 @@ if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
 
-$gate = $db->get("gater_status");
-
+// Usar PostgreSQL en lugar de MySQL
+$gate_result = @pg_query($roles, "SELECT status FROM gater_status");
 $onlineCount = 0;
 $offlineCount = 0;
 
-foreach ($gate as $dato) {
-    if ($dato['status'] == 'OFF') {
-        $offlineCount++;
-    } elseif ($dato['status'] == 'ONLINE') {
-        $onlineCount++;
+if ($gate_result) {
+    while ($dato = pg_fetch_assoc($gate_result)) {
+        if ($dato['status'] == 'OFF') {
+            $offlineCount++;
+        } elseif ($dato['status'] == 'ONLINE') {
+            $onlineCount++;
+        }
     }
 }
 
 $freecommands = urlencode(traducir("<b>👋Hello You can navigate through my commands just by pressing on my buttons.\nGateway ON! ✅: $onlineCount \nGateway Mant! ⚠️: $offlineCount</b> " ,$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 
 #ENd #
@@ -2589,11 +2591,17 @@ $keyboard = ['inline_keyboard'=>[
         
 
 
-$gd = $db->getValue("gater_status", "count(*)");
+// Usar PostgreSQL en lugar de MySQL
+$gd_result = @pg_query($roles, "SELECT COUNT(*) as total FROM gater_status");
+$gd = 0;
+if ($gd_result) {
+    $row = pg_fetch_assoc($gd_result);
+    $gd = $row['total'] ?? 0;
+}
 
 $freecommands = urlencode(traducir("<b>👋Hello You can navigate through my commands just by pressing on my buttons.\n Gateway Total Disponibles : $gd </b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
         }
 #Tool
 if ($cdata2 == "tool"){
@@ -2642,7 +2650,7 @@ Name: <code>Tool Extra!</code>
 - Rank: <code>Free</code> | Status: <code>ON! ✅</code>
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 
 }
 if ($cdata2 == "tool2"){
@@ -2682,7 +2690,7 @@ Name: <code>Traductor!</code>
 - Rank: <code>Free</code> | Status: <code>ON! ✅</code>
 ━ • ━━━━━━━━━━ • ━</b>", $idioma_actual,$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 
 }
 
@@ -2711,7 +2719,7 @@ $keyboard = [
     ];
 $freecommands = urlencode("<b>We have 4 languages, you can choose the one you prefer</b>");
 $free = json_encode($keyboard);
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
 }
 
 if ($cdata2 == "es"){ 
@@ -3376,7 +3384,7 @@ function deleteprm($id){
             'text' =>$resp
         ]);
         
-        file_get_contents("https://api.telegram.org/bot5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA/kickChatMember?chat_id=-1001711130201&user_id=$id");
+        file_get_contents("$website/kickChatMember?chat_id=-1001711130201&user_id=$id");
         $db->where('userid', $id);
         if($db->delete('prmiumtime')) echo 'successfully deleted';
         if ($chatId == "-1001711130201") {

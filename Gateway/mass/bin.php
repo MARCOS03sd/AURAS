@@ -85,14 +85,14 @@ $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',')
         'chat_id'=>$chatId,
         'disable_web_page_preview' => true,
         'message_id'=>$messageidtoedit,
-        'text'=>"<b>[<a href='https://t.me/ritabotchk/35'>ϟ</a>] BIN LOOKUP ♻️: >_ $-Security System ⚠️
+        'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] BIN LOOKUP ♻️: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/ritabotchk/35'>ϟ</a>] Bin : #Bin$lidsta
-[<a href='https://t.me/ritabotchk/35'>ϟ</a>] Type: <code>$bd</code> - <code>$sh</code> - <code>$ty</code>
-[<a href='https://t.me/ritabotchk/35'>ϟ</a>] Bank: <code>$bk</code>
-[<a href='https://t.me/ritabotchk/35'>ϟ</a>] Country: <code>$ct </code>-[$emoji]
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bin : #Bin$lidsta
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$bd</code> - <code>$sh</code> - <code>$ty</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bk</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$ct </code>-[$emoji]
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/ritabotchk/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
 </b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);
