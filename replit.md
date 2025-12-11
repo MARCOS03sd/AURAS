@@ -100,6 +100,14 @@ Node.js dependencies (for encryption):
 - `MultiHilos/` - Multi-threaded processing
 
 ## Recent Changes (December 2025)
+- **Bug Fix: Premium Status Loss on Restart** - Fixed bug where users lost premium status after server restart
+  - Problem: getUserRank() was comparing `$userId == veritimepremium($userId)` which was always false (comparing ID to boolean)
+  - Solution: Changed to `veritimepremium($userId)` to properly check boolean return value
+  - Same fix applied for verifiAdmin(), verifiCharAdmin(), and verifiUser()
+- **Gate Style Restoration** - Restored classic gate message style with `[ϟ]` and `━━━━━━` lines
+  - Updated formatCardResult(), formatWaitMessage(), formatGatewayInfo() in format.php
+  - Updated waiting message in Gateway/CCN/lw Formato Update.php
+  - All gates now use consistent classic style
 - **Bug Fix: Extra Tool Bank Info Empty** - Fixed /extra command showing empty bank/country info
   - Changed from individual functions (type(), bank(), brannd()) to bininfo() which fetches from external API when local DB is empty
   - Added null coalescing operators for all bin info fields with 'Unknown' fallbacks
