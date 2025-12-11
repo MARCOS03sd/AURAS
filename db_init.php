@@ -1,11 +1,24 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+function tablesExist($conn) {
+    $result = @pg_query($conn, "SELECT COUNT(*) as cnt FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('users', 'gater_status', 'contador')");
+    if ($result) {
+        $row = pg_fetch_assoc($result);
+        return ($row['cnt'] >= 3);
+    }
+    return false;
+}
+
 function initializeDatabase() {
     $conn = getDbConnection();
     if (!$conn) {
         error_log("DB Init: Could not connect to database");
         return false;
+    }
+    
+    if (tablesExist($conn)) {
+        return true;
     }
     
     $tables = [
@@ -112,19 +125,17 @@ function initializeDatabase() {
 }
 
 function checkDbInitialized() {
-    $initFile = __DIR__ . '/.db_initialized';
-    
-    if (file_exists($initFile)) {
-        $initTime = filemtime($initFile);
-        if (time() - $initTime < 86400) {
-            return true;
-        }
+    $conn = getDbConnection();
+    if (!$conn) {
+        return false;
     }
     
-    $result = initializeDatabase();
-    if ($result) {
-        file_put_contents($initFile, date('Y-m-d H:i:s'));
+    if (tablesExist($conn)) {
+        return true;
     }
-    return $result;
+    
+    return initializeDatabase();
 }
+
+checkDbInitialized();
 ?>
