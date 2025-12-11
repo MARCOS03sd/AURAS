@@ -1,4 +1,5 @@
 <?php 
+require_once __DIR__ . '/../Funtcion/format.php';
 
 list($cmd) = explode(" ", $message);
 if($cmd == "/br" or $cmd == ".br" or $cmd == "!br"){
@@ -24,19 +25,13 @@ $lista = $q_msg;}
 
 if(empty($lista)){
 bot('sendMessage', [
-                'chat_id' =>$chatId,
-                'disable_web_page_preview' => true,
+    'chat_id' =>$chatId,
+    'disable_web_page_preview' => true,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
-                'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Security System
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>Braintree Auth</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Format: <code>!br card|month|year|cvv</code>
-━━━━━━━━━━━━━━━━</b>"
-                ]);
-        die();
+    'text' => formatGatewayInfo($NameGater, 'Braintree Auth', '!br card|mm|yy|cvv')
+]);
+die();
 }
 
 $tiempo_inicial = microtime(true);
@@ -61,9 +56,10 @@ exit();
 
 if ($gId == $Mi_Id) $Rank = "Owner";
 elseif (verifiAdmin($userId)) $Rank = "Admin";
-elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'];
+elseif (veritimepremium($userId)) $Rank = infouser($userId)['apodo'] ?? 'Premium';
 elseif (verifiCharAdmin($chatId)) $Rank = "Free User";
-elseif (verifiUser($userId)) $Rank = "Free user";
+elseif (verifiUser($userId)) $Rank = "Free User";
+else $Rank = "User";
 
 is_Antispma($userId, $chatId, $messageId, $keyboard);
     
@@ -73,30 +69,27 @@ $bank = $res['bank'] ?? 'Unknown';
 $brand = $res['brand'] ?? 'Unknown';
 $scheme = $res['level'] ?? 'Unknown';
 $country = $res['country'] ?? 'Unknown';
-$emoji = $res['Emoji'] ?? '🏳️';
+$emoji = $res['Emoji'] ?? '';
 
 if($scheme == 'PREPAID'){
 reply_to($chatId,$message_id,$keyboard,"<b>Bin PREPAID Banned</b>.");
 die();
 }
 
+$waitParams = [
+    'cc' => $cc, 'mes' => $mes, 'ano' => $ano, 'cvv' => $cvv,
+    'country' => $country, 'emoji' => $emoji, 'type' => $type,
+    'brand' => $brand, 'scheme' => $scheme, 'bank' => $bank,
+    'gateway' => $NameGater, 'userId' => $userId, 
+    'username' => $username, 'Rank' => $Rank
+];
+
 $messageidtoedit1 = bot('sendMessage', [
     'chat_id' =>$chatId,
     'disable_web_page_preview' => true,
-'reply_to_message_id'=>$message_id,
-'parse_mode'=>'HTML',
-    'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Braintree Auth
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>CHECKING... 🟨</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
-━━━━━━━━━━━━━━━━</b>"
+    'reply_to_message_id'=>$message_id,
+    'parse_mode'=>'HTML',
+    'text' => formatWaitMessage($waitParams)
 ]);
 
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
@@ -165,18 +158,19 @@ curl_setopt($ch, CURLOPT_TIMEOUT, 30);
 $curl = curl_exec($ch);
 
 if(curl_errno($ch) || empty($curl)) {
+    $resultParams = array_merge($waitParams, [
+        'status' => 'Error',
+        'response' => 'Gateway timeout - Retry',
+        'tiempo' => '0'
+    ]);
     bot('editMessageText',[
         'chat_id'=>$chatId,
         'disable_web_page_preview' => true,
         'message_id'=>$messageidtoedit,
-        'text'=>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Braintree Auth
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>Error</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>Gateway timeout - Intenta nuevamente</code>
-━━━━━━━━━━━━━━━━</b>",
-    'parse_mode'=>'html',
-    'reply_to_message_id'=> $message_id]);
+        'text'=> formatCardResult($resultParams),
+        'parse_mode'=>'html',
+        'reply_to_message_id'=> $message_id
+    ]);
     curl_close($ch);
     die();
 }
@@ -332,72 +326,70 @@ $mgs = str_replace('           ', '', $mgs);
 
 $tiempo_final = microtime(true);
 $tiempo = $tiempo_final - $tiempo_inicial;
-$tiempo = substr($tiempo, 0, 4);
+$tiempo = number_format($tiempo, 2);
 
 if(strpos($result2, "because Transaction Declined: (483) DECLINED* REFER CALL TO ISSUE=")){ 
-$status = "Approved! 🟩";
-$response = "CCN Live - Refer Call";
+$status = "CCN LIVE";
+$response = "Refer Call Issue";
 }elseif (strpos($result2, 'Your order is confirmed') || (strpos($result2,"Thank_you"))) {
-$status = "Approved! 🟩";
+$status = "APPROVED";
 $response = "Order Confirmed";
 }elseif (strpos($result2, "card_error_authentication_required") ||(strpos($result2,'three_d_secure_redirect'))){ 
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "3D Secure Required";
 }elseif (strpos($result2, "Error updating default payment method. Your card was declined.")){ 
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Card Declined";
 }elseif (strpos($result2, "do_not_honor")){ 
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Do Not Honor";
 }elseif ((strpos($result2, "Your card does not support this type of purchase.")) || (strpos($result2, "transaction_not_allowed"))){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Transaction Not Allowed";
 }elseif ((strpos($result2, "pickup_card")) || (strpos($result2, "lost_card")) || (strpos($result2, "stolen_card"))){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Lost/Stolen Card";
 }elseif ((strpos($result2, "fraudulent")) || (strpos($result2, "fraudulent card"))){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Fraudulent Card";
 }elseif ((strpos($result2, 'Your card has expired.')) || (strpos($result2, 'expired_card'))){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Expired Card";
 }elseif ((strpos($result2, 'The card number is incorrect.')) || (strpos($result2, 'Your card number is incorrect.')) || (strpos($result2, 'incorrect_number'))){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Incorrect Number";
 }elseif (strpos($result2, "generic_decline")){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "Generic Decline";
 }elseif (strpos($result2, "insufficient_funds")){
-$status = "CCN Live 🟩";
+$status = "CCN LIVE";
 $response = "Insufficient Funds";
 }elseif (!empty($mgs)){
-$status = "Declined 🔴";
+$status = "DECLINED";
 $response = "$mgs";
 }else{
-$status = "Error";
+$status = "ERROR";
 $response = "Gateway Error - Retry";
 }
 
 @unlink($cookies);
 
+$resultParams = [
+    'cc' => $cc, 'mes' => $mes, 'ano' => $ano, 'cvv' => $cvv,
+    'status' => $status, 'response' => $response,
+    'country' => $country, 'emoji' => $emoji, 'type' => $type,
+    'brand' => $brand, 'scheme' => $scheme, 'bank' => $bank,
+    'tiempo' => $tiempo, 'gateway' => $NameGater, 
+    'userId' => $userId, 'username' => $username, 'Rank' => $Rank
+];
+
 bot('editMessageText',[
     'chat_id'=>$chatId,
     'disable_web_page_preview' => true,
     'message_id'=>$messageidtoedit,
-    'text'=>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Braintree Auth
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code>
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
-━━━━━━━━━━━━━━━━
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>{$tiempo}s</code> | Gate: <code>$NameGater</code>
-[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
-━━━━━━━━━━━━━━━━</b>",
-'parse_mode'=>'html',
-'reply_to_message_id'=> $message_id]);
+    'text'=> formatCardResult($resultParams),
+    'parse_mode'=>'html',
+    'reply_to_message_id'=> $message_id
+]);
 
 }
