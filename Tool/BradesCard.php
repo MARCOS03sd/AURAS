@@ -24,12 +24,12 @@ if (empty($lista)) {
         'disable_web_page_preview' => true,
         'reply_to_message_id' => $message_id,
         'parse_mode' => 'HTML',
-        'text' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
+        'text' => "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>BradesCard Balance MX</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Format: <code>!bra card|month|year|cvv</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pasarela: <code>BradesCard Balance MX</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>ONLINE! 🟩</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Format: <code>!bra card|month|year|cvv</code>
 ━━━━━━━━━━━━━━━━</b>"
     ]);
     die();
@@ -73,17 +73,17 @@ $messageidtoedit1 = bot('sendMessage', [
 'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-    'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
+    'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
 ]);
 
@@ -222,24 +222,24 @@ bot('editMessageText',[
     'disable_web_page_preview' => true,
     'reply_to_message_id'=>$message_id,
     'message_id' => $messageidtoedit,
-    'text' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
+    'text' => "<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-BradesCard Balance MX
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>Success! ✅</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Cuenta: <code>$NumCuentaPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>Success! ✅</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Cuenta: <code>$NumCuentaPersona</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Disponible Compras: <code>$DisponibleComprasPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Pago Minimo: <code>$PagoTotalMesPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Pago Total Mes: <code>$PagoTotalMesPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Limite de Credito: <code>$LimiteCreditoPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Fecha Limite de Pago: <code>$FechaLimitePagoPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Fecha Corte: <code>$FechaCortePersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Saldo Total: <code>$SaldoTotalPersona</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Saldo Vencido: <code>$SaldoVencidoPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Disponible Compras: <code>$DisponibleComprasPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pago Minimo: <code>$PagoTotalMesPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Pago Total Mes: <code>$PagoTotalMesPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Limite de Credito: <code>$LimiteCreditoPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Fecha Limite de Pago: <code>$FechaLimitePagoPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Fecha Corte: <code>$FechaCortePersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Saldo Total: <code>$SaldoTotalPersona</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Saldo Vencido: <code>$SaldoVencidoPersona</code>
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate: <code>$NameGater</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate: <code>$NameGater</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
     'parse_mode' => 'html',
     'reply_to_message_id' => $message_id

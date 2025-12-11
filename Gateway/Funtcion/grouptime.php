@@ -36,7 +36,7 @@ if(strpos($message, "/gropmod")===0 or strpos($message, "!gropmod")===0 or strpo
 🝂 Status: <code>Free User!</code>
 🝂 NextBilling: <code>$DateAndTime</code> | 🝂 Expired in: <code>$timer<b>dy(s)</b></code></b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"Rita Info!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+    [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
     ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
     ],'resize_keyboard'=>true])
 ]);
@@ -56,7 +56,7 @@ bot('sendMessage', [
 'parse_mode'=>'HTML',
             'text' =>"<b>Tu ya estas Registrado en Parte Premium.</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>"Rita Info!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+                [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
                 ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
                 ],'resize_keyboard'=>true])
         ]);

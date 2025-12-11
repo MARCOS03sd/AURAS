@@ -28,15 +28,15 @@ $messageidtoedit1 = bot('sendMessage', [
     'disable_web_page_preview' => true,
 	'reply_to_message_id'=>$message_id,
 	'parse_mode'=>'HTML',
-		'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
+		'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$input</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$input</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Number: <code>$linea</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Email: <code>$email</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Monto MX: <code>$aomu</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Number: <code>$linea</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Email: <code>$email</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Monto MX: <code>$aomu</code>
 ━━━━━━━━━━━━━━━━</b>"
 	]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');
@@ -295,19 +295,19 @@ $response = "Tu compra no fue autorizada por el banco. Intenta con otra forma de
     'chat_id'=>$chatId,
     'disable_web_page_preview' => true,
     'message_id'=>$messageidtoedit,
-    'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
+    'text'=>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Gate Special: >_$-Telcel MX
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Status: <code>$status</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Response: <code>$response</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo s</code> | Gate: <code>$input $aomu</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy's: <code>Live ✅</code> 
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo s</code> | Gate: <code>$input $aomu</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$username</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

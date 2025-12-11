@@ -142,7 +142,7 @@ bot('editMessageText',[
 <a href='https://telegra.ph/$link5'>Click to see the Extras</a>
 ——————————————————</b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"Rita Info!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+    [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
     ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
     ],'resize_keyboard'=>true]),
 'parse_mode'=>'html',

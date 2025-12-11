@@ -69,7 +69,7 @@ bot('sendMessage', [
     'chat_id' =>$chatId,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-    'text' =>"<b>Card by IRUMA CHK
+    'text' =>"<b>Card by JRUMA CHK
 CC: <code>$coco</code>
 Date: <code>$fecha</code>
 CVC: <code>$cvv</code>

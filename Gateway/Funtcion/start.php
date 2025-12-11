@@ -17,10 +17,17 @@ $imagenes = array();
     bot('sendMessage', [
         'chat_id' =>$chatId,
         'reply_to_message_id'=>$message_id,
-        'text' =>"<b>👺Hey You <a href='tg://user?id=$gId'>$firstname</a>[<code>$userId</code>]\nWelcome, to see my commands use /cmds\nCurrent time in Florida: $currentTime $flag</b>",
+        'text' =>"<b>👺 JRUMA CHK BOT 👺
+━━━━━━━━━━━━━━━━━━
+Hey <a href='tg://user?id=$gId'>$firstname</a> [<code>$userId</code>]
+Welcome to JRUMA CHK!
+Use /cmds to see all commands
+━━━━━━━━━━━━━━━━━━
+🕐 Time in Florida: $currentTime $flag</b>",
         'parse_mode'=>'HTML',
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Group",'url'=>"https://t.me/JRUMACHK_BOT"]]
+            [['text'=>"👥 Group",'url'=>"https://t.me/JRUMACHK_BOT"]],
+            [['text'=>"📋 Commands",'callback_data'=>"return"]]
             ],'resize_keyboard'=>true])
         ]);    
 }
@@ -45,7 +52,14 @@ if ($gd_result) {
 $photo = $imagenes[$i];
         bot('sendPhoto',[
             'chat_id'=>$chatId,
-            'caption'=>"<b>👋Click on the different buttons that I offer to have more information about my different commands.\n Gateway Total Disponibles : $gd </b>",
+            'caption'=>"<b>👺 JRUMA CHK BOT 👺
+━━━━━━━━━━━━━━━━━━
+🔥 Premium CC Checker Bot
+⚡ Fast & Reliable Gates
+💎 Multiple Payment Gateways
+━━━━━━━━━━━━━━━━━━
+📊 Gateways Activos: $gd
+👋 Bienvenido! Usa los botones para navegar.</b>",
             'parse_mode'=>'HTML',
             'photo'=>$photo,
             'reply_to_message_id'=>$message_id,

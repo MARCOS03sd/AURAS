@@ -40,18 +40,18 @@ if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message
         'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-        'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
+        'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] BotChk: @IRUMACHK_BOT
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] BotChk: @JRUMACHK_BOT
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
     ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
     ],'resize_keyboard'=>true])
 ]);
@@ -71,7 +71,7 @@ bot('sendMessage', [
 'parse_mode'=>'HTML',
             'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+                [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
                 ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
                 ],'resize_keyboard'=>true])
         ]);
@@ -89,13 +89,13 @@ bot('sendMessage', [
                 'disable_web_page_preview' => true,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
-                'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Admin Tool: >_ $-Security System ⚠️
+                'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Admin Tool: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Estas Ingresando el tiempo de la Key mal!
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ej: <code>/neo 30d</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Estas Ingresando el tiempo de la Key mal!
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ej: <code>/neo 30d</code>
 ━━━━━━━━━━━━━━━━</b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
     ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
     ],'resize_keyboard'=>true])
                 ]);
@@ -122,18 +122,18 @@ bot('sendMessage', [
         'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-        'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
+        'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Created Successfully: >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$key</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Plan: <code>Premium</code> | AntiSpam : <code>20s</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Duracion: <code>$DateAndTime</code> | Expired in: $timer (s)
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] BotChk: @IRUMACHK_BOT
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ejem: <code>/claim $key</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] BotChk: @JRUMACHK_BOT
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/IRUMACHK_BOT/40"],
+    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
     ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
     ],'resize_keyboard'=>true])
 ]);
@@ -201,11 +201,11 @@ reply_to($chatId, $message_id,$keyboard,"<b>NO EXISTE LA KEY INGRESADA[INVALIDA]
             'disable_web_page_preview' => true,
 'reply_to_message_id'=>$message_id,
 'parse_mode'=>'HTML',
-            'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] KEY CANJEADA CON EXITO : >_ $-Security System ⚠️
+            'text' =>"<b>[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] KEY CANJEADA CON EXITO : >_ $-Security System ⚠️
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key: <code>$keye</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] UserID: <code>$userId</code> | Plan: <code>Premium</code>
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Key Exp: <code>$DateAndTime</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key: <code>$keye</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] UserID: <code>$userId</code> | Plan: <code>Premium</code>
+[<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Exp: <code>$DateAndTime</code>
 ━━━━━━━━━━━━━━━━</b>",
         'reply_markup'=> json_encode(['inline_keyboard'=>[
             [['text'=>"Grupo premium",'url'=>"https://t.me/+3IXzSECKftA5ZDcx"],
