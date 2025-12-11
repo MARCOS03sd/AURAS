@@ -3217,8 +3217,8 @@ define('API_KEY',$botToken);
 
 
 function bot($method, $data = []) {
-    // Clave del bot
-    $bot_key = '5456276655:AAFt3u9hGVZxA72kBJrTc9W-Bmp7CWjLJBA';
+    // Usar el token correcto de la variable de entorno
+    $bot_key = getenv('TELEGRAM_BOT_TOKEN') ?: API_KEY;
     $api_url = "https://api.telegram.org/bot$bot_key/$method";
 
     $client = new Client([
