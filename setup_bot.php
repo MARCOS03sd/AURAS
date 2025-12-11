@@ -105,18 +105,23 @@ if ($webhookResult) {
     echo "   Ejecuta setup_webhook.php manualmente cuando el servidor esté listo\n";
 }
 
-echo "\n6. Cargando usuarios premium y free...\n";
+echo "\n6. Cargando usuarios desde base de datos...\n";
 $premiumCount = 0;
 $freeCount = 0;
 $expiredCount = 0;
+$adminCount = 0;
 
 $currentTime = time();
-$premiumResult = @pg_query($conn, "SELECT userid, timedate FROM prmiumtime");
+
+// Cargar usuarios Premium activos
+$premiumResult = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime");
+$premiumUsers = [];
 if ($premiumResult) {
     while ($row = pg_fetch_assoc($premiumResult)) {
         $timedate = (int)$row['timedate'];
         if ($timedate > $currentTime) {
             $premiumCount++;
+            $premiumUsers[] = $row['userid'];
         } else {
             $expiredCount++;
         }
@@ -126,21 +131,50 @@ echo "   - Usuarios Premium activos: $premiumCount\n";
 if ($expiredCount > 0) {
     echo "   - Usuarios Premium expirados: $expiredCount\n";
 }
+if ($premiumCount > 0) {
+    echo "   - IDs Premium: " . implode(", ", array_slice($premiumUsers, 0, 5)) . ($premiumCount > 5 ? "..." : "") . "\n";
+}
 
-$freeResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM userpublic");
+// Cargar usuarios Free
+$freeResult = @pg_query($conn, "SELECT iduser FROM userpublic");
+$freeUsers = [];
 if ($freeResult) {
-    $row = pg_fetch_assoc($freeResult);
-    $freeCount = $row['cnt'] ?? 0;
+    while ($row = pg_fetch_assoc($freeResult)) {
+        $freeUsers[] = $row['iduser'];
+        $freeCount++;
+    }
 }
 echo "   - Usuarios Free registrados: $freeCount\n";
+if ($freeCount > 0) {
+    echo "   - IDs Free: " . implode(", ", array_slice($freeUsers, 0, 5)) . ($freeCount > 5 ? "..." : "") . "\n";
+}
 
-$adminResult = @pg_query($conn, "SELECT COUNT(*) as cnt FROM admin");
-$adminCount = 0;
+// Cargar administradores
+$adminResult = @pg_query($conn, "SELECT userid FROM admin");
+$adminUsers = [];
 if ($adminResult) {
-    $row = pg_fetch_assoc($adminResult);
-    $adminCount = $row['cnt'] ?? 0;
+    while ($row = pg_fetch_assoc($adminResult)) {
+        $adminUsers[] = $row['userid'];
+        $adminCount++;
+    }
 }
 echo "   - Administradores: $adminCount\n";
+if ($adminCount > 0) {
+    echo "   - IDs Admin: " . implode(", ", $adminUsers) . "\n";
+}
+
+// Guardar estado en archivo para referencia rapida
+$userState = [
+    'last_load' => date('Y-m-d H:i:s'),
+    'premium_count' => $premiumCount,
+    'premium_users' => $premiumUsers,
+    'free_count' => $freeCount,
+    'free_users' => $freeUsers,
+    'admin_count' => $adminCount,
+    'admin_users' => $adminUsers
+];
+file_put_contents(__DIR__ . '/user_state.json', json_encode($userState, JSON_PRETTY_PRINT));
+echo "   - Estado guardado en user_state.json\n";
 
 echo "\n=== Configuración completada ===\n";
 echo "El bot está listo para funcionar.\n";
