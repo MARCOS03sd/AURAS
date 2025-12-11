@@ -1743,10 +1743,59 @@ function bininfo($bin) {
     global $base_bot;
     $base_bot->conectar();
     $query = "SELECT * FROM bins WHERE bin='$bin' LIMIT 1";
-    $query = $base_bot->consulta($query);
+    $result = $base_bot->consulta($query);
     
-
-    return $query[0];
+    if (!empty($result[0]['bin'])) {
+        return $result[0];
+    }
+    
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, "https://lookup.binlist.net/" . $bin);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Accept-Version: 3'));
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    $response = curl_exec($ch);
+    curl_close($ch);
+    
+    $data = json_decode($response, true);
+    
+    if ($data && isset($data['scheme'])) {
+        $countryEmojis = [
+            'US' => '🇺🇸', 'CA' => '🇨🇦', 'GB' => '🇬🇧', 'MX' => '🇲🇽', 'BR' => '🇧🇷',
+            'AR' => '🇦🇷', 'CO' => '🇨🇴', 'CL' => '🇨🇱', 'PE' => '🇵🇪', 'VE' => '🇻🇪',
+            'ES' => '🇪🇸', 'FR' => '🇫🇷', 'DE' => '🇩🇪', 'IT' => '🇮🇹', 'PT' => '🇵🇹',
+            'AU' => '🇦🇺', 'NZ' => '🇳🇿', 'JP' => '🇯🇵', 'CN' => '🇨🇳', 'IN' => '🇮🇳',
+            'RU' => '🇷🇺', 'KR' => '🇰🇷', 'SA' => '🇸🇦', 'AE' => '🇦🇪', 'ZA' => '🇿🇦',
+            'NL' => '🇳🇱', 'BE' => '🇧🇪', 'SE' => '🇸🇪', 'NO' => '🇳🇴', 'DK' => '🇩🇰',
+            'FI' => '🇫🇮', 'PL' => '🇵🇱', 'CH' => '🇨🇭', 'AT' => '🇦🇹', 'IE' => '🇮🇪',
+            'TR' => '🇹🇷', 'GR' => '🇬🇷', 'IL' => '🇮🇱', 'EG' => '🇪🇬', 'NG' => '🇳🇬',
+            'PH' => '🇵🇭', 'TH' => '🇹🇭', 'VN' => '🇻🇳', 'ID' => '🇮🇩', 'MY' => '🇲🇾',
+            'SG' => '🇸🇬', 'HK' => '🇭🇰', 'TW' => '🇹🇼', 'PK' => '🇵🇰', 'BD' => '🇧🇩',
+        ];
+        $countryCode = $data['country']['alpha2'] ?? '';
+        $emoji = $countryEmojis[$countryCode] ?? '🏳️';
+        
+        return [
+            'bin' => $bin,
+            'type' => ucfirst($data['type'] ?? 'Unknown'),
+            'bank' => $data['bank']['name'] ?? 'Unknown',
+            'brand' => ucfirst($data['scheme'] ?? 'Unknown'),
+            'level' => $data['brand'] ?? 'Unknown',
+            'country' => $data['country']['name'] ?? 'Unknown',
+            'Emoji' => $emoji
+        ];
+    }
+    
+    return [
+        'bin' => $bin,
+        'type' => 'Unknown',
+        'bank' => 'Unknown',
+        'brand' => 'Unknown',
+        'level' => 'Unknown',
+        'country' => 'Unknown',
+        'Emoji' => '🏳️'
+    ];
 }
 
 #..... Verifcador Chat...#
