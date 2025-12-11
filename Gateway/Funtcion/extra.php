@@ -17,7 +17,7 @@ is_bin_ban_userbot();
 ═══════════════════════
 ↯ Contact A Owner or a Seller</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"🝂 𝗥𝗶𝘁𝗮 𝗖𝗵𝗲𝗰𝗸「𝑹𝒚𝒌」 ",'url'=>"https://t.me/+9PVHHRlmIgQ3Yzhh"]]
+                    [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐂𝐡𝐤 - @DEVAST503SV",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();
@@ -107,11 +107,11 @@ Content-type: plain/text
 -----------------------------TelegraPhBoundary21
 Content-Disposition: form-data; name="title"
 
-Extras Rita
+Extras Iruma
 -----------------------------TelegraPhBoundary21
 Content-Disposition: form-data; name="author"
 
-@MLIOCH_BOT
+@DEVAST503SV
 -----------------------------TelegraPhBoundary21
 Content-Disposition: form-data; name="author_url"
 
@@ -142,8 +142,8 @@ bot('editMessageText',[
 <a href='https://telegra.ph/$link5'>Click to see the Extras</a>
 ——————————————————</b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-    ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+    [['text'=>"👺 Iruma Info!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+    ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
     ],'resize_keyboard'=>true]),
 'parse_mode'=>'html',
 'reply_to_message_id'=> $message_id]);

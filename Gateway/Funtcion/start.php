@@ -34,17 +34,22 @@ $imagenes = array();
     bot('sendMessage', [
         'chat_id' =>$chatId,
         'reply_to_message_id'=>$message_id,
-        'text' =>"<b>👺 JRUMA CHK BOT 👺
+        'text' =>"<b>👺 IRUMA CHK BOT 👺
 ━━━━━━━━━━━━━━━━━━
-Hey <a href='tg://user?id=$gId'>$firstname</a> [<code>$userId</code>]
-Welcome to JRUMA CHK!
-Use /cmds to see all commands
+¡Yahallo~! <a href='tg://user?id=$gId'>$firstname</a>-kun! [<code>$userId</code>]
+
+Soy Iruma, tu demonio favorito del Netherworld~
+¡Listo para verificar tus tarjetas con estilo!
+
+Usa /cmds para ver todos mis comandos~
 ━━━━━━━━━━━━━━━━━━
-🕐 Time in Florida: $currentTime $flag</b>",
+🕐 Hora actual: $currentTime $flag
+👹 @DEVAST503SV</b>",
         'parse_mode'=>'HTML',
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"👥 Group",'url'=>"https://t.me/JRUMACHK_BOT"]],
-            [['text'=>"📋 Commands",'callback_data'=>"return"]]
+            [['text'=>"👺 Grupo Principal",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"]],
+            [['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
+            [['text'=>"📋 Comandos",'callback_data'=>"return"]]
             ],'resize_keyboard'=>true])
         ]);    
 }

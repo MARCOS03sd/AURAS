@@ -13,8 +13,8 @@ if ($userId != $Mi_Id ){
     if(False == verifiCharAdmin($chatId)){
     if( False == verifiPremium($userId)){
         if(False == verifiAdmin($userId)){
-			if(False == veritimepremium($userId)){
-			bot('sendMessage', [
+                        if(False == veritimepremium($userId)){
+                        bot('sendMessage', [
                 'chat_id' =>$chatId,
     'reply_to_message_id'=>$message_id,
     'parse_mode'=>'HTML',
@@ -23,7 +23,7 @@ if ($userId != $Mi_Id ){
 ═══════════════════════
 ↯ Contact A Owner or a Seller</b>",
                 'reply_markup'=> json_encode(['inline_keyboard'=>[
-                    [['text'=>"🝂 𝗥𝗶𝘁𝗮 𝗖𝗵𝗲𝗰𝗸「𝑹𝒚𝒌」 ",'url'=>"https://t.me/+9PVHHRlmIgQ3Yzhh"]]
+                    [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐂𝐡𝐤 - @DEVAST503SV",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"]]
                     ],'resize_keyboard'=>true])
                 ]);       
     die();

@@ -39,8 +39,8 @@ Tasas Personalizadas:
 ¿Necesitas más información?</b>
 ",
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-            ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+            [['text'=>"👺 Iruma Info!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+            ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
             ],'resize_keyboard'=>true])
         ]);
 }
@@ -71,8 +71,8 @@ Tasas Personalizadas:
 ¿Necesitas más información?</b>
 ",
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Rita Info!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-            ['text'=>"Rita Referencias!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+            [['text'=>"👺 Iruma Info!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+            ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
             ],'resize_keyboard'=>true])
         ]);
 }

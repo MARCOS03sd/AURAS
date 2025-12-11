@@ -54,8 +54,8 @@ if(strpos($message, "/gn")===0 or strpos($message, "!gn")===0 or strpos($message
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-    ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+    [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+    ['text'=>"📢 @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
     ],'resize_keyboard'=>true])
 ]);
 bot('sendMessage', [
@@ -74,8 +74,8 @@ bot('sendMessage', [
 'parse_mode'=>'HTML',
             'text' =>"<b>Tu ya estas Registrado en Parte Premium. $uuu</b>",
             'reply_markup'=> json_encode(['inline_keyboard'=>[
-                [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-                ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+                [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+                ['text'=>"📢 @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
                 ],'resize_keyboard'=>true])
         ]);
     }
@@ -98,8 +98,8 @@ bot('sendMessage', [
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Ej: <code>/neo 30d</code>
 ━━━━━━━━━━━━━━━━</b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-    ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+    [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+    ['text'=>"📢 @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
     ],'resize_keyboard'=>true])
                 ]);
         die();
@@ -139,8 +139,8 @@ bot('sendMessage', [
 ━━━━━━━━━━━━━━━━
 </b>",
 'reply_markup'=> json_encode(['inline_keyboard'=>[
-    [['text'=>"𝗥𝗶𝘁𝗮 𝗜𝗻𝗳𝗼!",'url'=>"https://t.me/JRUMACHK_BOT/40"],
-    ['text'=>"𝗥𝗶𝘁𝗮 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗶𝗮𝘀!",'url'=>"https://t.me/+HGOyK54a3pAzMTNh"]],
+    [['text'=>"👺 𝐈𝐫𝐮𝐦𝐚 𝐈𝐧𝐟𝐨!",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+    ['text'=>"📢 @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
     ],'resize_keyboard'=>true])
 ]);
 
@@ -213,9 +213,8 @@ reply_to($chatId, $message_id,$keyboard,"<b>NO EXISTE LA KEY INGRESADA[INVALIDA]
 [<a href='https://t.me/JRUMACHK_BOT/35'>ϟ</a>] Key Exp: <code>$DateAndTime</code>
 ━━━━━━━━━━━━━━━━</b>",
         'reply_markup'=> json_encode(['inline_keyboard'=>[
-            [['text'=>"Grupo premium",'url'=>"https://t.me/+3IXzSECKftA5ZDcx"],
-            ['text'=>"Scrapper privado",'url'=>"https://t.me/+azAcRNhNk79iYjAx"],
-            ['text'=>"Guía del chk",'url'=>"https://t.me/+9wVRysgUKPFjYjk5"]],
+            [['text'=>"👺 Grupo Premium",'url'=>"https://t.me/+nRc3oRuMWLMxNzkx"],
+            ['text'=>"📢 Canal @DEVAST503SV",'url'=>"https://t.me/+GlywyMVHJbMzYzgx"]],
             ],'resize_keyboard'=>true])
 ]);
         

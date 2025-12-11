@@ -13,24 +13,24 @@ if (empty($skey)){
     }
 
 if($gId == $Mi_Id){
-	$Rank = "Owner";
-	$GLOBALS['Rank'] = $Rank;
+        $Rank = "Owner";
+        $GLOBALS['Rank'] = $Rank;
 }elseif($userId == verifiAdmin($userId)){
-	$Rank ="Admin";
-	$GLOBALS['Rank'] = $Rank;
+        $Rank ="Admin";
+        $GLOBALS['Rank'] = $Rank;
 }elseif($userId == verifiPremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
 }elseif($userId == veritimepremium($userId)){
-	$Rank = "Premium";
-	$GLOBALS['Rank'] = $Rank;
+        $Rank = "Premium";
+        $GLOBALS['Rank'] = $Rank;
 }elseif($chatId == verifiCharAdmin($chatId)){
-	$Rank = "Free User";
-	$GLOBALS['Rank'] = $Rank;
+        $Rank = "Free User";
+        $GLOBALS['Rank'] = $Rank;
 }
 elseif($userId == verifiUser($userId)){
-	$Rank ="Free user";
-	$GLOBALS['Rank'] =$Rank;
+        $Rank ="Free user";
+        $GLOBALS['Rank'] =$Rank;
 }
 
 
@@ -82,7 +82,7 @@ else{
     
        bot('sendMessage', [
         'chat_id'=>$chatId,
-       'text'=>"<b>SK Checker Rita
+       'text'=>"<b>SK Checker Iruma 👺
 －－－－－－－－－－－－－－－－
 Stripe sk - 🝂 <code>$skey</code> 
 －－－－－－－－－－－－－－－－
