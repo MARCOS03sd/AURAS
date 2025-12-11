@@ -2,7 +2,7 @@
 
 
 $imagenes = array(); 
-    $imagenes[0] = 'https://abcac3e0-e2ed-4fdc-b672-82deaacc8c25-00-w8xiayp95p1u.picard.replit.dev/jruma_banner_new.png'; // JRUMA CHK Banner 
+    $imagenes[0] = 'https://1a389451-4036-4259-b274-9c1fe907a6a8-00-289j9fhrg7pef.spock.replit.dev/jruma_banner_new.png'; // JRUMA CHK Banner 
 
     $i = rand(0, 0); 
  
