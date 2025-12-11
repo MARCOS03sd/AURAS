@@ -2,8 +2,14 @@
 
 $cmd = Command($message ?? '');
 $cmdName = strtolower($cmd['command'] ?? '');
+
+error_log("DEBUG antiscript: message='$message' cmdName='$cmdName'");
+
 if ($cmdName == "ge" || $cmdName == "premium" || $cmdName == "listpremium") {
+    error_log("DEBUG antiscript: Comando detectado! Ejecutando listpremium...");
+    error_log("DEBUG antiscript: userId=$userId, chatId=$chatId");
     is_duro();
+    error_log("DEBUG antiscript: Paso is_duro(), ahora consultando DB...");
     
     $conn = getDbConnection();
     $result = @pg_query($conn, "SELECT userid, timedate, apodo FROM prmiumtime ORDER BY timedate DESC");
@@ -41,13 +47,25 @@ if ($cmdName == "ge" || $cmdName == "premium" || $cmdName == "listpremium") {
 
         $fileName = '/tmp/premium_users.txt';
         file_put_contents($fileName, "=== USUARIOS PREMIUM ===\nTotal: $count usuarios\n========================\n\n" . $mensajeCompleto);
-
-        bot('sendDocument', [
+        
+        $bot_key = getenv('TELEGRAM_BOT_TOKEN') ?: getBotToken();
+        $api_url = "https://api.telegram.org/bot$bot_key/sendDocument";
+        
+        $post_fields = [
             'chat_id' => $chatId,
             'reply_to_message_id' => $message_id,
             'document' => new CURLFile(realpath($fileName)),
             'caption' => "Lista de usuarios Premium ($count total)"
-        ]);
+        ];
+        
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $api_url);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post_fields);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        $docResult = curl_exec($ch);
+        curl_close($ch);
 
     } else {
         bot('sendMessage', [
