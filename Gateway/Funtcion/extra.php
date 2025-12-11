@@ -45,12 +45,13 @@ if (in_array($chem, $vaut)) {
     }
 
 $bin = substr($Extra, 0,6);
-$type = type($bin);
-$bank = bank($bin); 
-$brand = brannd($bin); 
-$scheme = level($bin);
-$country = country($bin);
-$emoji = Emoji($bin);
+$res = bininfo($bin);
+$type = $res['type'] ?? 'Unknown';
+$bank = $res['bank'] ?? 'Unknown'; 
+$brand = $res['brand'] ?? 'Unknown'; 
+$scheme = $res['level'] ?? 'Unknown';
+$country = $res['country'] ?? 'Unknown';
+$emoji = $res['Emoji'] ?? '🏳️';
 
 $messageidtoedit1 = bot('sendMessage', [
   'chat_id' =>$chatId,
@@ -73,7 +74,7 @@ if(empty ($extrass)){
 } 
 $text3 = "- [ BIN INFORMATION ♻️ ]
 -Country: $country $emoji
--Info: $type - $brand - $level 
+-Info: $type - $brand - $scheme 
 -Bank: $bank
 ——————————————————
 -Extra CCS 

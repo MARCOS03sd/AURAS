@@ -61,16 +61,37 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
     $role = $userInfo['role'] ?? 'Free';
     $apodo = $userInfo['apodo'] ?? '';
     $premiumExpires = '';
+    $premiumStatus = '🔴 Inactive';
     
     if (!empty($userInfo['premium_expires'])) {
         $expireTime = (int)$userInfo['premium_expires'];
-        if ($expireTime > time()) {
-            $remainingDays = floor(($expireTime - time()) / 86400);
-            $premiumExpires = "\n⏳ Premium expires in: {$remainingDays} days";
+        $currentTime = time();
+        if ($expireTime > $currentTime) {
+            $timeRemaining = $expireTime - $currentTime;
+            $days = floor($timeRemaining / 86400);
+            $hours = floor(($timeRemaining % 86400) / 3600);
+            $minutes = floor(($timeRemaining % 3600) / 60);
+            
+            $timeText = '';
+            if ($days > 0) $timeText .= "{$days}d ";
+            if ($hours > 0) $timeText .= "{$hours}h ";
+            if ($minutes > 0) $timeText .= "{$minutes}m";
+            
+            $expireDate = date('d/m/Y H:i', $expireTime);
+            $premiumExpires = "\n⏳ <b>Expires:</b> {$expireDate}\n⌛ <b>Time left:</b> " . trim($timeText);
+            $premiumStatus = '🟢 Active';
+        } else {
+            $expiredDate = date('d/m/Y H:i', $expireTime);
+            $premiumExpires = "\n❌ <b>Expired on:</b> {$expiredDate}";
+            $premiumStatus = '🔴 Expired';
         }
     }
     
     $rankText = $role;
+    $rankEmoji = '👤';
+    if ($role == 'Premium' || $role == 'Admin' || $role == 'Owner') {
+        $rankEmoji = '👑';
+    }
     if (!empty($apodo) && $role == 'Premium') {
         $rankText = $apodo;
     }
@@ -79,14 +100,16 @@ if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($me
         'chat_id' => $chatId,
         'reply_to_message_id' => $message_id,
         'parse_mode' => 'HTML',
-        'text' => "<b>👤 Your Information
+        'text' => "<b>👺 USER PROFILE 👺
 ━━━━━━━━━━━━━━━━━━
-🆔 User ID: <code>$userId</code>
-👤 Username: @$username
-📛 Name: $firstname
-🎖️ Rank: $rankText$premiumExpires
+🆔 <b>User ID:</b> <code>$userId</code>
+👤 <b>Username:</b> @$username
+📛 <b>Name:</b> $firstname
 ━━━━━━━━━━━━━━━━━━
-📋 Copy your ID to share it!</b>"
+$rankEmoji <b>Rank:</b> $rankText
+📊 <b>Premium Status:</b> $premiumStatus$premiumExpires
+━━━━━━━━━━━━━━━━━━
+📋 <i>Tap your ID to copy it!</i></b>"
     ]);
 }
 
