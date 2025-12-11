@@ -2,7 +2,7 @@
 
 
 $imagenes = array(); 
-    $imagenes[0] = 'https://graph.org/file/d0581871c11b5921dc9e2.jpg'; // IRUMA CHK Banner 
+    $imagenes[0] = 'https://abcac3e0-e2ed-4fdc-b672-82deaacc8c25-00-w8xiayp95p1u.picard.replit.dev/banner_jruma.png'; // JRUMA CHK Banner 
 
     $i = rand(0, 0); 
  
