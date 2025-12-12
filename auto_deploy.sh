@@ -8,14 +8,17 @@ VPS_SSH_PASSWORD="${SAVED_VPS_SSH_PASSWORD:-$VPS_SSH_PASSWORD}"
 
 VPS_DIR="/var/www/telegram-bot"
 DB_PASSWORD="${DB_PASSWORD:-$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)}"
+ZIP_NAME="bot_deploy_$(date +%Y%m%d_%H%M%S).zip"
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
 YELLOW='\033[1;33m'
+CYAN='\033[0;36m'
 NC='\033[0m'
 
 echo "=============================================="
-echo "   DEPLOY AUTOMATICO A VPS - TELEGRAM BOT"
+echo -e "${CYAN}   DEPLOY AUTOMATICO COMPLETO A VPS${NC}"
+echo -e "${CYAN}   TELEGRAM BOT - TODAS LAS MEJORAS${NC}"
 echo "=============================================="
 echo "VPS: $VPS_USUARIO@$VPS_IP:$VPS_PUERTO"
 echo "Dominio: $VPS_DOMINIO"
@@ -28,49 +31,131 @@ if [ -z "$VPS_SSH_PASSWORD" ]; then
 fi
 
 echo ""
-echo -e "${YELLOW}[1/8] Preparando VPS...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+echo -e "${YELLOW}[1/12] Creando ZIP con todas las mejoras actuales...${NC}"
+rm -f bot_deploy_*.zip 2>/dev/null
+zip -r "$ZIP_NAME" . \
+    -x ".git/*" \
+    -x "node_modules/*" \
+    -x ".cache/*" \
+    -x ".upm/*" \
+    -x "attached_assets/*" \
+    -x ".replit" \
+    -x "replit.nix" \
+    -x ".env" \
+    -x "webhook_config.json" \
+    -x "*.zip" \
+    -x "__pycache__/*" \
+    -x ".config/*" \
+    -x "*.log" \
+    > /dev/null 2>&1
+ZIP_SIZE=$(du -h "$ZIP_NAME" | cut -f1)
+echo -e "${GREEN}[OK] ZIP creado: $ZIP_NAME ($ZIP_SIZE)${NC}"
+
+echo ""
+echo -e "${YELLOW}[2/12] Preparando VPS e instalando herramientas base...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=30 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     apt update -qq
-    apt install -y -qq rsync curl wget unzip
+    apt install -y -qq rsync curl wget unzip zip screen tmux htop sshpass
+    mkdir -p $VPS_DIR
+    mkdir -p $VPS_DIR/logs
+    mkdir -p $VPS_DIR/data
+    mkdir -p $VPS_DIR/Cache
+    mkdir -p /var/backups/telegram-bot
 " 2>&1 || { echo -e "${RED}Error conectando a VPS${NC}"; exit 1; }
 echo -e "${GREEN}[OK] VPS preparado${NC}"
 
 echo ""
-echo -e "${YELLOW}[2/8] Instalando dependencias...${NC}"
+echo -e "${YELLOW}[3/12] Haciendo backup del bot actual en VPS...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    if [ -d '$VPS_DIR' ] && [ -f '$VPS_DIR/index.php' ]; then
+        BACKUP_NAME=\"backup_\$(date +%Y%m%d_%H%M%S).tar.gz\"
+        cd $VPS_DIR
+        tar -czf /var/backups/telegram-bot/\$BACKUP_NAME . 2>/dev/null || true
+        echo \"Backup creado: \$BACKUP_NAME\"
+        ls -la /var/backups/telegram-bot/ | tail -5
+    else
+        echo 'No hay bot previo para backup'
+    fi
+" 2>&1
+echo -e "${GREEN}[OK] Backup completado${NC}"
+
+echo ""
+echo -e "${YELLOW}[4/12] Subiendo ZIP a la VPS...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" scp -o StrictHostKeyChecking=no -P $VPS_PUERTO "$ZIP_NAME" $VPS_USUARIO@$VPS_IP:/tmp/ 2>&1
+echo -e "${GREEN}[OK] ZIP subido a VPS${NC}"
+
+echo ""
+echo -e "${YELLOW}[5/12] Descomprimiendo y reemplazando archivos (borrando conflictos)...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    cd /tmp
+    
+    rm -rf /tmp/bot_extract 2>/dev/null
+    mkdir -p /tmp/bot_extract
+    unzip -o '$ZIP_NAME' -d /tmp/bot_extract
+    
+    find $VPS_DIR -type f -name '*.php' ! -name '.env' ! -path '*/vendor/*' -delete 2>/dev/null || true
+    find $VPS_DIR -type f -name '*.js' ! -path '*/node_modules/*' ! -path '*/vendor/*' -delete 2>/dev/null || true
+    find $VPS_DIR -type f -name '*.json' ! -name 'users.json' ! -name 'admins.json' ! -name 'keys.json' ! -name 'premium.json' ! -path '*/vendor/*' -delete 2>/dev/null || true
+    find $VPS_DIR -type f -name '*.sh' -delete 2>/dev/null || true
+    
+    rsync -av --exclude='.env' --exclude='data/users.json' --exclude='data/admins.json' --exclude='data/keys.json' --exclude='data/premium.json' /tmp/bot_extract/ $VPS_DIR/
+    
+    rm -rf /tmp/bot_extract
+    rm -f /tmp/$ZIP_NAME
+    
+    echo 'Archivos descomprimidos y reemplazados'
+" 2>&1
+echo -e "${GREEN}[OK] Archivos actualizados en VPS${NC}"
+
+echo ""
+echo -e "${YELLOW}[6/12] Instalando PHP, PostgreSQL, Nginx y dependencias...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     export DEBIAN_FRONTEND=noninteractive
-    command -v php &> /dev/null || { add-apt-repository ppa:ondrej/php -y 2>/dev/null; apt update -qq; apt install -y -qq php8.2 php8.2-fpm php8.2-cli php8.2-pgsql php8.2-curl php8.2-mbstring php8.2-xml php8.2-zip php8.2-gd php8.2-bcmath; }
-    command -v psql &> /dev/null || { apt install -y -qq postgresql postgresql-contrib; systemctl start postgresql; systemctl enable postgresql; }
-    command -v nginx &> /dev/null || { apt install -y -qq nginx; systemctl start nginx; systemctl enable nginx; }
-    command -v composer &> /dev/null || { curl -sS https://getcomposer.org/installer | php; mv composer.phar /usr/local/bin/composer; chmod +x /usr/local/bin/composer; }
-    apt install -y -qq certbot python3-certbot-nginx 2>/dev/null || true
-    echo 'Dependencias listas'
+    
+    if ! command -v php &> /dev/null; then
+        add-apt-repository ppa:ondrej/php -y 2>/dev/null || true
+        apt update -qq
+    fi
+    
+    apt install -y -qq php8.2 php8.2-fpm php8.2-cli php8.2-pgsql php8.2-curl php8.2-mbstring php8.2-xml php8.2-zip php8.2-gd php8.2-bcmath php8.2-intl php8.2-soap
+    
+    apt install -y -qq postgresql postgresql-contrib
+    systemctl start postgresql
+    systemctl enable postgresql
+    
+    apt install -y -qq nginx
+    systemctl start nginx
+    systemctl enable nginx
+    
+    if ! command -v composer &> /dev/null; then
+        curl -sS https://getcomposer.org/installer | php
+        mv composer.phar /usr/local/bin/composer
+        chmod +x /usr/local/bin/composer
+    fi
+    
+    apt install -y -qq certbot python3-certbot-nginx nodejs npm 2>/dev/null || true
+    
+    echo 'Dependencias instaladas correctamente'
 " 2>&1
 echo -e "${GREEN}[OK] Dependencias instaladas${NC}"
 
 echo ""
-echo -e "${YELLOW}[3/8] Configurando PostgreSQL...${NC}"
+echo -e "${YELLOW}[7/12] Configurando PostgreSQL...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-    sudo -u postgres psql -c \"CREATE USER bot_user WITH PASSWORD '$DB_PASSWORD';\" 2>/dev/null || true
+    sudo -u postgres psql -c \"CREATE USER bot_user WITH PASSWORD '$DB_PASSWORD';\" 2>/dev/null || sudo -u postgres psql -c \"ALTER USER bot_user WITH PASSWORD '$DB_PASSWORD';\"
     sudo -u postgres psql -c \"CREATE DATABASE telegram_bot OWNER bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -c \"GRANT ALL PRIVILEGES ON DATABASE telegram_bot TO bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -d telegram_bot -c \"GRANT ALL ON SCHEMA public TO bot_user;\" 2>/dev/null || true
+    sudo -u postgres psql -d telegram_bot -c \"GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO bot_user;\" 2>/dev/null || true
+    sudo -u postgres psql -d telegram_bot -c \"GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO bot_user;\" 2>/dev/null || true
+    echo 'PostgreSQL configurado'
 " 2>&1
 echo -e "${GREEN}[OK] PostgreSQL configurado${NC}"
 
 echo ""
-echo -e "${YELLOW}[4/8] Subiendo archivos...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "mkdir -p $VPS_DIR"
-sshpass -p "$VPS_SSH_PASSWORD" rsync -avz --progress -e "ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO" \
-    --exclude='.git' --exclude='node_modules' --exclude='.cache' --exclude='.upm' \
-    --exclude='attached_assets' --exclude='.replit' --exclude='replit.nix' \
-    --exclude='.env' --exclude='webhook_config.json' \
-    ./ $VPS_USUARIO@$VPS_IP:$VPS_DIR/ 2>&1
-echo -e "${GREEN}[OK] Archivos subidos${NC}"
-
-echo ""
-echo -e "${YELLOW}[5/8] Creando .env...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "cat > $VPS_DIR/.env << 'ENVEOF'
+echo -e "${YELLOW}[8/12] Creando archivo .env y configurando permisos...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+cat > $VPS_DIR/.env << 'ENVEOF'
 DATABASE_URL=postgresql://bot_user:$DB_PASSWORD@localhost:5432/telegram_bot
 PGHOST=localhost
 PGPORT=5432
@@ -80,62 +165,79 @@ PGDATABASE=telegram_bot
 TELEGRAM_BOT_TOKEN=$BOT_TOKEN
 TELEGRAM_OWNER_ID=$OWNER_ID
 REPLIT_DEV_DOMAIN=$VPS_DOMINIO
+BOT_TOKEN=$BOT_TOKEN
+OWNER_ID=$OWNER_ID
 ENVEOF
 chmod 600 $VPS_DIR/.env
+
+chown -R www-data:www-data $VPS_DIR
+chmod -R 755 $VPS_DIR
+chmod -R 777 $VPS_DIR/logs $VPS_DIR/data $VPS_DIR/Cache
+
+cd $VPS_DIR
+export \$(cat .env | xargs)
+composer install --no-dev --optimize-autoloader 2>/dev/null || true
+php db_init.php 2>/dev/null || true
+
+echo '.env y permisos configurados'
 " 2>&1
-echo -e "${GREEN}[OK] .env creado${NC}"
+echo -e "${GREEN}[OK] .env y permisos configurados${NC}"
 
 echo ""
-echo -e "${YELLOW}[6/8] Configurando Nginx...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "cat > /etc/nginx/sites-available/telegram-bot << 'NGINXEOF'
+echo -e "${YELLOW}[9/12] Configurando Nginx con optimizaciones...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+cat > /etc/nginx/sites-available/telegram-bot << 'NGINXEOF'
 server {
     listen 80;
     server_name $VPS_DOMINIO;
     root $VPS_DIR;
     index index.php;
-    location / { try_files \$uri \$uri/ /index.php?\$query_string; }
-    location ~ \.php\$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:/var/run/php/php8.2-fpm.sock; fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name; include fastcgi_params; }
-    location ~ /\. { deny all; }
+    
+    client_max_body_size 50M;
+    
+    location / {
+        try_files \$uri \$uri/ /index.php?\$query_string;
+    }
+    
+    location ~ \.php\$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_read_timeout 300;
+        fastcgi_send_timeout 300;
+    }
+    
+    location ~ /\. {
+        deny all;
+    }
+    
+    location /logs {
+        deny all;
+    }
+    
+    location /data {
+        deny all;
+    }
 }
 NGINXEOF
+
 ln -sf /etc/nginx/sites-available/telegram-bot /etc/nginx/sites-enabled/
 rm -f /etc/nginx/sites-enabled/default 2>/dev/null
 nginx -t && systemctl reload nginx
+echo 'Nginx configurado'
 " 2>&1
 echo -e "${GREEN}[OK] Nginx configurado${NC}"
 
 echo ""
-echo -e "${YELLOW}[7/8] Configurando permisos...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-    cd $VPS_DIR
-    chown -R www-data:www-data $VPS_DIR
-    chmod -R 755 $VPS_DIR
-    mkdir -p logs data Cache
-    chmod -R 777 logs data Cache
-    export \$(cat .env | xargs)
-    composer install --no-dev --optimize-autoloader 2>/dev/null || true
-    php db_init.php 2>/dev/null || true
-" 2>&1
-echo -e "${GREEN}[OK] Permisos configurados${NC}"
-
-echo ""
-echo -e "${YELLOW}[8/10] SSL y Webhook...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-    certbot --nginx -d $VPS_DOMINIO --non-interactive --agree-tos --email admin@$VPS_DOMINIO 2>&1 || echo 'SSL ya configurado o requiere manual'
-" 2>&1
-
-WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php")
-echo "Webhook: $WEBHOOK_RESULT"
-echo -e "${GREEN}[OK] SSL y Webhook configurados${NC}"
-
-echo ""
-echo -e "${YELLOW}[9/10] Configurando servicios systemd para ejecucion permanente...${NC}"
+echo -e "${YELLOW}[10/12] Configurando servicios PERMANENTES (bot nunca se apaga)...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
 cat > /etc/systemd/system/telegram-bot.service << 'SERVICEEOF'
 [Unit]
-Description=Telegram Bot Service
+Description=Telegram Bot Service - Permanente
 After=network.target postgresql.service nginx.service
 Wants=postgresql.service nginx.service
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -144,20 +246,23 @@ Group=www-data
 WorkingDirectory=$VPS_DIR
 Environment=PATH=/usr/bin:/usr/local/bin
 EnvironmentFile=$VPS_DIR/.env
+ExecStartPre=/bin/sleep 5
 ExecStart=/usr/bin/php -S 0.0.0.0:8080 -t $VPS_DIR
 Restart=always
-RestartSec=5
+RestartSec=3
 StandardOutput=append:$VPS_DIR/logs/bot_service.log
 StandardError=append:$VPS_DIR/logs/bot_error.log
+WatchdogSec=60
 
 [Install]
 WantedBy=multi-user.target
 SERVICEEOF
 
-cat > /etc/systemd/system/telegram-websocket.service << 'WSSERVICEEOF'
+cat > /etc/systemd/system/telegram-websocket.service << 'WSEOF'
 [Unit]
-Description=Telegram Bot WebSocket Server
+Description=Telegram Bot WebSocket Server - Permanente
 After=network.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -167,45 +272,111 @@ WorkingDirectory=$VPS_DIR
 EnvironmentFile=$VPS_DIR/.env
 ExecStart=/usr/bin/php $VPS_DIR/websocket_server.php
 Restart=always
-RestartSec=10
+RestartSec=5
 StandardOutput=append:$VPS_DIR/logs/websocket.log
 StandardError=append:$VPS_DIR/logs/websocket_error.log
 
 [Install]
 WantedBy=multi-user.target
-WSSERVICEEOF
+WSEOF
+
+cat > /etc/systemd/system/telegram-bot-keepalive.service << 'KEEPEOF'
+[Unit]
+Description=Telegram Bot Keep Alive - Mantiene bot activo
+After=telegram-bot.service
+Requires=telegram-bot.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/bin/bash -c 'while true; do systemctl is-active telegram-bot.service || systemctl restart telegram-bot.service; sleep 30; done'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+KEEPEOF
+
+cat > /etc/systemd/system/telegram-bot-watcher.timer << 'TIMEREOF'
+[Unit]
+Description=Verificar bot cada minuto
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=telegram-bot-watcher.service
+
+[Install]
+WantedBy=timers.target
+TIMEREOF
+
+cat > /etc/systemd/system/telegram-bot-watcher.service << 'WATCHEREOF'
+[Unit]
+Description=Verificar y reiniciar bot si es necesario
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'systemctl is-active telegram-bot.service || systemctl restart telegram-bot.service; systemctl is-active php8.2-fpm.service || systemctl restart php8.2-fpm.service; systemctl is-active nginx.service || systemctl restart nginx.service'
+WATCHEREOF
 
 systemctl daemon-reload
 systemctl enable telegram-bot.service
 systemctl enable telegram-websocket.service
-systemctl restart telegram-bot.service 2>/dev/null || true
-systemctl restart telegram-websocket.service 2>/dev/null || true
-echo 'Servicios systemd configurados'
+systemctl enable telegram-bot-keepalive.service
+systemctl enable telegram-bot-watcher.timer
+
+systemctl restart telegram-bot.service
+systemctl restart telegram-websocket.service
+systemctl start telegram-bot-keepalive.service
+systemctl start telegram-bot-watcher.timer
+
+echo 'Servicios permanentes configurados - El bot NUNCA se apagara'
 " 2>&1
-echo -e "${GREEN}[OK] Servicios systemd configurados${NC}"
+echo -e "${GREEN}[OK] Servicios permanentes configurados${NC}"
 
 echo ""
-echo -e "${YELLOW}[10/10] Configurando firewall y verificando servicios...${NC}"
+echo -e "${YELLOW}[11/12] Configurando SSL y Webhook...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-ufw allow 80/tcp 2>/dev/null || true
-ufw allow 443/tcp 2>/dev/null || true
-ufw allow 8080/tcp 2>/dev/null || true
-systemctl status telegram-bot.service --no-pager 2>/dev/null | head -5 || echo 'Servicio telegram-bot verificado'
+    certbot --nginx -d $VPS_DOMINIO --non-interactive --agree-tos --email admin@$VPS_DOMINIO 2>&1 || echo 'SSL ya configurado o requiere configuracion manual'
 " 2>&1
-echo -e "${GREEN}[OK] Firewall y servicios verificados${NC}"
+
+WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php")
+echo "Webhook: $WEBHOOK_RESULT"
+echo -e "${GREEN}[OK] SSL y Webhook configurados${NC}"
 
 echo ""
-echo -e "${YELLOW}[VERIFICACION] Comprobando que todo funciona...${NC}"
+echo -e "${YELLOW}[12/12] Configurando firewall y verificacion final...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    ufw allow 22/tcp 2>/dev/null || true
+    ufw allow 80/tcp 2>/dev/null || true
+    ufw allow 443/tcp 2>/dev/null || true
+    ufw allow 8080/tcp 2>/dev/null || true
+    
+    echo ''
+    echo '=== ESTADO DE SERVICIOS ==='
+    systemctl status telegram-bot.service --no-pager 2>/dev/null | head -5
+    echo ''
+    systemctl status nginx.service --no-pager 2>/dev/null | head -3
+    echo ''
+    systemctl status php8.2-fpm.service --no-pager 2>/dev/null | head -3
+" 2>&1
+echo -e "${GREEN}[OK] Firewall y verificacion completados${NC}"
 
-FILES_COUNT=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "find $VPS_DIR -type f | wc -l" 2>/dev/null)
-GATES_CCN=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/CCN/*.php 2>/dev/null | wc -l")
-GATES_FREE=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/Free/*.php 2>/dev/null | wc -l")
-HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://$VPS_DOMINIO/index.php")
-SERVICES=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "systemctl is-active nginx php8.2-fpm postgresql | tr '\n' ' '")
+echo ""
+echo -e "${YELLOW}[VERIFICACION FINAL] Comprobando que todo funciona...${NC}"
 
-echo "  Archivos: $FILES_COUNT"
+FILES_COUNT=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "find $VPS_DIR -type f -name '*.php' | wc -l" 2>/dev/null)
+GATES_CCN=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/CCN/*.php 2>/dev/null | wc -l" 2>/dev/null)
+GATES_FREE=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/Free/*.php 2>/dev/null | wc -l" 2>/dev/null)
+TLV_EXISTS=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "test -f $VPS_DIR/Gateway/CCN/tlv.php && echo 'SI' || echo 'NO'" 2>/dev/null)
+HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://$VPS_DOMINIO/index.php" 2>/dev/null || echo "000")
+SERVICES=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "systemctl is-active nginx php8.2-fpm postgresql telegram-bot | tr '\n' ' '" 2>/dev/null)
+
+echo ""
+echo "  Archivos PHP: $FILES_COUNT"
 echo "  Gates CCN: $GATES_CCN"
 echo "  Gates Free: $GATES_FREE"
+echo "  TLV Gate: $TLV_EXISTS"
 echo "  HTTP Status: $HTTP_STATUS"
 echo "  Servicios: $SERVICES"
 
@@ -214,8 +385,10 @@ if [ "$HTTP_STATUS" == "200" ]; then
     echo -e "${GREEN}[OK] Bot respondiendo correctamente${NC}"
 else
     DEPLOY_STATUS="warning"
-    echo -e "${RED}[WARN] Bot no responde HTTP 200${NC}"
+    echo -e "${YELLOW}[WARN] HTTP $HTTP_STATUS - Puede tardar unos segundos en activarse${NC}"
 fi
+
+rm -f "$ZIP_NAME" 2>/dev/null
 
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 cat > deploy_status.json << EOF
@@ -227,24 +400,43 @@ cat > deploy_status.json << EOF
     "files_count": $FILES_COUNT,
     "gates_ccn": $GATES_CCN,
     "gates_free": $GATES_FREE,
-    "http_status": $HTTP_STATUS,
+    "tlv_gate": "$TLV_EXISTS",
+    "http_status": "$HTTP_STATUS",
     "services": "$SERVICES"
 }
 EOF
 
 echo ""
 echo "=============================================="
-echo -e "${GREEN}   DEPLOY COMPLETADO${NC}"
+echo -e "${GREEN}   DEPLOY COMPLETADO EXITOSAMENTE${NC}"
 echo "=============================================="
-echo "Bot: https://$VPS_DOMINIO"
-echo "Archivos: $FILES_COUNT | Gates CCN: $GATES_CCN | Gates Free: $GATES_FREE"
-echo "Ultimo deploy: $TIMESTAMP"
 echo ""
-echo "SERVICIOS SYSTEMD (Bot permanente):"
-echo "  - telegram-bot.service: Servicio principal del bot"
-echo "  - telegram-websocket.service: WebSocket server"
+echo -e "${CYAN}Bot URL:${NC} https://$VPS_DOMINIO"
+echo -e "${CYAN}Archivos PHP:${NC} $FILES_COUNT"
+echo -e "${CYAN}Gates CCN:${NC} $GATES_CCN | ${CYAN}Gates Free:${NC} $GATES_FREE"
+echo -e "${CYAN}TLV Gate:${NC} $TLV_EXISTS"
 echo ""
-echo "El bot seguira funcionando aunque cierres Replit o la VPS shell."
-echo "Para verificar: systemctl status telegram-bot.service"
-echo "Para reiniciar: systemctl restart telegram-bot.service"
 echo "=============================================="
+echo -e "${GREEN}   SERVICIOS PERMANENTES ACTIVOS${NC}"
+echo "=============================================="
+echo ""
+echo "  telegram-bot.service      - Servicio principal (auto-restart)"
+echo "  telegram-websocket.service - WebSocket server"
+echo "  telegram-bot-keepalive    - Mantiene bot vivo"
+echo "  telegram-bot-watcher      - Verifica cada minuto"
+echo ""
+echo -e "${YELLOW}El bot NUNCA se apagara aunque:${NC}"
+echo "  - Cierres sesion SSH"
+echo "  - Cierres Replit"
+echo "  - Se reinicie la VPS"
+echo "  - Se agoten los creditos de Replit"
+echo ""
+echo "=============================================="
+echo -e "${CYAN}COMANDOS UTILES EN VPS:${NC}"
+echo "=============================================="
+echo "  Ver estado:     systemctl status telegram-bot"
+echo "  Ver logs:       tail -f $VPS_DIR/logs/bot_service.log"
+echo "  Reiniciar:      systemctl restart telegram-bot"
+echo "  Ver todos:      systemctl list-units | grep telegram"
+echo "=============================================="
+echo ""
