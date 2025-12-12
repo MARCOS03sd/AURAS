@@ -2274,7 +2274,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Auth! Gateways = Page: (2/2
 
 
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
         
         
@@ -2322,7 +2327,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Auth! Gateways = Page: (1/2
 
 
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 
@@ -2368,7 +2378,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("ShBraintre","sf","Premium","Shopify+B3")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 
@@ -2404,7 +2419,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-MassChk! Gateways = Page: (
 ".gaterfrom("Mass3","mass3","Creditos","Payeezy")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 // ============================================
@@ -2448,7 +2468,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Poseidón","ps","Premium","Spreedly")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 
@@ -2488,7 +2513,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Samael","sm","Premium","Shopify")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
    
    
@@ -2529,7 +2559,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Roxy","rx","Premium","Shopify + braintree")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
         
 if ($cdata2 == "charged5"){
@@ -2570,7 +2605,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Inumaki","inu","Premium","Braintre Auth")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
         
         
@@ -2611,7 +2651,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-Charged! Gateways = Page: (
 ".gaterfrom("Noelle","nl","Premium","Charged AVS")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
         
         
@@ -2646,7 +2691,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-VBV! Gateways = Page: (1/1)
 ".gaterfrom("VBV","vbv","Free User","3D Braintre")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 
@@ -2755,7 +2805,12 @@ $freecommands = urlencode(traducir("<b>Commands: >_$-CCN! Gateways = Page: (1/1)
 ".gaterfrom("Kali","kl","Premium","Adyen")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
 }  
 
 
@@ -2796,7 +2851,12 @@ if(empty($idioma_cambiar)){
 ".gaterfrom("Tang","tg","Premium","Conekta MX")."
 ━ • ━━━━━━━━━━ • ━</b>",$idioma_cambiar));
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 if ($cdata2 == "tpgate"){
