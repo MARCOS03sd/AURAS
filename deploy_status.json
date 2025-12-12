@@ -1,11 +1,11 @@
 {
-    "last_deploy": "2025-12-12 07:12:00",
+    "last_deploy": "2025-12-12 07:22:41",
     "vps_ip": "85.31.233.46",
     "domain": "devsuroeoer.hopto.org",
     "status": "success",
-    "files_count": 602,
-    "gates_ccn": 20,
+    "files_count": 605,
+    "gates_ccn": 36,
     "gates_free": 9,
     "http_status": 200,
-    "services": "active active active"
+    "services": "active active active "
 }

@@ -14,28 +14,18 @@ class ProxyManager {
     
     /**
      * Obtiene un proxy aleatorio del archivo de proxies
+     * Retorna vacío para usar conexión directa (más estable)
      */
     public static function getProxy() {
-        $proxies = self::loadProxies(self::$proxyFile);
-        if (empty($proxies)) {
-            return self::getDefaultProxy();
-        }
-        return trim($proxies[array_rand($proxies)]);
+        return ''; // Desactivado - usar conexión directa
     }
     
     /**
      * Obtiene configuración SOCKS5
+     * Retorna vacío para usar conexión directa (más estable)
      */
     public static function getSocks5() {
-        $proxies = self::loadProxies(self::$socks5File);
-        if (empty($proxies)) {
-            $proxies = self::loadProxies(self::$proxyFile);
-        }
-        if (empty($proxies)) {
-            return self::getDefaultProxy();
-        }
-        $proxy = trim($proxies[array_rand($proxies)]);
-        return self::formatProxy($proxy);
+        return ''; // Desactivado - usar conexión directa
     }
     
     /**
@@ -206,13 +196,27 @@ class ProxyManager {
 // Funciones globales de compatibilidad (solo si no existen)
 if (!function_exists('socks5')) {
     function socks5() {
-        return ProxyManager::getSocks5();
+        return ''; // Conexión directa - sin proxy
     }
 }
 
 if (!function_exists('rotate')) {
     function rotate() {
-        return ProxyManager::getRotate();
+        return ''; // Sin autenticación de proxy
+    }
+}
+
+// Función helper para configurar cURL con o sin proxy
+if (!function_exists('setupCurlProxy')) {
+    function setupCurlProxy($ch, $proxy = '', $auth = '') {
+        // Solo configurar proxy si no está vacío
+        if (!empty($proxy)) {
+            curl_setopt($ch, CURLOPT_PROXY, $proxy);
+            if (!empty($auth)) {
+                curl_setopt($ch, CURLOPT_PROXYUSERPWD, $auth);
+            }
+        }
+        return $ch;
     }
 }
 
