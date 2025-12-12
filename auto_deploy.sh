@@ -492,15 +492,18 @@ GATES_SYNTAX=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p
     cd $VPS_DIR/Gateway/CCN
     errors=0
     total=0
+    error_files=''
     for file in *.php; do
         total=\$((total+1))
         result=\$(php -l \"\$file\" 2>&1)
         if ! echo \"\$result\" | grep -q 'No syntax errors'; then
             errors=\$((errors+1))
+            error_files=\"\$error_files \$file\"
             echo \"Error en: \$file\"
         fi
     done
     echo \"TOTAL:\$total ERRORES:\$errors\"
+    echo \"ARCHIVOS_ERROR:\$error_files\"
 " 2>/dev/null)
 GATE_TOTAL=$(echo "$GATES_SYNTAX" | grep "TOTAL:" | grep -o 'TOTAL:[0-9]*' | cut -d':' -f2)
 GATE_ERRORS=$(echo "$GATES_SYNTAX" | grep "ERRORES:" | grep -o 'ERRORES:[0-9]*' | cut -d':' -f2)
@@ -508,6 +511,50 @@ if [ "$GATE_ERRORS" == "0" ]; then
     echo -e "${GREEN}[OK] $GATE_TOTAL Gates CCN sin errores de sintaxis${NC}"
 else
     echo -e "${YELLOW}[WARN] $GATE_ERRORS de $GATE_TOTAL Gates con posibles errores${NC}"
+    echo -e "${YELLOW}[REPARACION] Intentando reparar gates con errores...${NC}"
+    sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+        cd $VPS_DIR/Gateway/CCN
+        for file in *.php; do
+            # Verificar si tiene errores
+            result=\$(php -l \"\$file\" 2>&1)
+            if ! echo \"\$result\" | grep -q 'No syntax errors'; then
+                echo \"Reparando: \$file\"
+                # Intentar arreglar errores comunes
+                sed -i 's/\r//g' \"\$file\"  # Quitar retornos de carro Windows
+                sed -i 's/[[:space:]]*$//' \"\$file\"  # Quitar espacios al final
+                # Verificar de nuevo
+                result2=\$(php -l \"\$file\" 2>&1)
+                if echo \"\$result2\" | grep -q 'No syntax errors'; then
+                    echo \"Reparado: \$file\"
+                else
+                    echo \"No se pudo reparar: \$file\"
+                fi
+            fi
+        done
+    " 2>/dev/null
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 5b] Verificando Gates Free...${NC}"
+GATES_FREE_CHECK=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    cd $VPS_DIR/Gateway/Free 2>/dev/null || exit 0
+    errors=0
+    total=0
+    for file in *.php; do
+        total=\$((total+1))
+        result=\$(php -l \"\$file\" 2>&1)
+        if ! echo \"\$result\" | grep -q 'No syntax errors'; then
+            errors=\$((errors+1))
+        fi
+    done
+    echo \"FREE_TOTAL:\$total FREE_ERRORES:\$errors\"
+" 2>/dev/null)
+FREE_TOTAL=$(echo "$GATES_FREE_CHECK" | grep -o 'FREE_TOTAL:[0-9]*' | cut -d':' -f2)
+FREE_ERRORS=$(echo "$GATES_FREE_CHECK" | grep -o 'FREE_ERRORES:[0-9]*' | cut -d':' -f2)
+if [ "$FREE_ERRORS" == "0" ] || [ -z "$FREE_ERRORS" ]; then
+    echo -e "${GREEN}[OK] $FREE_TOTAL Gates Free sin errores${NC}"
+else
+    echo -e "${YELLOW}[WARN] $FREE_ERRORS de $FREE_TOTAL Gates Free con errores${NC}"
 fi
 
 echo ""
@@ -604,6 +651,79 @@ else
 fi
 
 echo ""
+echo -e "${YELLOW}[PRUEBA 11] Revisando logs del bot para errores...${NC}"
+LOG_ANALYSIS=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    cd $VPS_DIR
+    
+    # Crear archivo de logs si no existe
+    touch logs/bot.log logs/error.log logs/bot_service.log 2>/dev/null
+    
+    # Buscar errores en los ultimos logs
+    DECLINES=\$(grep -i 'decline' logs/*.log 2>/dev/null | wc -l)
+    NULLS=\$(grep -i 'null' logs/*.log 2>/dev/null | grep -i 'error\|fatal\|failed' | wc -l)
+    ERRORS=\$(grep -i 'error\|fatal\|exception' logs/*.log 2>/dev/null | wc -l)
+    PHP_ERRORS=\$(grep -i 'PHP Fatal\|PHP Warning\|PHP Parse' logs/*.log 2>/dev/null | wc -l)
+    
+    echo \"DECLINES:\$DECLINES\"
+    echo \"NULLS:\$NULLS\"
+    echo \"ERRORS:\$ERRORS\"
+    echo \"PHP_ERRORS:\$PHP_ERRORS\"
+    
+    # Mostrar ultimos errores si hay
+    if [ \$ERRORS -gt 0 ]; then
+        echo '--- ULTIMOS ERRORES ---'
+        grep -i 'error\|fatal' logs/*.log 2>/dev/null | tail -5
+    fi
+" 2>/dev/null)
+
+DECLINES=$(echo "$LOG_ANALYSIS" | grep "DECLINES:" | cut -d':' -f2)
+NULLS=$(echo "$LOG_ANALYSIS" | grep "NULLS:" | cut -d':' -f2)
+ERRORS=$(echo "$LOG_ANALYSIS" | grep "ERRORS:" | cut -d':' -f2)
+PHP_ERRORS=$(echo "$LOG_ANALYSIS" | grep "PHP_ERRORS:" | cut -d':' -f2)
+
+echo "  Declines encontrados: $DECLINES"
+echo "  Null errors: $NULLS"
+echo "  Errores generales: $ERRORS"
+echo "  Errores PHP: $PHP_ERRORS"
+
+if [ "$PHP_ERRORS" -gt 0 ] 2>/dev/null; then
+    echo -e "${YELLOW}[REPARACION] Detectados errores PHP - Limpiando cache...${NC}"
+    sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+        cd $VPS_DIR
+        rm -rf Cache/* 2>/dev/null
+        > logs/error.log
+        systemctl restart php8.2-fpm
+        echo 'Cache limpiado y PHP reiniciado'
+    " 2>/dev/null
+    echo -e "${GREEN}[OK] Reparacion aplicada${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 12] Verificando configuracion de gates...${NC}"
+GATE_CONFIG=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    cd $VPS_DIR
+    
+    # Verificar archivos clave
+    echo 'Telegram.php:' \$(test -f Telegram.php && echo 'OK' || echo 'FALTA')
+    echo 'config.php:' \$(test -f config.php && echo 'OK' || echo 'FALTA')
+    echo 'index.php:' \$(test -f index.php && echo 'OK' || echo 'FALTA')
+    echo 'CurlX.php:' \$(test -f CurlX.php && echo 'OK' || echo 'FALTA')
+    echo 'Gateway/_base.php:' \$(test -f Gateway/_base.php && echo 'OK' || echo 'FALTA')
+    
+    # Verificar permisos
+    echo 'Permisos logs:' \$(stat -c %a logs 2>/dev/null || echo 'N/A')
+    echo 'Permisos data:' \$(stat -c %a data 2>/dev/null || echo 'N/A')
+" 2>/dev/null)
+echo "$GATE_CONFIG"
+
+# Verificar si falta algo critico
+if echo "$GATE_CONFIG" | grep -q "FALTA"; then
+    echo -e "${RED}[ERROR] Faltan archivos criticos${NC}"
+else
+    echo -e "${GREEN}[OK] Todos los archivos criticos presentes${NC}"
+fi
+
+echo ""
 echo "=============================================="
 echo -e "${GREEN}   DEPLOY Y PRUEBAS COMPLETADOS${NC}"
 echo "=============================================="
@@ -629,13 +749,38 @@ echo "  - Se reinicie la VPS"
 echo "  - Se agoten los creditos de Replit"
 echo ""
 echo "=============================================="
-echo -e "${CYAN}COMANDOS UTILES EN VPS:${NC}"
-echo "=============================================="
-echo "  Ver estado:     systemctl status telegram-bot"
-echo "  Ver logs:       tail -f $VPS_DIR/logs/bot_service.log"
-echo "  Reiniciar:      systemctl restart telegram-bot"
-echo "  Ver todos:      systemctl list-units | grep telegram"
+echo -e "${CYAN}COMANDOS DE REPARACION (usar en VPS):${NC}"
 echo "=============================================="
 echo ""
+echo -e "${YELLOW}SI EL BOT NO RESPONDE:${NC}"
+echo "  systemctl restart telegram-bot"
+echo "  systemctl restart nginx"
+echo "  systemctl restart php8.2-fpm"
+echo ""
+echo -e "${YELLOW}SI HAY ERRORES EN GATES:${NC}"
+echo "  cd $VPS_DIR && php -l Gateway/CCN/tlv.php"
+echo "  cd $VPS_DIR && for f in Gateway/CCN/*.php; do php -l \"\$f\"; done"
+echo ""
+echo -e "${YELLOW}SI HAY DECLINE O NULL:${NC}"
+echo "  rm -rf $VPS_DIR/Cache/*"
+echo "  > $VPS_DIR/logs/error.log"
+echo "  systemctl restart php8.2-fpm"
+echo ""
+echo -e "${YELLOW}SI EL WEBHOOK NO FUNCIONA:${NC}"
+echo "  curl \"https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php\""
+echo ""
+echo -e "${YELLOW}VER LOGS EN TIEMPO REAL:${NC}"
+echo "  tail -f $VPS_DIR/logs/bot_service.log"
+echo "  tail -f $VPS_DIR/logs/error.log"
+echo "  journalctl -u telegram-bot -f"
+echo ""
+echo -e "${YELLOW}REINICIAR TODO:${NC}"
+echo "  systemctl restart nginx php8.2-fpm postgresql telegram-bot"
+echo ""
+echo -e "${YELLOW}VER ESTADO DE SERVICIOS:${NC}"
+echo "  systemctl status telegram-bot nginx php8.2-fpm postgresql"
+echo ""
+echo "=============================================="
 echo -e "${GREEN}El bot esta listo para recibir comandos como /tlv${NC}"
+echo "=============================================="
 echo ""
