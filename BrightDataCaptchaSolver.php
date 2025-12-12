@@ -6,12 +6,12 @@
  */
 
 class BrightDataCaptchaSolver {
-    private $customerId;
-    private $zoneName;
-    private $password;
+    private $customerId;hl_f5d63f0f
+    private $zoneName;web_unlocker
+    private $password;vr5zl17al16d
     private $proxyHost = 'brd.superproxy.io';
-    private $proxyPort = 22225;
-    private $capsolverApiKey;
+    private $proxyPort = 33335;
+    private $capsolverApiKey;4a25af8c51c9bcfe45064052f41b4566ee9c923e0f4e90a6a828931df1cda59b
     
     public function __construct($customerId = null, $zoneName = null, $password = null) {
         $this->customerId = $customerId ?: (defined('BRIGHTDATA_CUSTOMER_ID') ? BRIGHTDATA_CUSTOMER_ID : getenv('BRIGHTDATA_CUSTOMER_ID')) ?: '';
