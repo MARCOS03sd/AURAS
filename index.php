@@ -2239,7 +2239,8 @@ if ($cdata2 == "auth2"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2283,8 +2284,8 @@ if ($cdata2 == "auth"){
         exit;
 }
 
-
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2332,7 +2333,8 @@ if ($cdata2 == "gcharg"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2377,7 +2379,8 @@ if ($cdata2 == "mass"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2413,7 +2416,8 @@ if ($cdata2 == "cchae2"){
         exit;
 }
 
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2453,7 +2457,8 @@ if ($cdata2 == "cchae3"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2494,7 +2499,8 @@ if ($cdata2 == "charged6"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2532,7 +2538,8 @@ if ($cdata2 == "charged5"){
         exit;
 }
 
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2572,7 +2579,8 @@ if ($cdata2 == "charged4"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2616,7 +2624,8 @@ if ($cdata2 == "Vbv"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2728,7 +2737,8 @@ if ($cdata2 == "cchargs"){
            
         ]
         ]];
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2757,7 +2767,8 @@ if ($cdata2 == "CvvChage"){
         answerCallbackQuery($queryId, $response, true);
         exit;
 }
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2814,7 +2825,8 @@ if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
     'resize_keyboard' => true
 ];
 
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2904,7 +2916,8 @@ if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
     exit;
 }    
 
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -2977,7 +2990,8 @@ if ($cdata2 == "tool"){
         ]
     ]];
         
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }
@@ -3010,7 +3024,8 @@ if ($cdata2 == "tool2"){
         exit;
 }
             
-$idioma_cambiar = trim(IdiomaUser($queryOriginId));
+$userIdForLang = $queryOriginId ?? $queryUserId;
+$idioma_cambiar = trim(IdiomaUser($userIdForLang));
 if(empty($idioma_cambiar)){
   $idioma_cambiar = 'en';
 }

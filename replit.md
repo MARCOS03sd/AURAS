@@ -95,6 +95,13 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 
 ## Recent Changes (December 2025)
 
+### Bug Fix - Botones Auth y CC Charge no respondían (12 Diciembre 2025)
+-   **Archivo:** `index.php`
+-   **Problema:** Los botones "Auth" y "CC Charge" no cargaban cuando el mensaje no era una respuesta
+-   **Causa:** Los callbacks usaban `IdiomaUser($queryOriginId)` donde `$queryOriginId` era `null` cuando el mensaje no era respuesta a otro
+-   **Solución:** Se agregó fallback a `$queryUserId`: `$userIdForLang = $queryOriginId ?? $queryUserId;`
+-   **Callbacks corregidos:** 16 en total (auth, auth2, gcharg, mass, cchae2, cchae3, charged4-6, tpgate, tpbuild, tpusr, tool, cfrres, scrap, ext)
+
 ### TLV Gate - Color Buttons Added
 -   **Archivo:** `Gateway/CCN/tlv.php`
 -   **Cambios:**
