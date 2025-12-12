@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "=============================================="
-echo "   INSTALADOR COMPLETO PARA VPS HOSTINGER"
+echo "   INSTALADOR COMPLETO PARA VPS"
 echo "   TELEGRAM BOT IRUMA - CC CHECKER"
 echo "=============================================="
 echo ""
@@ -44,9 +44,8 @@ if [ -z "$DOMAIN" ]; then
     exit 1
 fi
 
-# Generar contrasena automatica para PostgreSQL
 DB_PASS=$(openssl rand -base64 12 | tr -dc 'a-zA-Z0-9' | head -c 16)
-echo "Contrasena PostgreSQL generada automaticamente: $DB_PASS"
+echo "Contrasena PostgreSQL generada: $DB_PASS"
 
 read -p "Puerto para WebSocket [8080]: " WS_PORT
 WS_PORT=${WS_PORT:-8080}
@@ -67,7 +66,8 @@ apt install -y \
     apt-transport-https \
     ca-certificates \
     gnupg \
-    lsb-release
+    lsb-release \
+    supervisor
 print_ok "Dependencias del sistema instaladas"
 
 print_info "Instalando PHP 8.2 y extensiones..."
@@ -80,7 +80,6 @@ apt install -y \
     php8.2-common \
     php8.2-pgsql \
     php8.2-curl \
-    php8.2-json \
     php8.2-mbstring \
     php8.2-xml \
     php8.2-zip \
@@ -132,193 +131,41 @@ cd $BOT_DIR
 print_ok "Directorio creado: $BOT_DIR"
 
 if [ -f "index.php" ]; then
-    print_info "Archivos del bot detectados, saltando descarga..."
+    print_info "Archivos del bot detectados"
 else
     print_warn "Coloca los archivos del bot en $BOT_DIR"
-    print_warn "Descargalos desde Replit: Files > ... > Download as zip"
 fi
 
 print_info "Creando archivo de entorno..."
 cat > $BOT_DIR/.env << EOF
+# === DATABASE ===
 DATABASE_URL=postgresql://bot_user:$DB_PASS@localhost:5432/telegram_bot
 PGHOST=localhost
 PGPORT=5432
 PGUSER=bot_user
 PGPASSWORD=$DB_PASS
 PGDATABASE=telegram_bot
+
+# === TELEGRAM BOT ===
 TELEGRAM_BOT_TOKEN=$BOT_TOKEN
 TELEGRAM_OWNER_ID=$OWNER_ID
+
+# === DOMAIN ===
 REPLIT_DEV_DOMAIN=$DOMAIN
 WEBSOCKET_PORT=$WS_PORT
+
+# === BRIGHT DATA PROXY ===
+BRIGHTDATA_CUSTOMER_ID=hl_f5d63f0f
+BRIGHTDATA_ZONE_NAME=web_unlocker
+BRIGHTDATA_PASSWORD=vr5zl17al16d
+BRIGHTDATA_PROXY_HOST=brd.superproxy.io
+BRIGHTDATA_PROXY_PORT=33335
+
+# === CAPTCHA SERVICE ===
+CAPTCHA_SERVICE=brightdata
 EOF
+chmod 600 $BOT_DIR/.env
 print_ok "Archivo .env creado"
-
-print_info "Creando WebSocket Server..."
-cat > $BOT_DIR/websocket_server.php << 'WSEOF'
-<?php
-error_reporting(E_ALL);
-set_time_limit(0);
-ob_implicit_flush();
-
-$host = '0.0.0.0';
-$port = getenv('WEBSOCKET_PORT') ?: 8080;
-
-$clients = [];
-$botToken = getenv('TELEGRAM_BOT_TOKEN');
-
-function unmask($payload) {
-    $length = ord($payload[1]) & 127;
-    if ($length == 126) {
-        $masks = substr($payload, 4, 4);
-        $data = substr($payload, 8);
-    } elseif ($length == 127) {
-        $masks = substr($payload, 10, 4);
-        $data = substr($payload, 14);
-    } else {
-        $masks = substr($payload, 2, 4);
-        $data = substr($payload, 6);
-    }
-    $text = '';
-    for ($i = 0; $i < strlen($data); ++$i) {
-        $text .= $data[$i] ^ $masks[$i % 4];
-    }
-    return $text;
-}
-
-function mask($text) {
-    $b1 = 0x80 | (0x1 & 0x0f);
-    $length = strlen($text);
-    if ($length <= 125)
-        $header = pack('CC', $b1, $length);
-    elseif ($length > 125 && $length < 65536)
-        $header = pack('CCn', $b1, 126, $length);
-    else
-        $header = pack('CCNN', $b1, 127, 0, $length);
-    return $header . $text;
-}
-
-function handshake($client, $headers) {
-    if (preg_match("/Sec-WebSocket-Key: (.*)\r\n/", $headers, $match)) {
-        $key = base64_encode(sha1($match[1] . '258EAFA5-E914-47DA-95CA-C5AB0DC85B11', true));
-        $response = "HTTP/1.1 101 Switching Protocols\r\n";
-        $response .= "Upgrade: websocket\r\n";
-        $response .= "Connection: Upgrade\r\n";
-        $response .= "Sec-WebSocket-Accept: $key\r\n\r\n";
-        socket_write($client, $response, strlen($response));
-        return true;
-    }
-    return false;
-}
-
-function broadcast($message, $clients) {
-    $msg = mask(json_encode($message));
-    foreach ($clients as $client) {
-        @socket_write($client, $msg, strlen($msg));
-    }
-}
-
-function sendToTelegram($chatId, $text, $botToken) {
-    $url = "https://api.telegram.org/bot{$botToken}/sendMessage";
-    $data = ['chat_id' => $chatId, 'text' => $text, 'parse_mode' => 'HTML'];
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    $result = curl_exec($ch);
-    curl_close($ch);
-    return json_decode($result, true);
-}
-
-$socket = socket_create(AF_INET, SOCK_STREAM, SOL_TCP);
-socket_set_option($socket, SOL_SOCKET, SO_REUSEADDR, 1);
-socket_bind($socket, $host, $port);
-socket_listen($socket);
-
-echo "==========================================\n";
-echo "   WEBSOCKET SERVER INICIADO\n";
-echo "==========================================\n";
-echo "Host: $host\n";
-echo "Puerto: $port\n";
-echo "URL: ws://$host:$port\n";
-echo "==========================================\n";
-
-while (true) {
-    $read = array_merge([$socket], $clients);
-    $write = $except = null;
-    
-    if (socket_select($read, $write, $except, 0, 10000) < 1) {
-        continue;
-    }
-    
-    if (in_array($socket, $read)) {
-        $newClient = socket_accept($socket);
-        $header = socket_read($newClient, 1024);
-        if (handshake($newClient, $header)) {
-            $clients[] = $newClient;
-            $clientId = array_search($newClient, $clients);
-            echo "[" . date('Y-m-d H:i:s') . "] Cliente conectado: #$clientId\n";
-            
-            $welcome = ['type' => 'connection', 'status' => 'connected', 'client_id' => $clientId];
-            socket_write($newClient, mask(json_encode($welcome)), strlen(mask(json_encode($welcome))));
-        }
-        $key = array_search($socket, $read);
-        unset($read[$key]);
-    }
-    
-    foreach ($clients as $key => $client) {
-        if (in_array($client, $read)) {
-            $data = @socket_read($client, 5000);
-            if ($data === false || $data === '') {
-                echo "[" . date('Y-m-d H:i:s') . "] Cliente desconectado: #$key\n";
-                unset($clients[$key]);
-                socket_close($client);
-                continue;
-            }
-            
-            $message = unmask($data);
-            $decoded = json_decode($message, true);
-            
-            if ($decoded) {
-                echo "[" . date('Y-m-d H:i:s') . "] Mensaje recibido: " . json_encode($decoded) . "\n";
-                
-                switch ($decoded['type'] ?? '') {
-                    case 'check':
-                        $response = ['type' => 'check_result', 'card' => $decoded['card'] ?? '', 'status' => 'processing'];
-                        socket_write($client, mask(json_encode($response)), strlen(mask(json_encode($response))));
-                        break;
-                        
-                    case 'telegram':
-                        if (!empty($decoded['chat_id']) && !empty($decoded['message'])) {
-                            $result = sendToTelegram($decoded['chat_id'], $decoded['message'], $botToken);
-                            $response = ['type' => 'telegram_result', 'success' => $result['ok'] ?? false];
-                            socket_write($client, mask(json_encode($response)), strlen(mask(json_encode($response))));
-                        }
-                        break;
-                        
-                    case 'broadcast':
-                        broadcast(['type' => 'broadcast', 'message' => $decoded['message'] ?? ''], $clients);
-                        break;
-                        
-                    case 'ping':
-                        $response = ['type' => 'pong', 'timestamp' => time()];
-                        socket_write($client, mask(json_encode($response)), strlen(mask(json_encode($response))));
-                        break;
-                        
-                    case 'status':
-                        $response = ['type' => 'status', 'clients' => count($clients), 'uptime' => time()];
-                        socket_write($client, mask(json_encode($response)), strlen(mask(json_encode($response))));
-                        break;
-                }
-            }
-        }
-    }
-}
-
-socket_close($socket);
-WSEOF
-print_ok "WebSocket Server creado"
 
 print_info "Instalando dependencias PHP..."
 cd $BOT_DIR
@@ -332,10 +179,6 @@ fi
 
 if [ -d "V2SOLVER" ]; then
     cd V2SOLVER && composer install --no-dev 2>/dev/null && cd ..
-fi
-
-if [ -d "traductor" ]; then
-    cd traductor && composer install --no-dev 2>/dev/null && cd ..
 fi
 print_ok "Dependencias PHP instaladas"
 
@@ -356,6 +199,8 @@ server {
     root $BOT_DIR;
     index index.php;
 
+    client_max_body_size 100M;
+    
     location / {
         try_files \$uri \$uri/ /index.php?\$query_string;
     }
@@ -365,6 +210,21 @@ server {
         fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
         fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
         include fastcgi_params;
+        
+        # Cargar variables de entorno
+        fastcgi_param DATABASE_URL "postgresql://bot_user:$DB_PASS@localhost:5432/telegram_bot";
+        fastcgi_param PGHOST "localhost";
+        fastcgi_param PGPORT "5432";
+        fastcgi_param PGUSER "bot_user";
+        fastcgi_param PGPASSWORD "$DB_PASS";
+        fastcgi_param PGDATABASE "telegram_bot";
+        fastcgi_param TELEGRAM_BOT_TOKEN "$BOT_TOKEN";
+        fastcgi_param TELEGRAM_OWNER_ID "$OWNER_ID";
+        fastcgi_param REPLIT_DEV_DOMAIN "$DOMAIN";
+        fastcgi_param BRIGHTDATA_CUSTOMER_ID "hl_f5d63f0f";
+        fastcgi_param BRIGHTDATA_ZONE_NAME "web_unlocker";
+        fastcgi_param BRIGHTDATA_PASSWORD "vr5zl17al16d";
+        fastcgi_param CAPTCHA_SERVICE "brightdata";
     }
 
     location /ws {
@@ -380,6 +240,10 @@ server {
     location ~ /\. {
         deny all;
     }
+    
+    location ~ /\.env {
+        deny all;
+    }
 }
 EOF
 
@@ -388,48 +252,22 @@ rm -f /etc/nginx/sites-enabled/default 2>/dev/null
 nginx -t && systemctl reload nginx
 print_ok "Nginx configurado"
 
-print_info "Creando servicios Systemd..."
-
-cat > /etc/systemd/system/telegram-bot.service << EOF
-[Unit]
-Description=Telegram Bot IRUMA
-After=network.target postgresql.service
-
-[Service]
-Type=simple
-User=www-data
-WorkingDirectory=$BOT_DIR
-EnvironmentFile=$BOT_DIR/.env
-ExecStart=/usr/bin/php $BOT_DIR/index.php
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
+print_info "Configurando Supervisor para mantener WebSocket activo..."
+cat > /etc/supervisor/conf.d/telegram-websocket.conf << EOF
+[program:telegram-websocket]
+command=/usr/bin/php $BOT_DIR/websocket_server.php
+directory=$BOT_DIR
+user=www-data
+autostart=true
+autorestart=true
+stderr_logfile=$BOT_DIR/logs/websocket.err.log
+stdout_logfile=$BOT_DIR/logs/websocket.out.log
+environment=DATABASE_URL="postgresql://bot_user:$DB_PASS@localhost:5432/telegram_bot",TELEGRAM_BOT_TOKEN="$BOT_TOKEN",TELEGRAM_OWNER_ID="$OWNER_ID",WEBSOCKET_PORT="$WS_PORT",BRIGHTDATA_CUSTOMER_ID="hl_f5d63f0f",BRIGHTDATA_ZONE_NAME="web_unlocker",BRIGHTDATA_PASSWORD="vr5zl17al16d",CAPTCHA_SERVICE="brightdata"
 EOF
 
-cat > /etc/systemd/system/telegram-websocket.service << EOF
-[Unit]
-Description=Telegram Bot WebSocket Server
-After=network.target
-
-[Service]
-Type=simple
-User=www-data
-WorkingDirectory=$BOT_DIR
-EnvironmentFile=$BOT_DIR/.env
-ExecStart=/usr/bin/php $BOT_DIR/websocket_server.php
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-systemctl daemon-reload
-systemctl enable telegram-bot
-systemctl enable telegram-websocket
-print_ok "Servicios Systemd creados"
+supervisorctl reread
+supervisorctl update
+print_ok "Supervisor configurado"
 
 print_info "Configurando Firewall..."
 ufw allow 22/tcp
@@ -442,17 +280,19 @@ print_ok "Firewall configurado"
 print_info "Inicializando base de datos..."
 cd $BOT_DIR
 export $(cat .env | xargs)
-php db_init.php 2>/dev/null || print_warn "db_init.php no encontrado, ejecutar manualmente"
+php db_init.php 2>/dev/null || print_warn "db_init.php ejecutar manualmente si falla"
 print_ok "Base de datos inicializada"
 
 print_info "Configurando Webhook de Telegram..."
-curl -s -F "url=https://$DOMAIN/index.php" \
-     "https://api.telegram.org/bot$BOT_TOKEN/setWebhook" > /dev/null
+WEBHOOK_RESULT=$(curl -s -F "url=https://$DOMAIN/index.php" \
+     "https://api.telegram.org/bot$BOT_TOKEN/setWebhook")
+echo "Webhook result: $WEBHOOK_RESULT"
 print_ok "Webhook configurado"
 
 print_info "Iniciando servicios..."
-systemctl start telegram-bot
-systemctl start telegram-websocket
+supervisorctl start telegram-websocket
+systemctl restart php8.2-fpm
+systemctl restart nginx
 print_ok "Servicios iniciados"
 
 echo ""
@@ -462,22 +302,26 @@ echo "=============================================="
 echo ""
 echo "RESUMEN:"
 echo "  Bot Directory: $BOT_DIR"
-echo "  Domain: $DOMAIN"
+echo "  Domain: https://$DOMAIN"
 echo "  WebSocket: ws://$DOMAIN:$WS_PORT"
 echo "  Database: telegram_bot (user: bot_user)"
+echo "  Proxy: Bright Data Web Unlocker (brd.superproxy.io:33335)"
 echo ""
 echo "COMANDOS UTILES:"
-echo "  Ver estado del bot:      systemctl status telegram-bot"
-echo "  Ver estado WebSocket:    systemctl status telegram-websocket"
-echo "  Reiniciar bot:           systemctl restart telegram-bot"
-echo "  Reiniciar WebSocket:     systemctl restart telegram-websocket"
-echo "  Ver logs del bot:        journalctl -u telegram-bot -f"
-echo "  Ver logs WebSocket:      journalctl -u telegram-websocket -f"
+echo "  Ver estado WebSocket:    supervisorctl status telegram-websocket"
+echo "  Reiniciar WebSocket:     supervisorctl restart telegram-websocket"
+echo "  Ver logs WebSocket:      tail -f $BOT_DIR/logs/websocket.out.log"
+echo "  Ver logs de errores:     tail -f $BOT_DIR/logs/websocket.err.log"
+echo "  Reiniciar Nginx:         systemctl restart nginx"
+echo "  Reiniciar PHP-FPM:       systemctl restart php8.2-fpm"
 echo ""
-echo "INSTALAR SSL (recomendado):"
+echo "INSTALAR SSL (OBLIGATORIO para Webhook):"
 echo "  sudo certbot --nginx -d $DOMAIN"
 echo ""
 echo "VERIFICAR WEBHOOK:"
 echo "  curl https://api.telegram.org/bot$BOT_TOKEN/getWebhookInfo"
+echo ""
+echo "PROBAR PROXY BRIGHT DATA:"
+echo "  curl -i --proxy brd.superproxy.io:33335 --proxy-user brd-customer-hl_f5d63f0f-zone-web_unlocker:vr5zl17al16d -k 'https://geo.brdtest.com/welcome.txt'"
 echo ""
 echo "=============================================="

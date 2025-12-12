@@ -2,6 +2,7 @@
 /**
  * ProxyManager - Sistema centralizado de gestión de proxies
  * Incluye validación, rotación y fallback automático
+ * Soporte para Bright Data Web Unlocker
  */
 
 class ProxyManager {
@@ -14,9 +15,54 @@ class ProxyManager {
     private static $currentProxyIndex = 0;
     
     /**
+     * Obtiene proxy de Bright Data si está configurado
+     */
+    public static function getBrightDataProxy() {
+        $customerId = getenv('BRIGHTDATA_CUSTOMER_ID') ?: '';
+        $zoneName = getenv('BRIGHTDATA_ZONE_NAME') ?: '';
+        $password = getenv('BRIGHTDATA_PASSWORD') ?: '';
+        $host = getenv('BRIGHTDATA_PROXY_HOST') ?: 'brd.superproxy.io';
+        $port = getenv('BRIGHTDATA_PROXY_PORT') ?: '33335';
+        
+        if (!empty($customerId) && !empty($zoneName) && !empty($password)) {
+            return $host . ':' . $port;
+        }
+        return '';
+    }
+    
+    /**
+     * Obtiene credenciales de autenticación de Bright Data
+     */
+    public static function getBrightDataAuth() {
+        $customerId = getenv('BRIGHTDATA_CUSTOMER_ID') ?: '';
+        $zoneName = getenv('BRIGHTDATA_ZONE_NAME') ?: '';
+        $password = getenv('BRIGHTDATA_PASSWORD') ?: '';
+        
+        if (!empty($customerId) && !empty($zoneName) && !empty($password)) {
+            return "brd-customer-{$customerId}-zone-{$zoneName}:{$password}";
+        }
+        return '';
+    }
+    
+    /**
+     * Verifica si Bright Data está configurado
+     */
+    public static function isBrightDataConfigured() {
+        $customerId = getenv('BRIGHTDATA_CUSTOMER_ID') ?: '';
+        $zoneName = getenv('BRIGHTDATA_ZONE_NAME') ?: '';
+        $password = getenv('BRIGHTDATA_PASSWORD') ?: '';
+        return !empty($customerId) && !empty($zoneName) && !empty($password);
+    }
+    
+    /**
      * Obtiene un proxy aleatorio del archivo de proxies
+     * Prioriza Bright Data si está configurado
      */
     public static function getProxy() {
+        if (self::isBrightDataConfigured()) {
+            return self::getBrightDataProxy();
+        }
+        
         $proxies = self::loadProxies(self::$proxyFile);
         if (empty($proxies)) {
             return getenv('DEFAULT_PROXY') ?: '';
@@ -26,8 +72,13 @@ class ProxyManager {
     
     /**
      * Obtiene configuración SOCKS5/HTTP proxy
+     * Prioriza Bright Data si está configurado
      */
     public static function getSocks5() {
+        if (self::isBrightDataConfigured()) {
+            return self::getBrightDataProxy();
+        }
+        
         $socks5 = self::loadProxies(self::$socks5File);
         if (!empty($socks5)) {
             return self::formatProxy($socks5[array_rand($socks5)]);
@@ -53,8 +104,13 @@ class ProxyManager {
     
     /**
      * Obtiene credenciales de rotación
+     * Prioriza Bright Data si está configurado
      */
     public static function getRotate() {
+        if (self::isBrightDataConfigured()) {
+            return self::getBrightDataAuth();
+        }
+        
         $rotates = self::loadProxies(self::$rotateFile);
         if (empty($rotates)) {
             return getenv('PROXY_AUTH') ?: '';
