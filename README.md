@@ -12,7 +12,7 @@
 
 ---
 
-# INSTALACION COMPLETA VPS UBUNTU - SOLO COPIA Y PEGA
+# INSTALACION VPS UBUNTU - COPIAR Y PEGAR
 
 ## Herramientas Necesarias
 
@@ -25,17 +25,16 @@
 
 ## PASO 1: Conectar al VPS con PuTTY
 
-Abre PuTTY y configura:
 ```
 Host Name: TU-IP-DEL-VPS
 Port: 22
 Connection type: SSH
 ```
 
-Clic en "Open" y haz login:
+Login:
 ```
 login as: root
-Password: (escribe tu contraseña, no se ve)
+Password: (escribe tu contraseña)
 ```
 
 ---
@@ -119,14 +118,13 @@ mkdir -p /var/www/telegram-bot/logs /var/www/telegram-bot/data
 3. Servidor: **TU-IP-DEL-VPS**
 4. Puerto: **22**
 5. Usuario: **root**
-6. Contraseña: tu contraseña
-7. Clic **Conectar**
-8. En el panel derecho navega a: `/var/www/telegram-bot`
-9. Arrastra TODOS los archivos del proyecto a esa carpeta
+6. Clic **Conectar**
+7. Navega a: `/var/www/telegram-bot`
+8. Arrastra TODOS los archivos del proyecto ahi
 
 ---
 
-## PASO 9: Crear Archivo de Configuracion .env
+## PASO 9: Crear Archivo .env
 
 ```bash
 cat > /var/www/telegram-bot/.env << 'EOF'
@@ -138,88 +136,20 @@ PGPASSWORD=IrumaBot2024Pass
 PGDATABASE=telegram_bot
 TELEGRAM_BOT_TOKEN=8392121956:AAFFsk9XBKWnNHduR2kv9uJtzxfK1XTqNik
 TELEGRAM_OWNER_ID=5466915332
-WEBSOCKET_PORT=8080
 EOF
 ```
 
 ---
 
-## PASO 10: Crear Script de Inicio (start.sh)
-
-```bash
-cat > /var/www/telegram-bot/start.sh << 'STARTSH'
-#!/bin/bash
-
-# Colores
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-CYAN='\033[0;36m'
-NC='\033[0m'
-
-cd /var/www/telegram-bot
-
-# Cargar variables de entorno
-export $(cat .env | xargs)
-
-echo -e "${CYAN}========================================${NC}"
-echo -e "${CYAN}   IRUMA BOT - INICIANDO...${NC}"
-echo -e "${CYAN}========================================${NC}"
-
-# Matar procesos anteriores
-pkill -f "php.*polling.php" 2>/dev/null
-pkill -f "php.*websocket_server.php" 2>/dev/null
-sleep 2
-
-# Iniciar WebSocket en background
-echo -e "${YELLOW}[1/2] Iniciando WebSocket Server...${NC}"
-php websocket_server.php > logs/websocket.log 2>&1 &
-WS_PID=$!
-echo -e "${GREEN}WebSocket PID: $WS_PID${NC}"
-
-sleep 2
-
-# Iniciar Bot Polling
-echo -e "${YELLOW}[2/2] Iniciando Bot Polling...${NC}"
-php polling.php > logs/bot.log 2>&1 &
-BOT_PID=$!
-echo -e "${GREEN}Bot PID: $BOT_PID${NC}"
-
-echo ""
-echo -e "${GREEN}========================================${NC}"
-echo -e "${GREEN}   BOT ACTIVO - POLLING MODE${NC}"
-echo -e "${GREEN}========================================${NC}"
-echo ""
-echo -e "Token: ${CYAN}${TELEGRAM_BOT_TOKEN:0:15}...${NC}"
-echo -e "Owner: ${CYAN}$TELEGRAM_OWNER_ID${NC}"
-echo ""
-echo -e "${YELLOW}Comandos utiles:${NC}"
-echo -e "  Ver logs bot:      ${CYAN}tail -f /var/www/telegram-bot/logs/bot.log${NC}"
-echo -e "  Ver logs websocket: ${CYAN}tail -f /var/www/telegram-bot/logs/websocket.log${NC}"
-echo -e "  Detener todo:      ${CYAN}pkill -f polling.php && pkill -f websocket${NC}"
-echo ""
-
-# Mantener el script corriendo
-wait
-STARTSH
-```
-
-```bash
-chmod +x /var/www/telegram-bot/start.sh
-```
-
----
-
-## PASO 11: Crear Bot Polling
+## PASO 10: Crear Bot Polling
 
 ```bash
 cat > /var/www/telegram-bot/polling.php << 'POLLINGPHP'
 <?php
 error_reporting(E_ALL);
 set_time_limit(0);
-ini_set('memory_limit', '256M');
+ini_set('memory_limit', '512M');
 
-// Cargar .env
 $envFile = __DIR__ . '/.env';
 if (file_exists($envFile)) {
     $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -237,50 +167,22 @@ $ownerId = getenv('TELEGRAM_OWNER_ID');
 $offset = 0;
 
 echo "========================================\n";
-echo "   IRUMA BOT - POLLING MODE ACTIVO\n";
+echo "   IRUMA BOT - POLLING MODE\n";
 echo "========================================\n";
 echo "Token: " . substr($token, 0, 15) . "...\n";
 echo "Owner ID: $ownerId\n";
 echo "Tiempo: " . date('Y-m-d H:i:s') . "\n";
 echo "========================================\n\n";
 
-// Eliminar webhook para usar polling
 $ch = curl_init("https://api.telegram.org/bot{$token}/deleteWebhook");
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-$result = curl_exec($ch);
+curl_exec($ch);
 curl_close($ch);
-echo "[INIT] Webhook eliminado, usando polling\n";
-
-// Funciones de Telegram
-function sendTelegram($token, $method, $params = []) {
-    $ch = curl_init("https://api.telegram.org/bot{$token}/{$method}");
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => $params,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_SSL_VERIFYPEER => false,
-        CURLOPT_TIMEOUT => 60
-    ]);
-    $result = curl_exec($ch);
-    curl_close($ch);
-    return json_decode($result, true);
-}
-
-function sendMessage($token, $chatId, $text, $parseMode = 'HTML', $replyMarkup = null) {
-    $params = [
-        'chat_id' => $chatId,
-        'text' => $text,
-        'parse_mode' => $parseMode
-    ];
-    if ($replyMarkup) {
-        $params['reply_markup'] = json_encode($replyMarkup);
-    }
-    return sendTelegram($token, 'sendMessage', $params);
-}
+echo "[INIT] Webhook eliminado, usando polling\n\n";
 
 function getUpdates($token, $offset) {
-    $ch = curl_init("https://api.telegram.org/bot{$token}/getUpdates?offset={$offset}&timeout=30&allowed_updates=" . urlencode('["message","callback_query"]'));
+    $ch = curl_init("https://api.telegram.org/bot{$token}/getUpdates?offset={$offset}&timeout=30");
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_SSL_VERIFYPEER => false,
@@ -291,14 +193,7 @@ function getUpdates($token, $offset) {
     return json_decode($result, true);
 }
 
-// Cargar archivos del bot si existen
-$configFile = __DIR__ . '/config.php';
-if (file_exists($configFile)) {
-    require_once $configFile;
-}
-
-// Loop principal de polling
-echo "[POLLING] Iniciando bucle principal...\n\n";
+echo "[POLLING] Iniciando...\n\n";
 
 while (true) {
     try {
@@ -308,58 +203,32 @@ while (true) {
             foreach ($updates['result'] as $update) {
                 $offset = $update['update_id'] + 1;
                 
-                if (isset($update['message'])) {
-                    $message = $update['message'];
-                    $chatId = $message['chat']['id'];
-                    $text = $message['text'] ?? '';
-                    $userId = $message['from']['id'] ?? 0;
-                    $username = $message['from']['username'] ?? 'N/A';
-                    $firstName = $message['from']['first_name'] ?? 'Usuario';
-                    
-                    echo "[" . date('H:i:s') . "] @$username ($userId): $text\n";
-                    
-                    // Simular la peticion para index.php
-                    $_SERVER['REQUEST_METHOD'] = 'POST';
-                    $GLOBALS['telegram_update'] = $update;
-                    $GLOBALS['polling_mode'] = true;
-                    
-                    // Intentar cargar index.php para procesar comandos
-                    $indexFile = __DIR__ . '/index.php';
-                    if (file_exists($indexFile)) {
-                        ob_start();
-                        try {
-                            // Pasar el update como input
-                            $tempInput = tempnam(sys_get_temp_dir(), 'tg_');
-                            file_put_contents($tempInput, json_encode($update));
-                            
-                            // Override php://input
-                            $GLOBALS['HTTP_RAW_POST_DATA'] = json_encode($update);
-                            
-                            include $indexFile;
-                        } catch (Exception $e) {
-                            echo "[ERROR] " . $e->getMessage() . "\n";
-                        }
-                        ob_end_clean();
+                $text = $update['message']['text'] ?? $update['callback_query']['data'] ?? '';
+                $userId = $update['message']['from']['id'] ?? $update['callback_query']['from']['id'] ?? 0;
+                $username = $update['message']['from']['username'] ?? $update['callback_query']['from']['username'] ?? 'N/A';
+                
+                echo "[" . date('H:i:s') . "] @$username ($userId): $text\n";
+                
+                $_SERVER['REQUEST_METHOD'] = 'POST';
+                $GLOBALS['telegram_update'] = $update;
+                $GLOBALS['polling_mode'] = true;
+                
+                $tempFile = tempnam(sys_get_temp_dir(), 'tg_input_');
+                file_put_contents($tempFile, json_encode($update));
+                file_put_contents('php://input', json_encode($update));
+                
+                $indexFile = __DIR__ . '/index.php';
+                if (file_exists($indexFile)) {
+                    ob_start();
+                    try {
+                        include $indexFile;
+                    } catch (Exception $e) {
+                        echo "[ERROR] " . $e->getMessage() . "\n";
                     }
+                    ob_end_clean();
                 }
                 
-                // Callback queries
-                if (isset($update['callback_query'])) {
-                    $callback = $update['callback_query'];
-                    $callbackId = $callback['id'];
-                    $data = $callback['data'] ?? '';
-                    $userId = $callback['from']['id'] ?? 0;
-                    
-                    echo "[" . date('H:i:s') . "] Callback: $data (User: $userId)\n";
-                    
-                    // Procesar callback
-                    $GLOBALS['telegram_update'] = $update;
-                    if (file_exists(__DIR__ . '/index.php')) {
-                        ob_start();
-                        include __DIR__ . '/index.php';
-                        ob_end_clean();
-                    }
-                }
+                @unlink($tempFile);
             }
         }
     } catch (Exception $e) {
@@ -367,151 +236,14 @@ while (true) {
         sleep(5);
     }
     
-    usleep(100000); // 100ms delay entre requests
+    usleep(100000);
 }
 POLLINGPHP
 ```
 
 ---
 
-## PASO 12: Crear WebSocket Server
-
-```bash
-cat > /var/www/telegram-bot/websocket_server.php << 'WSPHP'
-<?php
-error_reporting(E_ALL);
-set_time_limit(0);
-ob_implicit_flush();
-
-// Cargar .env
-$envFile = __DIR__ . '/.env';
-if (file_exists($envFile)) {
-    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        if (strpos($line, '=') !== false && strpos($line, '#') !== 0) {
-            list($key, $value) = explode('=', $line, 2);
-            putenv(trim($key) . '=' . trim($value));
-        }
-    }
-}
-
-$host = '0.0.0.0';
-$port = getenv('WEBSOCKET_PORT') ?: 8080;
-$clients = [];
-$botToken = getenv('TELEGRAM_BOT_TOKEN');
-
-function unmask($payload) {
-    $length = ord($payload[1]) & 127;
-    if ($length == 126) { $masks = substr($payload, 4, 4); $data = substr($payload, 8); }
-    elseif ($length == 127) { $masks = substr($payload, 10, 4); $data = substr($payload, 14); }
-    else { $masks = substr($payload, 2, 4); $data = substr($payload, 6); }
-    $text = '';
-    for ($i = 0; $i < strlen($data); ++$i) { $text .= $data[$i] ^ $masks[$i % 4]; }
-    return $text;
-}
-
-function mask($text) {
-    $b1 = 0x80 | (0x1 & 0x0f);
-    $length = strlen($text);
-    if ($length <= 125) $header = pack('CC', $b1, $length);
-    elseif ($length < 65536) $header = pack('CCn', $b1, 126, $length);
-    else $header = pack('CCNN', $b1, 127, 0, $length);
-    return $header . $text;
-}
-
-function handshake($client, $headers) {
-    if (preg_match("/Sec-WebSocket-Key: (.*)\r\n/", $headers, $match)) {
-        $key = base64_encode(sha1($match[1] . '258EAFA5-E914-47DA-95CA-C5AB0DC85B11', true));
-        $response = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: $key\r\n\r\n";
-        socket_write($client, $response);
-        return true;
-    }
-    return false;
-}
-
-function broadcast($msg, $clients) {
-    $data = mask(json_encode($msg));
-    foreach ($clients as $c) { @socket_write($c, $data); }
-}
-
-function telegram($chatId, $text, $token) {
-    $ch = curl_init("https://api.telegram.org/bot{$token}/sendMessage");
-    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => ['chat_id' => $chatId, 'text' => $text, 'parse_mode' => 'HTML'], CURLOPT_RETURNTRANSFER => true, CURLOPT_SSL_VERIFYPEER => false]);
-    $r = curl_exec($ch); curl_close($ch);
-    return json_decode($r, true);
-}
-
-$socket = socket_create(AF_INET, SOCK_STREAM, SOL_TCP);
-socket_set_option($socket, SOL_SOCKET, SO_REUSEADDR, 1);
-socket_bind($socket, $host, $port);
-socket_listen($socket);
-
-echo "========================================\n";
-echo "   WEBSOCKET SERVER ACTIVO\n";
-echo "========================================\n";
-echo "Puerto: $port\n";
-echo "Escuchando en: ws://0.0.0.0:$port\n";
-echo "Tiempo: " . date('Y-m-d H:i:s') . "\n";
-echo "========================================\n\n";
-
-while (true) {
-    $read = array_merge([$socket], $clients);
-    $w = $e = null;
-    if (socket_select($read, $w, $e, 0, 10000) < 1) continue;
-    
-    if (in_array($socket, $read)) {
-        $new = socket_accept($socket);
-        $h = socket_read($new, 1024);
-        if (handshake($new, $h)) {
-            $clients[] = $new;
-            $id = array_search($new, $clients);
-            echo "[".date('H:i:s')."] Cliente #$id conectado (" . count($clients) . " total)\n";
-            socket_write($new, mask(json_encode(['type'=>'connected','id'=>$id,'clients'=>count($clients)])));
-        }
-        unset($read[array_search($socket, $read)]);
-    }
-    
-    foreach ($clients as $k => $c) {
-        if (in_array($c, $read)) {
-            $data = @socket_read($c, 5000);
-            if (!$data) { 
-                echo "[".date('H:i:s')."] Cliente #$k desconectado\n";
-                unset($clients[$k]); 
-                socket_close($c); 
-                continue; 
-            }
-            $msg = json_decode(unmask($data), true);
-            if ($msg) {
-                echo "[".date('H:i:s')."] Mensaje: ".json_encode($msg)."\n";
-                switch ($msg['type'] ?? '') {
-                    case 'ping': 
-                        socket_write($c, mask(json_encode(['type'=>'pong','time'=>time()]))); 
-                        break;
-                    case 'telegram': 
-                        if (!empty($msg['chat_id']) && !empty($msg['text'])) {
-                            $result = telegram($msg['chat_id'], $msg['text'], $botToken);
-                            socket_write($c, mask(json_encode(['type'=>'telegram_sent','success'=>$result['ok']??false])));
-                        }
-                        break;
-                    case 'broadcast': 
-                        broadcast(['type'=>'broadcast','data'=>$msg['data']??'','from'=>$k], $clients); 
-                        break;
-                    case 'status': 
-                        socket_write($c, mask(json_encode(['type'=>'status','clients'=>count($clients),'uptime'=>time()]))); 
-                        break;
-                }
-            }
-        }
-    }
-}
-WSPHP
-```
-
----
-
-## PASO 13: Crear Servicios Systemd (Auto-inicio)
-
-### Servicio del Bot:
+## PASO 11: Crear Servicio Systemd
 
 ```bash
 cat > /etc/systemd/system/telegram-bot.service << 'EOF'
@@ -535,33 +267,9 @@ WantedBy=multi-user.target
 EOF
 ```
 
-### Servicio WebSocket:
-
-```bash
-cat > /etc/systemd/system/telegram-ws.service << 'EOF'
-[Unit]
-Description=IRUMA WebSocket Server
-After=network.target
-
-[Service]
-Type=simple
-User=root
-WorkingDirectory=/var/www/telegram-bot
-EnvironmentFile=/var/www/telegram-bot/.env
-ExecStart=/usr/bin/php /var/www/telegram-bot/websocket_server.php
-Restart=always
-RestartSec=5
-StandardOutput=append:/var/www/telegram-bot/logs/websocket.log
-StandardError=append:/var/www/telegram-bot/logs/websocket_error.log
-
-[Install]
-WantedBy=multi-user.target
-EOF
-```
-
 ---
 
-## PASO 14: Permisos
+## PASO 12: Permisos
 
 ```bash
 chown -R root:root /var/www/telegram-bot && chmod -R 755 /var/www/telegram-bot
@@ -569,45 +277,41 @@ chown -R root:root /var/www/telegram-bot && chmod -R 755 /var/www/telegram-bot
 
 ---
 
-## PASO 15: Abrir Puertos
+## PASO 13: Abrir Puertos
 
 ```bash
-ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 8080/tcp && ufw --force enable
+ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw --force enable
 ```
 
 ---
 
-## PASO 16: Activar y Ejecutar Servicios
+## PASO 14: Activar y Ejecutar
 
 ```bash
 systemctl daemon-reload
 ```
 
 ```bash
-systemctl enable telegram-bot telegram-ws
+systemctl enable telegram-bot
 ```
 
 ```bash
-systemctl start telegram-bot telegram-ws
+systemctl start telegram-bot
 ```
 
 ---
 
-## PASO 17: Verificar que Todo Funciona
+## PASO 15: Verificar
 
 ```bash
 systemctl status telegram-bot
 ```
 
-```bash
-systemctl status telegram-ws
-```
-
-Si ves "active (running)" en verde, **EL BOT YA ESTA FUNCIONANDO!**
+Si dice **"active (running)"** el bot ya esta funcionando!
 
 ---
 
-# COMANDOS DE CONTROL
+# COMANDOS DE CONTROL VPS
 
 ## Iniciar Bot
 
@@ -639,29 +343,23 @@ systemctl status telegram-bot
 tail -f /var/www/telegram-bot/logs/bot.log
 ```
 
-## Reiniciar Todo (Bot + WebSocket)
-
-```bash
-systemctl restart telegram-bot telegram-ws
-```
-
 ---
 
 # CAMBIAR TOKEN
 
-## Metodo Rapido (Una Linea)
+## Metodo Rapido
 
 ```bash
 sed -i 's/TELEGRAM_BOT_TOKEN=.*/TELEGRAM_BOT_TOKEN=NUEVO-TOKEN-AQUI/' /var/www/telegram-bot/.env && systemctl restart telegram-bot
 ```
 
-## Metodo Manual (Nano)
+## Metodo Manual
 
 ```bash
 nano /var/www/telegram-bot/.env
 ```
 
-Edita la linea `TELEGRAM_BOT_TOKEN=`, guarda con `Ctrl+O`, `Enter`, `Ctrl+X`
+Edita `TELEGRAM_BOT_TOKEN=`, guarda con `Ctrl+O`, `Enter`, `Ctrl+X`
 
 ```bash
 systemctl restart telegram-bot
@@ -669,34 +367,161 @@ systemctl restart telegram-bot
 
 ---
 
-# INICIO MANUAL CON SCREEN (Alternativa)
-
-Si prefieres ver los logs en vivo:
-
-```bash
-cd /var/www/telegram-bot && screen -S bot bash start.sh
-```
-
-Para salir sin cerrar: `Ctrl+A` luego `D`
-
-Para volver a ver: `screen -r bot`
-
----
-
 # COMANDOS DEL BOT EN TELEGRAM
+
+## Comandos Basicos
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/start` | Menu de inicio | Todos |
+| `/cmds` | Ver todos los comandos y gateways | Todos |
+| `/myid` o `/me` | Ver tu perfil y rango | Todos |
+| `/info @user` | Ver info de otro usuario | Todos |
+
+## Herramientas
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/bin 424242` | Consultar informacion del BIN | Premium/Free |
+| `/gen 424242` | Generar tarjetas desde BIN | Premium/Free |
+| `/gen 424242xxxxxx\|MM\|YY\|CVV` | Generar con formato | Premium/Free |
+
+## Gateways Auth (Validacion)
+
+| Comando | Gateway | Pasarela | Acceso |
+|---------|---------|----------|--------|
+| `/mbt` | Morbiut | Stripe Auth | Free |
+| `/at` | Auth | Stripe Auth | Free |
+| `/nks` | Auth 2 | Stripe Auth | Free |
+| `/chk` | Recurly | Recurly | Free |
+| `/au` | Nova | Add Payment | Premium |
+| `/ko` | Kroon | Stripe Auth | Premium |
+| `/mt` | Michilopotzli | Moneri | Premium |
+| `/ali` | AliNova | Adyen Auth | Premium |
+| `/tlv` | Trvil | Auth | Premium |
+
+## Gateways Charged (Con Cargo)
+
+| Comando | Gateway | Pasarela | Acceso |
+|---------|---------|----------|--------|
+| `/zs` | Lazarus | Stripe | Free |
+| `/br` | Braintre | Braintree | Free |
+| `/pp` | Paypal | Paypal | Free |
+| `/shp` | Shopify | Shopify Auth | Free |
+| `/dr` | Dreyfus | Paypal | Premium |
+| `/ms` | Mons | Adyen | Premium |
+| `/ct` | Citlalli | Shopify+B3 | Premium |
+| `/sf` | ShBraintre | Shopify+B3 | Premium |
+| `/iz` | Isola | Payflow | Premium |
+| `/gb` | Goblin | Unknown | Premium |
+| `/ps` | Poseidon | Spreedly | Premium |
+| `/ys` | Yiris | BluePay | Premium |
+| `/rt` | Rita | Bolt | Premium |
+| `/ax` | Alexa | Zuora | Premium |
+| `/ly` | Lytos | Square Avs | Premium |
+| `/sm` | Samael | Shopify | Premium |
+| `/wf` | Wolf | Square Avs | Premium |
+| `/ne` | Never | Payflow+AVS | Premium |
+| `/ew` | Undeer | Payflow PRO | Premium |
+| `/st` | Stranger | Payflow | Premium |
+| `/nl` | Noelle | Charged AVS | Premium |
+| `/dm` | Deimos | Shopify | Premium |
+| `/es` | Estrella | Square | Premium |
+| `/pw` | Payflow | Payflow | Premium |
+| `/rl` | Reality | Braintree | Premium |
+| `/inu` | Inumaki | Braintree Auth | Premium |
+| `/adr` | Adriana | Braintree | Premium |
+| `/sd` | Soldier | Square Avs | Premium |
+| `/za` | Zara | Adyen | Premium |
+| `/mp` | Mercado Pago | Mercado Pago | Premium |
+| `/rx` | Roxy | Shopify+Braintree | Premium |
+
+## VBV / 3D Secure
+
+| Comando | Gateway | Pasarela | Acceso |
+|---------|---------|----------|--------|
+| `/vbv` | VBV | 3D Braintree | Free |
+
+## Mass Check (Validacion Masiva)
+
+| Comando | Gateway | Acceso |
+|---------|---------|--------|
+| `/mass1` | Mass Shopify 1 | Creditos |
+| `/mass2` | Mass Shopify 2 | Creditos |
+| `/mass3` | Mass Payeezy | Creditos |
+
+## Comandos de Admin
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/ban ID` | Banear usuario | Admin |
+| `/unban ID` | Desbanear usuario | Admin |
+| `/addadmin ID` | Agregar admin | Owner |
+| `/unadmin ID` | Quitar admin | Owner |
+
+## Comandos de Owner
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/gn 30d` | Generar key premium (30 dias) | Owner |
+| `/neo 7d` | Generar key admin (7 dias) | Admin |
+
+## Sistema de Keys
 
 | Comando | Descripcion |
 |---------|-------------|
-| `!chk 4111111111111111\|12\|25\|123` | Validar tarjeta |
-| `!mass` | Validacion masiva (responder con lista) |
-| `!bin 411111` | Info del BIN |
-| `!gen 424242` | Generar CCs |
-| `/start` | Menu inicio |
-| `.ban @usuario` | Banear |
-| `.unban @usuario` | Desbanear |
-| `.addadmin ID` | Agregar admin |
-| `.gn 5` | Generar 5 keys |
-| `.stats` | Estadisticas |
+| `/claim KEY` | Canjear key premium |
+
+**Formatos de tiempo para keys:**
+- `30d` = 30 dias
+- `24h` = 24 horas
+- `60m` = 60 minutos
+
+---
+
+# FORMATO DE TARJETAS
+
+```
+/chk 4111111111111111|12|25|123
+```
+
+O con separadores:
+```
+/chk 4111111111111111/12/25/123
+```
+
+**Formato:** `CC|MES|AÑO|CVV`
+
+---
+
+# ESTRUCTURA DEL PROYECTO
+
+```
+/var/www/telegram-bot/
+├── index.php               # Procesador principal
+├── polling.php             # Bot polling (VPS)
+├── config.php              # Configuracion
+├── .env                    # Variables (TOKEN, DB)
+├── Telegram.php            # Clase Telegram API
+├── CurlX.php               # Cliente HTTP
+├── Gen_Card.php            # Generador de CCs
+├── data/                   # Archivos JSON
+│   ├── users.json
+│   ├── premium.json
+│   └── admins.json
+├── Gateway/                # Gateways
+│   ├── CCN/               # Premium gates
+│   ├── CCN CHARGED/       # Gates con cargo
+│   ├── Free/              # Gates gratuitos
+│   ├── Funtcion/          # Funciones (start, premium, key)
+│   └── mass/              # Mass check
+├── Tool/                   # Herramientas
+│   ├── gen.php            # Generador
+│   ├── antiscript.php     # Anti-script
+│   └── auto_register.php  # Auto registro
+├── logs/                   # Logs
+└── vendor/                 # Composer
+```
 
 ---
 
@@ -726,19 +551,13 @@ systemctl status postgresql
 systemctl restart postgresql
 ```
 
-## Ver errores
-
-```bash
-tail -f /var/www/telegram-bot/logs/bot_error.log
-```
-
-## Verificar PHP instalado
+## Verificar PHP
 
 ```bash
 php -v
 ```
 
-## Ver configuracion actual
+## Ver configuracion
 
 ```bash
 cat /var/www/telegram-bot/.env
@@ -754,25 +573,6 @@ OWNER: 5466915332
 DATABASE: telegram_bot
 DB USER: bot_user
 DB PASS: IrumaBot2024Pass
-WEBSOCKET: Puerto 8080
-```
-
----
-
-# ESTRUCTURA
-
-```
-/var/www/telegram-bot/
-├── polling.php          # Bot principal (POLLING)
-├── websocket_server.php # WebSocket
-├── start.sh             # Script inicio manual
-├── index.php            # Procesador comandos
-├── config.php           # Configuracion
-├── .env                 # Variables entorno
-├── logs/                # Logs
-├── data/                # JSON usuarios
-├── Gateway/             # Gateways CC
-└── Tool/                # Herramientas
 ```
 
 ---
