@@ -62,3 +62,11 @@ composer.lock
 # Archivos de node
 node_modules/
 package-lock.json 
+# Deploy sensitive files
+.db_password
+deploy_log.json
+deploy_status.json
+*.zip
+
+# SSH keys
+.ssh/

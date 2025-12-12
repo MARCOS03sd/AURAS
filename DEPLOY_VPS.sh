@@ -12,7 +12,9 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 DEPLOY_STATUS_FILE="deploy_status.json"
+DB_PASSWORD_FILE=".db_password"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+SSH_KEY="$HOME/.ssh/vps_key"
 
 log_status() {
     local step="$1"
@@ -42,22 +44,29 @@ clear
 echo ""
 echo -e "${CYAN}╔════════════════════════════════════════════════════════════╗${NC}"
 echo -e "${CYAN}║     ${BLUE}SISTEMA DE DEPLOY A VPS - BOT IRUMA${CYAN}                    ║${NC}"
-echo -e "${CYAN}║     ${NC}Version 2.0 - Deploy por ZIP (Rapido)${CYAN}                   ║${NC}"
+echo -e "${CYAN}║     ${NC}Version 2.1 - Deploy por ZIP (Rapido + SSH Key)${CYAN}         ║${NC}"
 echo -e "${CYAN}╚════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 
-# Cargar configuracion
+# Cargar configuracion desde archivo o variables de entorno
 if [ -f "deploy.config" ]; then
     source deploy.config
-    echo -e "${GREEN}[✓]${NC} Configuracion cargada"
-else
-    echo -e "${RED}[✗]${NC} No se encontro deploy.config"
+fi
+
+# Usar variables de entorno si estan disponibles (mas seguro)
+VPS_IP="${VPS_IP:-$VPS_IP_ENV}"
+VPS_DOMINIO="${VPS_DOMINIO:-$VPS_DOMAIN_ENV}"
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-$BOT_TOKEN}"
+OWNER_ID="${TELEGRAM_OWNER_ID:-$OWNER_ID}"
+
+# Validar datos
+if [ -z "$VPS_IP" ] || [ -z "$VPS_DOMINIO" ]; then
+    echo -e "${RED}[✗]${NC} Faltan datos de VPS. Configura deploy.config o variables de entorno"
     exit 1
 fi
 
-# Validar datos
-if [ -z "$VPS_IP" ] || [ -z "$VPS_DOMINIO" ] || [ -z "$BOT_TOKEN" ]; then
-    echo -e "${RED}[✗]${NC} Faltan datos en deploy.config"
+if [ -z "$BOT_TOKEN" ]; then
+    echo -e "${RED}[✗]${NC} Falta BOT_TOKEN. Configura en Secrets o deploy.config"
     exit 1
 fi
 
@@ -65,9 +74,27 @@ VPS_USUARIO=${VPS_USUARIO:-root}
 VPS_PUERTO=${VPS_PUERTO:-22}
 VPS_DIR="/var/www/telegram-bot"
 
-if [ -z "$DB_PASSWORD" ]; then
+# Cargar o generar password de DB (persistente)
+if [ -f "$DB_PASSWORD_FILE" ]; then
+    DB_PASSWORD=$(cat "$DB_PASSWORD_FILE")
+elif [ -z "$DB_PASSWORD" ]; then
     DB_PASSWORD=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+    echo "$DB_PASSWORD" > "$DB_PASSWORD_FILE"
+    chmod 600 "$DB_PASSWORD_FILE"
 fi
+
+# Configurar SSH
+SSH_OPTS="-o StrictHostKeyChecking=no -p $VPS_PUERTO"
+SCP_OPTS="-o StrictHostKeyChecking=no -P $VPS_PUERTO"
+if [ -f "$SSH_KEY" ]; then
+    SSH_OPTS="$SSH_OPTS -i $SSH_KEY"
+    SCP_OPTS="$SCP_OPTS -i $SSH_KEY"
+    echo -e "${GREEN}[✓]${NC} Usando clave SSH configurada"
+else
+    echo -e "${YELLOW}[!]${NC} Sin clave SSH, se pedira contraseña"
+fi
+
+echo -e "${GREEN}[✓]${NC} Configuracion cargada"
 
 echo ""
 echo -e "${YELLOW}┌─────────────────────────────────────────┐${NC}"
@@ -112,7 +139,7 @@ echo -e "${BLUE}[2/6]${NC} Conectando a VPS y subiendo archivo..."
 echo -e "${YELLOW}>>> INGRESA TU CONTRASEÑA SSH <<<${NC}"
 save_status "2" "running" "Subiendo ZIP a VPS"
 
-scp -o StrictHostKeyChecking=no -P $VPS_PUERTO "$ZIP_FILE" $VPS_USUARIO@$VPS_IP:/tmp/ || {
+scp $SCP_OPTS "$ZIP_FILE" $VPS_USUARIO@$VPS_IP:/tmp/ || {
     echo -e "${RED}[✗]${NC} Error al subir archivo"
     save_status "2" "failed" "Error al subir ZIP"
     rm -f "$ZIP_FILE"
@@ -130,7 +157,7 @@ echo ""
 echo -e "${BLUE}[3/6]${NC} Instalando dependencias en VPS (puede tomar unos minutos)..."
 save_status "3" "running" "Instalando dependencias"
 
-ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+ssh $SSH_OPTS $VPS_USUARIO@$VPS_IP "
     export DEBIAN_FRONTEND=noninteractive
     
     echo '>>> Actualizando sistema...'
@@ -177,7 +204,7 @@ echo ""
 echo -e "${BLUE}[4/6]${NC} Extrayendo archivos y configurando..."
 save_status "4" "running" "Configurando bot"
 
-ssh -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+ssh $SSH_OPTS $VPS_USUARIO@$VPS_IP "
     mkdir -p $VPS_DIR
     cd $VPS_DIR
     
@@ -194,16 +221,16 @@ ssh -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     sudo -u postgres psql -d telegram_bot -c \"GRANT ALL ON SCHEMA public TO bot_user;\" 2>/dev/null
     
     echo '>>> Creando .env...'
-    cat > $VPS_DIR/.env << 'ENVFILE'
-DATABASE_URL=postgresql://bot_user:$DB_PASSWORD@localhost:5432/telegram_bot
+    cat > $VPS_DIR/.env << ENVFILE
+DATABASE_URL=postgresql://bot_user:${DB_PASSWORD}@localhost:5432/telegram_bot
 PGHOST=localhost
 PGPORT=5432
 PGUSER=bot_user
-PGPASSWORD=$DB_PASSWORD
+PGPASSWORD=${DB_PASSWORD}
 PGDATABASE=telegram_bot
-TELEGRAM_BOT_TOKEN=$BOT_TOKEN
-TELEGRAM_OWNER_ID=$OWNER_ID
-REPLIT_DEV_DOMAIN=$VPS_DOMINIO
+TELEGRAM_BOT_TOKEN=${BOT_TOKEN}
+TELEGRAM_OWNER_ID=${OWNER_ID}
+REPLIT_DEV_DOMAIN=${VPS_DOMINIO}
 ENVFILE
     
     chmod 600 $VPS_DIR/.env
@@ -232,26 +259,26 @@ echo ""
 echo -e "${BLUE}[5/6]${NC} Configurando servidor web..."
 save_status "5" "running" "Configurando Nginx"
 
-ssh -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-    cat > /etc/nginx/sites-available/telegram-bot << 'NGINXCONF'
+ssh $SSH_OPTS $VPS_USUARIO@$VPS_IP "
+    cat > /etc/nginx/sites-available/telegram-bot << NGINXCONF
 server {
     listen 80;
-    server_name $VPS_DOMINIO;
-    root $VPS_DIR;
+    server_name ${VPS_DOMINIO};
+    root ${VPS_DIR};
     index index.php;
 
     location / {
-        try_files \$uri \$uri/ /index.php?\$query_string;
+        try_files \\\$uri \\\$uri/ /index.php?\\\$query_string;
     }
 
-    location ~ \.php\$ {
+    location ~ \\.php\\\$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
+        fastcgi_param SCRIPT_FILENAME \\\$document_root\\\$fastcgi_script_name;
         include fastcgi_params;
     }
 
-    location ~ /\. {
+    location ~ /\\. {
         deny all;
     }
 }
@@ -262,7 +289,7 @@ NGINXCONF
     nginx -t 2>/dev/null && systemctl reload nginx
     
     echo '>>> Configurando SSL...'
-    certbot --nginx -d $VPS_DOMINIO --non-interactive --agree-tos --email admin@$VPS_DOMINIO 2>/dev/null || echo 'SSL: Configurar manualmente si falla'
+    certbot --nginx -d ${VPS_DOMINIO} --non-interactive --agree-tos --email admin@${VPS_DOMINIO} 2>/dev/null || echo 'SSL: Configurar manualmente si falla'
     
     echo 'NGINX_OK'
 "

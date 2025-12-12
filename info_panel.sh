@@ -1,0 +1,36 @@
+#!/bin/bash
+clear
+echo ""
+echo "╔════════════════════════════════════════════════════════════╗"
+echo "║       REPLIT - SISTEMA DE ACTUALIZACIONES                  ║"
+echo "║       Bot Iruma - VPS Deploy System                        ║"
+echo "╚════════════════════════════════════════════════════════════╝"
+echo ""
+echo "  Este Replit NO ejecuta el bot."
+echo "  Solo sirve para editar codigo y hacer deploy a tu VPS."
+echo ""
+echo "  VPS: 85.31.233.46"
+echo "  Dominio: https://devsuroeoer.hopto.org"
+echo ""
+echo "────────────────────────────────────────────────────────────"
+echo "  COMANDOS DISPONIBLES (ejecutar en Shell):"
+echo "────────────────────────────────────────────────────────────"
+echo ""
+echo "  1. Configurar clave SSH:"
+echo "     bash setup_ssh.sh"
+echo ""
+echo "  2. Hacer deploy completo:"
+echo "     bash DEPLOY_VPS.sh"
+echo ""
+echo "  3. Solo subir archivos (rapido):"
+echo "     bash sync_to_vps.sh"
+echo ""
+echo "  4. Ver estado del bot en VPS:"
+echo "     bash check_vps.sh"
+echo ""
+echo "────────────────────────────────────────────────────────────"
+echo ""
+
+while true; do
+    sleep 3600
+done

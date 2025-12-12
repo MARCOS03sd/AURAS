@@ -1,4 +1,27 @@
-# Telegram Bot CC Checker
+# Telegram Bot CC Checker - IRUMA
+
+## IMPORTANTE: Configuracion Actual (Diciembre 2025)
+**Este Replit es SOLO para actualizaciones y deploy. El bot NO se ejecuta aqui.**
+**El bot corre en VPS: https://devsuroeoer.hopto.org**
+
+### Para hacer Deploy:
+1. Abre la Shell de Replit
+2. (Opcional) Configura clave SSH: `bash setup_ssh.sh`
+3. Ejecuta: `bash DEPLOY_VPS.sh`
+4. Ingresa tu contraseña SSH si no configuraste clave
+
+### Comandos Disponibles:
+- `bash setup_ssh.sh` - Configurar clave SSH (solo una vez)
+- `bash DEPLOY_VPS.sh` - Deploy completo con instalacion
+- `bash sync_to_vps.sh` - Solo subir archivos (rapido)
+- `bash check_vps.sh` - Ver estado del bot en VPS
+
+### Archivos de Deploy:
+- `DEPLOY_VPS.sh` - Script principal de deploy (usa ZIP)
+- `sync_to_vps.sh` - Sincronizacion rapida de archivos
+- `setup_ssh.sh` - Configuracion de clave SSH
+- `check_vps.sh` - Verificar estado del bot
+- `deploy.config` - Configuracion del VPS
 
 ## Overview
 A PHP Telegram bot designed for educational purposes, focused on card validation functionalities. The bot interacts with users via Telegram messages, providing various tools for card checking, generation, and BIN lookups. It features a robust user management system, premium subscriptions, and an antispam mechanism. The project aims to provide a comprehensive, interactive, and educational platform for learning about card processing and validation within the Telegram environment, rebranded with an "Iruma" anime theme.
