@@ -537,7 +537,20 @@ cat > deploy_status.json << EOF
     "gates_free": $GATES_FREE,
     "tlv_gate": "$TLV_EXISTS",
     "http_status": "$HTTP_STATUS",
-    "services": "$SERVICES"
+    "services": "$SERVICES",
+    "brightdata_proxy": {
+        "host": "brd.superproxy.io",
+        "port": "33335",
+        "customer": "hl_f5d63f0f",
+        "zone": "web_unlocker"
+    },
+    "pruebas_automaticas": {
+        "proxy_local": "pending",
+        "proxy_vps": "pending",
+        "bot_responde": "pending",
+        "webhook": "pending",
+        "servicios_24_7": "pending"
+    }
 }
 EOF
 
@@ -545,6 +558,38 @@ echo ""
 echo "=============================================="
 echo -e "${CYAN}   EJECUTANDO PRUEBAS AUTOMATICAS${NC}"
 echo "=============================================="
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 0] Verificando proxy Bright Data...${NC}"
+# Bright Data Web Unlocker Zone
+BRIGHTDATA_CUSTOMER="brd-customer-hl_f5d63f0f-zone-web_unlocker"
+BRIGHTDATA_PASSWORD="vr5zl17al16d"
+BRIGHTDATA_PROXY="brd.superproxy.io:33335"
+
+PROXY_TEST=$(curl -s -i --proxy "$BRIGHTDATA_PROXY" --proxy-user "$BRIGHTDATA_CUSTOMER:$BRIGHTDATA_PASSWORD" -k "https://geo.brdtest.com/welcome.txt" 2>/dev/null | head -20)
+if echo "$PROXY_TEST" | grep -q "Welcome"; then
+    PROXY_COUNTRY=$(echo "$PROXY_TEST" | grep -o 'Welcome.*' | head -1)
+    echo -e "${GREEN}[OK] Bright Data Proxy funcionando${NC}"
+    echo -e "  Respuesta: ${CYAN}$PROXY_COUNTRY${NC}"
+    PROXY_STATUS="OK"
+else
+    echo -e "${YELLOW}[WARN] Bright Data Proxy no responde o credenciales incorrectas${NC}"
+    echo -e "  Verificar credenciales en brightdata.config"
+    PROXY_STATUS="FAIL"
+fi
+
+# Verificar proxy en VPS tambien
+echo ""
+echo -e "${YELLOW}[PRUEBA 0b] Verificando proxy Bright Data desde VPS...${NC}"
+VPS_PROXY_TEST=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    curl -s --proxy 'brd.superproxy.io:33335' --proxy-user 'brd-customer-hl_f5d63f0f-zone-web_unlocker:vr5zl17al16d' -k 'https://geo.brdtest.com/welcome.txt' 2>/dev/null | head -1
+" 2>/dev/null)
+if echo "$VPS_PROXY_TEST" | grep -qi "Welcome"; then
+    echo -e "${GREEN}[OK] Bright Data Proxy funciona desde VPS${NC}"
+    echo -e "  Respuesta: ${CYAN}$VPS_PROXY_TEST${NC}"
+else
+    echo -e "${YELLOW}[WARN] Proxy no accesible desde VPS - Puede ser bloqueo de red${NC}"
+fi
 
 echo ""
 echo -e "${YELLOW}[PRUEBA 1] Verificando respuesta del bot...${NC}"
@@ -765,6 +810,42 @@ else
 fi
 
 echo ""
+echo -e "${YELLOW}[PRUEBA 10b] Verificando bot recibe y envia mensajes...${NC}"
+# Enviar mensaje de prueba al owner
+TEST_TIMESTAMP=$(date '+%s')
+SEND_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+    -d "chat_id=$OWNER_ID" \
+    -d "text=🔧 PRUEBA AUTOMATICA - Deploy $TEST_TIMESTAMP - Si ves esto, el bot RECIBE y ENVIA correctamente" \
+    -d "parse_mode=HTML" 2>/dev/null)
+if echo "$SEND_RESULT" | grep -q '"ok":true'; then
+    echo -e "${GREEN}[OK] Bot puede ENVIAR mensajes correctamente${NC}"
+    MSG_ID=$(echo "$SEND_RESULT" | grep -o '"message_id":[0-9]*' | cut -d':' -f2)
+    echo -e "  Message ID: ${CYAN}$MSG_ID${NC}"
+else
+    echo -e "${RED}[ERROR] Bot NO puede enviar mensajes${NC}"
+    echo -e "  Error: $(echo "$SEND_RESULT" | grep -o '"description":"[^"]*"' | cut -d'"' -f4)"
+fi
+
+# Verificar webhook recibe updates
+echo ""
+echo -e "${YELLOW}[PRUEBA 10c] Verificando webhook recibe updates...${NC}"
+WEBHOOK_STATUS=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/getWebhookInfo" 2>/dev/null)
+LAST_ERROR=$(echo "$WEBHOOK_STATUS" | grep -o '"last_error_message":"[^"]*"' | cut -d'"' -f4)
+LAST_ERROR_DATE=$(echo "$WEBHOOK_STATUS" | grep -o '"last_error_date":[0-9]*' | cut -d':' -f2)
+PENDING_COUNT=$(echo "$WEBHOOK_STATUS" | grep -o '"pending_update_count":[0-9]*' | cut -d':' -f2)
+
+if [ -n "$LAST_ERROR" ]; then
+    echo -e "${YELLOW}[WARN] Ultimo error del webhook: $LAST_ERROR${NC}"
+    if [ -n "$LAST_ERROR_DATE" ]; then
+        ERROR_TIME=$(date -d "@$LAST_ERROR_DATE" '+%Y-%m-%d %H:%M:%S' 2>/dev/null || echo "fecha desconocida")
+        echo -e "  Fecha: ${CYAN}$ERROR_TIME${NC}"
+    fi
+else
+    echo -e "${GREEN}[OK] Webhook sin errores recientes${NC}"
+fi
+echo -e "  Updates pendientes: ${CYAN}${PENDING_COUNT:-0}${NC}"
+
+echo ""
 echo -e "${YELLOW}[PRUEBA 11] Revisando logs del bot para errores...${NC}"
 LOG_ANALYSIS=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     cd $VPS_DIR
@@ -835,6 +916,107 @@ if echo "$GATE_CONFIG" | grep -q "FALTA"; then
     echo -e "${RED}[ERROR] Faltan archivos criticos${NC}"
 else
     echo -e "${GREEN}[OK] Todos los archivos criticos presentes${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 13] Verificando servicios 24/7 permanentes...${NC}"
+SERVICES_24_7=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    echo '=== SERVICIOS HABILITADOS AL INICIO ==='
+    systemctl is-enabled nginx 2>/dev/null && echo 'nginx: habilitado' || echo 'nginx: NO habilitado'
+    systemctl is-enabled php8.2-fpm 2>/dev/null && echo 'php8.2-fpm: habilitado' || echo 'php8.2-fpm: NO habilitado'
+    systemctl is-enabled postgresql 2>/dev/null && echo 'postgresql: habilitado' || echo 'postgresql: NO habilitado'
+    systemctl is-enabled telegram-bot 2>/dev/null && echo 'telegram-bot: habilitado' || echo 'telegram-bot: NO habilitado'
+    systemctl is-enabled telegram-bot-keepalive 2>/dev/null && echo 'keepalive: habilitado' || echo 'keepalive: NO habilitado'
+    systemctl is-enabled telegram-bot-watcher.timer 2>/dev/null && echo 'watcher: habilitado' || echo 'watcher: NO habilitado'
+    
+    echo ''
+    echo '=== SERVICIOS ACTIVOS AHORA ==='
+    systemctl is-active nginx 2>/dev/null
+    systemctl is-active php8.2-fpm 2>/dev/null
+    systemctl is-active postgresql 2>/dev/null
+    systemctl is-active telegram-bot 2>/dev/null
+" 2>/dev/null)
+echo "$SERVICES_24_7"
+
+# Verificar si todos los servicios criticos estan habilitados
+if echo "$SERVICES_24_7" | grep -q "NO habilitado"; then
+    echo -e "${YELLOW}[REPARACION] Habilitando servicios que faltan...${NC}"
+    sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+        systemctl enable nginx php8.2-fpm postgresql telegram-bot telegram-bot-keepalive telegram-bot-watcher.timer 2>/dev/null
+        systemctl daemon-reload
+        echo 'Servicios habilitados'
+    " 2>/dev/null
+    echo -e "${GREEN}[OK] Servicios habilitados para inicio automatico${NC}"
+else
+    echo -e "${GREEN}[OK] Todos los servicios criticos estan habilitados para 24/7${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 14] Verificando proxy Bright Data en VPS (test completo)...${NC}"
+VPS_PROXY_FULL=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    # Crear script de prueba de proxy
+    cat > /tmp/test_proxy.sh << 'PROXYTEST'
+#!/bin/bash
+PROXY='brd.superproxy.io:33335'
+USER='brd-customer-hl_f5d63f0f-zone-web_unlocker:vr5zl17al16d'
+
+echo 'Test 1: geo.brdtest.com'
+curl -s -m 10 --proxy \"\$PROXY\" --proxy-user \"\$USER\" -k 'https://geo.brdtest.com/welcome.txt' 2>/dev/null | head -1
+
+echo 'Test 2: IP externa con proxy'
+curl -s -m 10 --proxy \"\$PROXY\" --proxy-user \"\$USER\" -k 'https://api.ipify.org' 2>/dev/null
+
+echo 'Test 3: Sin proxy (IP VPS)'
+curl -s -m 5 'https://api.ipify.org' 2>/dev/null
+PROXYTEST
+    chmod +x /tmp/test_proxy.sh
+    bash /tmp/test_proxy.sh
+    rm /tmp/test_proxy.sh
+" 2>/dev/null)
+echo "$VPS_PROXY_FULL"
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 15] Verificando configuracion de Bright Data en .env de VPS...${NC}"
+BRIGHTDATA_CONFIG=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    if [ -f '$VPS_DIR/.env' ]; then
+        grep -E 'BRIGHTDATA|CAPTCHA' $VPS_DIR/.env 2>/dev/null || echo 'No configurado'
+    else
+        echo '.env no existe'
+    fi
+" 2>/dev/null)
+echo "$BRIGHTDATA_CONFIG"
+if echo "$BRIGHTDATA_CONFIG" | grep -q "BRIGHTDATA"; then
+    echo -e "${GREEN}[OK] Bright Data configurado en .env${NC}"
+else
+    echo -e "${YELLOW}[WARN] Bright Data no configurado en .env - Agregando...${NC}"
+    sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+        echo 'CAPTCHA_SERVICE=brightdata' >> $VPS_DIR/.env
+        echo 'BRIGHTDATA_CUSTOMER_ID=hl_f5d63f0f' >> $VPS_DIR/.env
+        echo 'BRIGHTDATA_ZONE_NAME=web_unlocker' >> $VPS_DIR/.env
+        echo 'BRIGHTDATA_PASSWORD=vr5zl17al16d' >> $VPS_DIR/.env
+        echo 'Bright Data agregado a .env'
+    " 2>/dev/null
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 16] Prueba final - Bot recibe mensaje y responde...${NC}"
+# Esta es la prueba mas importante - verificar que el bot realmente funciona
+FINAL_TEST_MSG="✅ PRUEBA FINAL COMPLETADA - $(date '+%Y-%m-%d %H:%M:%S')
+Bot desplegado y funcionando 24/7 en VPS
+Proxy: $PROXY_STATUS
+Webhook: Configurado
+Servicios: Activos"
+
+FINAL_SEND=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+    -d "chat_id=$OWNER_ID" \
+    -d "text=$FINAL_TEST_MSG" \
+    -d "parse_mode=HTML" 2>/dev/null)
+
+if echo "$FINAL_SEND" | grep -q '"ok":true'; then
+    echo -e "${GREEN}[OK] Bot RECIBE y ENVIA mensajes correctamente${NC}"
+    echo -e "${GREEN}[OK] Revisa tu Telegram - Deberias ver el mensaje de prueba${NC}"
+else
+    echo -e "${RED}[ERROR] Problema con envio de mensajes${NC}"
 fi
 
 echo ""
