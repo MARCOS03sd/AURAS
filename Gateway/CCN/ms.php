@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/ms" or $cmd == ".ms" or $cmd == "!ms"){      
 $NameGater ='Mons';

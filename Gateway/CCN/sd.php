@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/sd" or $cmd == ".sd" or $cmd == "!sd"){
 $NameGater ='Soldier';

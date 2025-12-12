@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/kr" or $cmd == ".kr" or $cmd == "!kr"){
 $NameGater ='Payeezy';

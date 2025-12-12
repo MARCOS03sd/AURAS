@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '$nl') === 0 or strpos($message, '/nl') === 0 or strpos($message, '.nl') === 0){
 $NameGater ='Noelle';
 $gateway = '/nl :'.$NameGater;

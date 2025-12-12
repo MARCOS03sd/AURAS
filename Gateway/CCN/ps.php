@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!ps') === 0 or strpos($message, '/ps') === 0 or strpos($message, '.ps') === 0){
     sendaction($chatId, typing);
         $NameGater ='Poseidón';

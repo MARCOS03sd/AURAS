@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "kl")){
     is_duro();
 $NameGater ='Kali';

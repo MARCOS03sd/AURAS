@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/00" or $cmd == ".00" or $cmd == "!00"){  
     $NameGater ='Ares';

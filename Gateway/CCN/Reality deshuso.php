@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/rl" or $cmd == ".rl" or $cmd == "!rl"){
 $NameGater ='Reality';

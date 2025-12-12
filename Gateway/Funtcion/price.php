@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if (strpos($message, "/price")===0 or strpos($message, "!price")===0 or strpos($message, ".price")===0 or strpos($message, "/precios")===0 or strpos($message, "/planes")===0 or strpos($message, ".precios")===0 or strpos($message, "!precios")===0 or strpos($message, "!planes")===0 or strpos($message, ".planes")===0 or strpos($message, "/pay")===0 or strpos($message, "!pay")===0 or strpos($message, ".pay")===0){    
     bot('sendMessage', [
         'chat_id' =>$chatId,

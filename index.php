@@ -66,6 +66,7 @@ use GuzzleHttp\RequestOptions;
 
 
 function Command($text) { 
+        $text = $text ?? '';
         $text = preg_replace('/\s+/', ' ', trim($text));
         preg_match('/^[\W]+([\w]+)\s*([\s\S]*)/iu', $text, $matches); 
         return [ 
@@ -182,7 +183,7 @@ $gId = $update["message"]["from"]["id"] ?? null;
 $userId = $update["message"]["from"]["id"] ?? null; 
 $firstname = $update["message"]["from"]["first_name"] ?? null; 
 $username = $update["message"]["from"]["username"] ?? null; 
-$message = $update["message"]["text"] ?? null; 
+$message = $update["message"]["text"] ?? ''; 
 $new_chat_member = $update["message"]["new_chat_member"] ?? null;
 $newusername = $update["message"]["new_chat_member"]["username"] ?? null;
 $newgId = $update["message"]["new_chat_member"]["id"] ?? null;
@@ -193,7 +194,7 @@ $r_userId = $update["message"]["reply_to_message"]["from"]["id"] ?? null;
 $r_firstname = $update["message"]["reply_to_message"]["from"]["first_name"] ?? null;  
 $r_username = $update["message"]["reply_to_message"]["from"]["username"] ?? null; 
 $r_msg_id = $update["message"]["reply_to_message"]["message_id"] ?? null; 
-$r_msg = $update["message"]["reply_to_message"]["text"] ?? null; 
+$r_msg = $update["message"]["reply_to_message"]["text"] ?? ''; 
 $sender_chat = $update["message"]["sender_chat"]["type"] ?? null; 
 $query = $update["callback_query"] ?? [];
 $CALL_TEXT_DATA = $query["data"] ?? null;
@@ -203,7 +204,7 @@ $queryName = $query["from"]["first_name"] ?? null;
 $CALL_CHAT_MESSAGE_ID = $query["message"]["message_id"] ?? null;
 $CALL_CHAT_ID = $query["message"]["chat"]["id"] ?? null;
 $queryOriginId = $query["message"]["reply_to_message"]["from"]["id"] ?? null;
-$q_msg = $query["message"]["reply_to_message"]["text"] ?? null;
+$q_msg = $query["message"]["reply_to_message"]["text"] ?? '';
 
 
 //------------------------------- BD Class -------------------------------

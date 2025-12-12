@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Cookie\CookieJar;

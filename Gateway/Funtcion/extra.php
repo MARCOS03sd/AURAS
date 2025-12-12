@@ -1,4 +1,5 @@
 <?php 
+$message = $message ?? '';
 if (strpos($message, "/extra")===0 or strpos($message, "!extra")===0 or strpos($message, ".extra")===0){
 deleteprm($userId);
 is_bin_ban_userbot();

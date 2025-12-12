@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 global $Mi_Id;
 $ownerIds = array($Mi_Id);
 

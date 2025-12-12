@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/ly" or $cmd == ".ly" or $cmd == "!ly"){
 $NameGater ='Lytos';

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/gb" or $cmd == ".gb" or $cmd == "!gb"){
 include '/CurlX.php';

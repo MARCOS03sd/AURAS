@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/rx" or $cmd == ".rx" or $cmd == "!rx"){
     sendaction($chatId, typing);

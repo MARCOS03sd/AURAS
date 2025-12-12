@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 
 $cmd = Command($message);
 

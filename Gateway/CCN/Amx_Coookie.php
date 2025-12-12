@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
     $cookie = (substr($message, 4));

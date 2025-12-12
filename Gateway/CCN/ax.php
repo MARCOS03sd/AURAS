@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/ax" or $cmd == ".ax" or $cmd == "!ax"){
 $NameGater ='Alexa';

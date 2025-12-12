@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, "/ffs")===0 or strpos($message, "!ffs")===0 or strpos($message, ".ffs")===0){
 $code = 'us';
 $Code = (Feyk($code));

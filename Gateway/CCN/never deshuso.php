@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/ne" or $cmd == ".ne" or $cmd == "!ne"){
     sendaction($chatId, typing);

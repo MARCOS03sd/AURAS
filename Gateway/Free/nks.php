@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "nks")){
         is_registerv();
 $NameGater ='Auth 2';

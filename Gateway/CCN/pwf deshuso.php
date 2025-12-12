@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!pw') === 0 or strpos($message, '/pw') === 0 or strpos($message, '.pw') === 0){
     sendaction($chatId, typing);
         $NameGater ='Payflow';

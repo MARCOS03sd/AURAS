@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!iz') === 0 or strpos($message, '/iz') === 0 or strpos($message, '.iz') === 0){
     sendaction($chatId, typing);
 $NameGater ='Isola';

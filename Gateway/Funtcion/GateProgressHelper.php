@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 /**
  * Gate Progress Helper
  * Muestra contador con colores cambiantes mientras se procesa

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!ll') === 0 or strpos($message, '/ll') === 0 or strpos($message, '.ll') === 0){
     sendaction($chatId, typing);
 $NameGater ='Layla';

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!ko') === 0 or strpos($message, '/ko') === 0 or strpos($message, '.ko') === 0){
     sendaction($chatId, typing);
 $NameGater ='PP Auth';

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/mx" or $cmd == ".mx" or $cmd == "!mx"){
 $NameGater ='Amazon';

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/kd" or $cmd == ".kd" or $cmd == "!kd"){
  $tiempo_inicial = microtime(true);

@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!at') === 0 or strpos($message, '/at') === 0 or strpos($message, '.at') === 0){
     sendaction($chatId, typing);
 $NameGater ='Auth';

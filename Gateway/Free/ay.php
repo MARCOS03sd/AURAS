@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "an")){
         sendaction($chatId, typing);
 $NameGater ='Anya';

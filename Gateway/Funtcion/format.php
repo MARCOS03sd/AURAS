@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 
 if (!function_exists('getDisplayName')) {
     function getDisplayName($username) {

@@ -1,4 +1,5 @@
 <?php 
+$message = $message ?? '';
 require_once __DIR__ . '/../Funtcion/format.php';
 
 list($cmd) = explode(" ", $message);

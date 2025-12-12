@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/3d" or $cmd == ".3d" or $cmd == "!3d"){
 include '/CurlX.php';

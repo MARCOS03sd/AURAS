@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "au")){
 is_registerv();
 $NameGater ='Nova';

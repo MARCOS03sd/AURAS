@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!dr') === 0 or strpos($message, '/dr') === 0 or strpos($message, '.dr') === 0){
     $tiempo_inicial = microtime(true);
 $NameGater ='Dori';

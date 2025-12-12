@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "zs")){
         is_registerv();
     sendaction($chatId, typing);

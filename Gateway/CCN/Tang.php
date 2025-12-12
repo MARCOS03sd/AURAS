@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!tg') === 0 or strpos($message, '/tg') === 0 or strpos($message, '.tg') === 0){
     sendaction($chatId, typing);
         $NameGater ='Tang';

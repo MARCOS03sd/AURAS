@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(cmd($message, "shp")){
         is_registerv();
 $NameGater ='Shopify';

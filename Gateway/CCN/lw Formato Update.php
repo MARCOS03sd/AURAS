@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '!lw') === 0 or strpos($message, '/lw') === 0 or strpos($message, '.lw') === 0){
     sendaction($chatId, typing);
 $NameGater ='Lwvi';

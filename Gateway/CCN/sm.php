@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 if(strpos($message, '$sm') === 0 or strpos($message, '/sm') === 0 or strpos($message, '.sm') === 0){
 $NameGater ='Samael';
 $gateway = '/sm :'.$NameGater;

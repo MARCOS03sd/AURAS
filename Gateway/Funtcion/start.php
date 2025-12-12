@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 
 $domain = getenv('REPLIT_DEV_DOMAIN');
 if (empty($domain)) {

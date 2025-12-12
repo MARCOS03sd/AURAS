@@ -1,4 +1,5 @@
 <?php
+$message = $message ?? '';
 list($cmd) = explode(" ", $message);
 if($cmd == "/vtc" or $cmd == ".vtc" or $cmd == "!vtc"){
 $NameGater ='Victoria';

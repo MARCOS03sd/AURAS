@@ -1,5 +1,6 @@
 <?php
 
+$message = $message ?? '';
 $DateAndTime = date('m-d-Y h:i:s a', time());  
 if(strpos($message, "/off")===0 or strpos($message, "!off")===0 or strpos($message, ".off")===0){
   
