@@ -293,18 +293,42 @@ $billingAddressId = ($curl::ParseString($req2->body, '"id":', ','));
 $captcha = '';
 $captchaApiKey = getenv('CAPTCHA_API_KEY') ?: '';
 
+if (!function_exists('tryFreeCaptchaSolver')) {
+    function tryFreeCaptchaSolver($sitekey, $url) {
+        $ch = curl_init('https://api.freecaptchabypass.com/solve');
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+            'sitekey' => $sitekey,
+            'url' => $url,
+            'version' => 'v3',
+            'action' => 'submit',
+            'min_score' => 0.9
+        ]));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+        $response = curl_exec($ch);
+        curl_close($ch);
+        $result = json_decode($response, true);
+        return $result['solution'] ?? $result['token'] ?? '';
+    }
+}
+
+$recaptchaSiteKey = '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE';
+$recaptchaUrl = 'https://bartonfamilywines.orderport.net/';
+
 if(!empty($captchaApiKey)) {
     $captchaService = getenv('CAPTCHA_SERVICE') ?: '2captcha';
     
     if($captchaService == '2captcha' || $captchaService == 'anticaptcha') {
-        $apiUrl = ($captchaService == '2captcha') ? 'https://2captcha.com' : 'https://api.anti-captcha.com';
+        $apiUrl = ($captchaService == '2captcha') ? 'https://api.2captcha.com' : 'https://api.anti-captcha.com';
         
         $taskData = [
             'clientKey' => $captchaApiKey,
             'task' => [
                 'type' => 'RecaptchaV3TaskProxyless',
-                'websiteURL' => 'https://bartonfamilywines.orderport.net/',
-                'websiteKey' => '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE',
+                'websiteURL' => $recaptchaUrl,
+                'websiteKey' => $recaptchaSiteKey,
                 'minScore' => 0.9
             ]
         ];
@@ -321,7 +345,7 @@ if(!empty($captchaApiKey)) {
         $result = json_decode($response, true);
         if(isset($result['taskId'])) {
             $taskId = $result['taskId'];
-            for($i = 0; $i < 60; $i++) {
+            for($i = 0; $i < 20; $i++) {
                 sleep(3);
                 $ch = curl_init($apiUrl . '/getTaskResult');
                 curl_setopt($ch, CURLOPT_POST, 1);
@@ -341,24 +365,13 @@ if(!empty($captchaApiKey)) {
                 }
             }
         }
+        
+        if(empty($captcha)) {
+            $captcha = tryFreeCaptchaSolver($recaptchaSiteKey, $recaptchaUrl);
+        }
     }
 } else {
-    $ch = curl_init('https://api.freecaptchabypass.com/solve');
-    curl_setopt($ch, CURLOPT_POST, 1);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-        'sitekey' => '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE',
-        'url' => 'https://bartonfamilywines.orderport.net/',
-        'version' => 'v3',
-        'action' => 'submit',
-        'min_score' => 0.9
-    ]));
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 60);
-    $response = curl_exec($ch);
-    curl_close($ch);
-    $result = json_decode($response, true);
-    $captcha = $result['solution'] ?? $result['token'] ?? '';
+    $captcha = tryFreeCaptchaSolver($recaptchaSiteKey, $recaptchaUrl);
 }
 
 if(empty($captcha)) {
