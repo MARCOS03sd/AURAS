@@ -82,6 +82,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » $NameGater
 CARD » <code>$cc|$mes|$ano|$cvv</code>
+Time: <code>Processing...</code> | Gate: <code>$NameGater</code>
 Checked by: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 

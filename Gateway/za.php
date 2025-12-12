@@ -87,6 +87,7 @@ $messageidtoedit1 = $telegram->sendMessage( [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » $NameGater
 CARD » <code>$cc|$mes|$ano|$cvv</code>
+Time: <code>Processing...</code> | Gate: <code>$NameGater</code>
 CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 

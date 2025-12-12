@@ -93,6 +93,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>Processing...</code> | Gate: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
 ]);
@@ -104,7 +105,7 @@ antispFree($userId); //Free User
 
 # ------------ Ramdom User ------------ #
 $retry = 0;
-	
+        
 
 start:
 

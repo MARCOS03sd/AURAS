@@ -116,6 +116,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [ 🝂 WAIT A FEW SECONDS 🟥 ]
 Gateway » Braintree 3D
 CARD » <code>$cc|$mes|$ano|$cvv</code>
+Time: <code>Processing...</code> | Gate: <code>B3D</code>
 CHECKED BY: <a href='tg://user?id=$userId'>$displayUsername</a> [<code>$Rank</code>]</b>"
 ]);
 $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',');

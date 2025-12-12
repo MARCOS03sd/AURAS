@@ -103,6 +103,7 @@ $messageidtoedit1 = bot('sendMessage', [
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>Processing...</code> | Gate: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
 ]);
@@ -233,19 +234,19 @@ $retries = 0; // contador de intentos
 
 while ($retries < $maxRetries) {
     try { 
-		$headers = [
-		    'Accept: text/html, */*; q=0.01',
-		    'Accept-Language: es-ES,es;q=0.9',
-		    'Connection: keep-alive',
-		    'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-		];
-		$headers_post = [
-		    'Accept: text/html, */*; q=0.01',
-		    'Accept-Language: es-ES,es;q=0.9',
-		    'Connection: keep-alive',
-		    'Content-Type: application/x-www-form-urlencoded; charset=UTF-8',
-		    'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-		];
+                $headers = [
+                    'Accept: text/html, */*; q=0.01',
+                    'Accept-Language: es-ES,es;q=0.9',
+                    'Connection: keep-alive',
+                    'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+                ];
+                $headers_post = [
+                    'Accept: text/html, */*; q=0.01',
+                    'Accept-Language: es-ES,es;q=0.9',
+                    'Connection: keep-alive',
+                    'Content-Type: application/x-www-form-urlencoded; charset=UTF-8',
+                    'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+                ];
         
         $cookie = uniqid();
         $server = ["METHOD" => "CUSTOM", "SERVER" => $socks5, "AUTH" => $rotate];
@@ -313,8 +314,8 @@ while ($retries < $maxRetries) {
             throw new Exception("Connection error on request #6 " . $retries . ". Please try again.");
         }
         $response = ($curl::ParseString($req2->body, '<div class="space-top"></div>
-					<ul>
-				<li>','</li>'));
+                                        <ul>
+                                <li>','</li>'));
 
 
         if (str_contains($response, 'Thank you')) {
