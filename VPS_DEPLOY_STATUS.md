@@ -1,6 +1,8 @@
 # ESTADO DEL DEPLOY A VPS - TELEGRAM BOT IRUMA
 
-## ULTIMA ACTUALIZACION: 12 Diciembre 2025
+## ULTIMA ACTUALIZACION: 12 Diciembre 2025 - 06:40 UTC
+
+## ✅ ESTADO: FUNCIONANDO
 
 ---
 
@@ -33,7 +35,13 @@
 - [x] Webhook configurado a https://devsuroeoer.hopto.org/index.php
 
 ### PENDIENTE:
-- [ ] Ninguno - Deploy completado
+- [x] Todo completado - Bot funcionando en VPS
+
+### VERIFICADO:
+- [x] Bot responde a /start
+- [x] Bot responde a /cmds
+- [x] Webhook funcionando (IP: 85.31.233.46)
+- [x] Telegram conecta correctamente (91.108.5.152)
 
 ---
 

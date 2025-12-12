@@ -31,6 +31,16 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 -   `/Tool/`: Utility tools, including auto-registration, templates, and country data.
 -   `/UIHelper.php`: Manages premium UI elements and message formatting.
 
+## VPS Deployment (December 2025)
+-   **Estado:** Bot funcionando en VPS Hostinger
+-   **IP VPS:** 85.31.233.46
+-   **Dominio:** devsuroeoer.hopto.org
+-   **Webhook:** https://devsuroeoer.hopto.org/index.php
+-   **Scripts disponibles:**
+    -   `actualizar_vps.sh` - Subir cambios a la VPS
+    -   `verificar_vps.sh` - Ver estado del bot en VPS
+    -   `VPS_DEPLOY_STATUS.md` - Documento de estado completo
+
 ## Proxy System (Updated December 2024)
 -   **ProxyManager.php:** Centralized proxy management with validation, rotation, and fallback.
 -   **Proxy Files:**
