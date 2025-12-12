@@ -1,6 +1,10 @@
 #!/bin/bash
 
+SAVED_VPS_SSH_PASSWORD="$VPS_SSH_PASSWORD"
+
 source ./deploy.config
+
+VPS_SSH_PASSWORD="${SAVED_VPS_SSH_PASSWORD:-$VPS_SSH_PASSWORD}"
 
 VPS_DIR="/var/www/telegram-bot"
 DB_PASSWORD="${DB_PASSWORD:-$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)}"
@@ -19,6 +23,7 @@ echo "=============================================="
 
 if [ -z "$VPS_SSH_PASSWORD" ]; then
     echo -e "${RED}Error: VPS_SSH_PASSWORD no configurado en Secrets${NC}"
+    echo "Por favor, agrega VPS_SSH_PASSWORD en la seccion de Secrets de Replit"
     exit 1
 fi
 
