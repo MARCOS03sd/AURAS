@@ -1,4 +1,4 @@
-OK <?php
+<?php
 list($cmd) = explode(" ", $message);
 if($cmd == "/tlv" or $cmd == ".tlv" or $cmd == "!tlv"){
 
@@ -107,12 +107,13 @@ antispFree($userId);
 $rotate = rotate();
 $socks5 = socks5();
 
-$maxRetries = 3;
+$maxRetries = 5;
 $retries = 0;
 $success = false;
 $message = '';
 $message1 = '';
 $result = '';
+$lastError = '';
 
 while ($retries < $maxRetries && !$success) {
     $socks5 = socks5();
@@ -145,18 +146,30 @@ while ($retries < $maxRetries && !$success) {
     $cookies = tempnam(sys_get_temp_dir(), 'cookie');
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
+    $socks5_trimmed = trim($socks5 ?? '');
+    $rotate_trimmed = trim($rotate ?? '');
+    
+    if (!empty($socks5_trimmed)) {
+        curl_setopt($ch, CURLOPT_PROXY, $socks5_trimmed);
+        $proxyParts = explode(':', $socks5_trimmed);
+        $proxyPort = isset($proxyParts[1]) ? (int)$proxyParts[1] : 0;
+        if (in_array($proxyPort, [1080, 1081, 9050, 9150])) {
+            curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5);
+        } else {
+            curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);
+        }
+        if (!empty($rotate_trimmed)) {
+            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate_trimmed);
         }
     }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/csrf');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HEADER, 1);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 45);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 20);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         'authority: www.munstertint.ie',
@@ -165,19 +178,21 @@ while ($retries < $maxRetries && !$success) {
         'cache-control: no-cache',
         'origin: https://www.munstertint.ie',
         'referer: https://www.munstertint.ie/product/headlight-restoration',
-        'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
+        'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'x-requested-with: XMLHttpRequest',
     ]);
     curl_setopt($ch, CURLOPT_COOKIEFILE, $cookies);
     curl_setopt($ch, CURLOPT_COOKIEJAR, $cookies);
     $result = curl_exec($ch);
     $curlError = curl_error($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
 
-    if (empty($result) || $curlError) {
+    if (empty($result) || $curlError || $httpCode == 0) {
+        $lastError = $curlError ?: "HTTP $httpCode";
         $retries++;
         if (file_exists($cookies)) unlink($cookies);
-        usleep(500000);
+        usleep(800000);
         continue;
     }
 
@@ -393,7 +408,7 @@ $tiempo = substr($tiempo, 0, 4);
 
 if (!$success && empty($message) && empty($message1)) {
     $message = 'Connection Error';
-    $message1 = 'All retries failed';
+    $message1 = !empty($lastError) ? "Retry limit ($maxRetries): $lastError" : 'All retries failed - Check proxies';
 }
 
 if (empty($message)) $message = 'No response';
