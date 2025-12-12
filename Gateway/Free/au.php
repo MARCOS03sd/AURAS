@@ -122,7 +122,7 @@ bot('editMessageText',[
     'message_id'=>$messageidtoedit,
     'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟨</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... 🟧</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -265,7 +265,7 @@ bot('editMessageText',[
     'message_id'=>$messageidtoedit,
     'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... 🟦</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -283,70 +283,70 @@ antisppre($gId);
 
 
 if ((strpos($result2, "Your card's security code is incorrect")) || (strpos($result2, "incorrect_cvc")) || (strpos($result2, "The card's security code is incorrect."))){
-$status = "Approved! CNN 🟩";
-$response = "Your card's security code is incorrect. 🟩";
+$status = "Approved! 🟩";
+$response = "Your card's security code is incorrect.";
 }elseif ((strpos($result2, 'The card has reached the credit limit')) || (strpos($result2, 'Your card has insufficient funds.'))){ 
-$status = "Approved!🟩 ";
-$response = "Your card has insufficient funds.🟩";
+$status = "Approved! 🟩";
+$response = "Your card has insufficient funds.";
 }
 elseif(strpos($result2, 'fjkd')){ 
-    $status = "Approved!🟩";
-    $response = "Your account is almost ready!🟩";
+    $status = "Approved! 🟩";
+    $response = "Your account is almost ready!";
 }elseif (strpos($result, 'The authorization request was approved by the issuing bank but declined by CyberSource because it did not pass the AVS check')){ 
-$status = "Live Avs🟩";
-$response = 'The authorization request was approved by the issuing bank but declined by CyberSource because it did not pass the AVS check🟩';
+$status = "Approved! 🟩";
+$response = 'AVS Mismatch - Card Valid';
 }elseif (strpos($result2, "card_error_authentication_required") ||(strpos($result2,'three_d_secure_redirect'))){ 
-$status = "[ DECLINED 🔴 ]";
-$response = "3D Card.❌";
+$status = "[ DECLINED ] ❌";
+$response = "3D Card.";
 }elseif (strpos($result2, "Insufficient funds in the account")){ 
-$status = "Approved!🟩";
+$status = "Approved! 🟩";
 $response = "Insufficient funds in the account";
 }elseif (strpos($result2, "do_not_honor")){ 
-$status = "[ DECLINED 🔴 ]";
+$status = "[ DECLINED ] ❌";
 $response = "do_not_honor";
 }elseif (strpos($result2, 'success')){ 
-$status = "Approved!🟩";
-$response = "Approved!🟩";
+$status = "Approved! 🟩";
+$response = "Approved!";
 }elseif (strpos($result2, "invalid_account")){ 
-$status = "[ DECLINED 🔴 ]";
+$status = "[ DECLINED ] ❌";
 $response = "invalid_account";
 
 }elseif ((strpos($result2, "Your card does not support this type of purchase.")) || (strpos($result2, "transaction_not_allowed"))){
-    $status = "<b>DECLINED ❌</b>";
-    $response = "Your card does not support this type of purchase🟥";
+    $status = "[ DECLINED ] ❌";
+    $response = "Your card does not support this type of purchase";
 }elseif ((strpos($result2, "pickup_card")) || (strpos($result2, "lost_card")) || (strpos($result2, "stolen_card"))){
-    $status = "<b>CARD DECLINED ❌</b>";
-    $response = "<b>LOST CARD</b>";
+    $status = "[ DECLINED ] ❌";
+    $response = "LOST CARD";
   }
   elseif ((strpos($result2, "fraudulent")) || (strpos($result2, "lost_card")) || (strpos($result2, "fraudulent card"))){
-    $status = "<b>[ DECLINED 🔴 ]</b>";
-    $response = "<b>FRAUDULENT CARD</b>";
+    $status = "[ DECLINED ] ❌";
+    $response = "FRAUDULENT CARD";
   }elseif ((strpos($result2, 'Your card has expired.')) || (strpos($result1, 'expired_card'))){
-    $status = "<b>CARD EXPIRED ❌</b>";
-    $response = "<b>EXPIRED CARD</b>";
+    $status = "[ DECLINED ] ❌";
+    $response = "EXPIRED CARD";
   }
   elseif ((strpos($result2, 'The card number is incorrect.')) || (strpos($result2, 'Your card number is incorrect.')) || (strpos($result2, 'Call to a member function')) || (strpos($result2, 'incorrect_number'))){
-    $status = "<b>INVALID CARD ❌</b>";
-    $response = "<b>INCORRECT NUMBER</b>";
+    $status = "[ DECLINED ] ❌";
+    $response = "INCORRECT NUMBER";
   }
   elseif ((strpos($result2, 'Sorry, there was an error completing your purchase -- please try again.')) || (strpos($result2, 'Your card number is incorrect.')) || (strpos($result2, 'Call to a member function')) || (strpos($result2, 'incorrect_number'))){
-    $status = "<b>[ DECLINED 🔴 ]</b>";
-    $response = "<b>try again</b>";
+    $status = "[ DECLINED ] ❌";
+    $response = "try again";
   }
   elseif ((strpos($result2, 'The card number is incorrect.')) || (strpos($result2, 'incorrect-number')) || (strpos($result2, 'incorrect_number'))){
-$status = "<b>[ DECLINED 🔴 ]</b>";
-$response = "<b>INCORRECT NUMBER</b>";
+$status = "[ DECLINED ] ❌";
+$response = "INCORRECT NUMBER";
 }elseif (strpos($result2, "generic_decline")){
-$status = "<b>[ DECLINED 🔴 ]</b>";
-$response = "<b>GENERIC DECLINE</b>";
+$status = "[ DECLINED ] ❌";
+$response = "GENERIC DECLINE";
 }elseif (strpos($result2, "card_declined")){
-$status = "[ DECLINED 🔴 ]";
+$status = "[ DECLINED ] ❌";
 $response = "Card Declined";
 }elseif (strpos($result2, "processing_error")){
-$status = "[ DECLINED 🔴 ]";
+$status = "[ DECLINED ] ❌";
 $response = "Processing Error";
 }else{
-$status = "[ DECLINED 🔴 ]";
+$status = "[ DECLINED ] ❌";
 $response = !empty($message) && $message != "null" ? $message : "Unknown Error";
    }
    bot('editMessageText',[

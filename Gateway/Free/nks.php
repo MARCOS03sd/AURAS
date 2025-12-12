@@ -333,7 +333,7 @@ $tiempo = $tiempo_final - $tiempo_inicial;
 $timet = substr($tiempo, 0, 4);
 edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $- Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... 🟦</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -345,34 +345,34 @@ edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[<a href='https://
 ━━━━━━━━━━━━━━━━</b>"));
 
 if(substr_count($responseBody, 'CVV2 VALUE MISMATCH') || substr_count($responseBody, 'CVV2_VALUE_MISMATCH') || substr_count($responseBody, 'incorrect_cvc')){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "CVV Mismatch - Card Valid";
 }elseif(substr_count($responseBody, 'Gateway Rejected: cvv') || substr_count($responseBody, 'cvv_check')){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "CVV Check Failed - Card Valid";
 }elseif(substr_count($responseBody, 'Insufficient Funds') || substr_count($responseBody, 'insufficient_funds')){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "Insufficient Funds - Card Valid";
 }elseif(substr_count($responseBody, 'Gateway Rejected: avs') || substr_count($responseBody, 'avs_check') || substr_count($responseBody, 'incorrect_zip')){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "AVS Mismatch - Card Valid";
 }elseif(substr_count($responseBody, 'Success') || substr_count($responseBody, '"success":true')){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "APPROVED";
 }elseif(substr_count($responseBody, 'card_declined') || substr_count($responseBody, 'do_not_honor')){
-$status = "DECLINED ❌";
+$status = "[ DECLINED ] ❌";
 $response = "Card Declined";
 }elseif(substr_count($responseBody, 'expired_card')){
-$status = "DECLINED ❌";
+$status = "[ DECLINED ] ❌";
 $response = "Expired Card";
 }elseif(substr_count($responseBody, 'incorrect_number')){
-$status = "DECLINED ❌";
+$status = "[ DECLINED ] ❌";
 $response = "Incorrect Number";
 }elseif(substr_count($responseBody, 'generic_decline')){
-$status = "DECLINED ❌";
+$status = "[ DECLINED ] ❌";
 $response = "Generic Decline";
 }else{
-$status = "DECLINED ❌";
+$status = "[ DECLINED ] ❌";
 $response = !empty($mgs) && $mgs != "null" ? $mgs : "Unknown Error";
 }
 

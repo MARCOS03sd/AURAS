@@ -349,7 +349,7 @@ bot('editMessageText',[
     'message_id'=>$messageidtoedit,
     'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... 🟦</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -366,52 +366,52 @@ antisppre($gId);
 $bodyContent = $req2->body ?? '';
 
 if(substr_count($bodyContent, 'The security code you entered does not match. Please update the CVV and try again.')){
-$status = "APPROVED ✅ ";
+$status = "Approved! 🟩";
 $response = "CVV Mismatch - Card Valid";
 }elseif(substr_count($bodyContent, 'Your billing address does not match the address on your account. Please update your address or contact your bank.')){
-$status = "APPROVED #avs✅ ";
+$status = "Approved! 🟩";
 $response = "AVS Mismatch - Card Valid";
 }elseif(substr_count($bodyContent, 'Thank you for signing') || substr_count($bodyContent, 'Just choose your download to get started')){
-$status = "APPROVED ✅ ";
+$status = "Approved! 🟩";
 $response = "APPROVED";
 }elseif(substr_count($bodyContent, 'insufficient_funds') || substr_count($bodyContent, 'Insufficient funds')){
-$status = "APPROVED ✅ ";
+$status = "Approved! 🟩";
 $response = "Insufficient Funds - Card Valid";
 }elseif(substr_count($bodyContent, 'do_not_honor') || substr_count($bodyContent, 'Do not honor')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Do Not Honor";
 }elseif(substr_count($bodyContent, 'card_declined') || substr_count($bodyContent, 'Card declined')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Card Declined";
 }elseif(substr_count($bodyContent, 'expired_card') || substr_count($bodyContent, 'card has expired') || substr_count($bodyContent, 'Card Expired')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Expired Card";
 }elseif(substr_count($bodyContent, 'incorrect_number') || substr_count($bodyContent, 'card number is incorrect')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Incorrect Number";
 }elseif(substr_count($bodyContent, 'invalid_cvc') || substr_count($bodyContent, 'security code is invalid')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Invalid CVC";
 }elseif(substr_count($bodyContent, 'fraudulent') || substr_count($bodyContent, 'suspected fraud')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Fraudulent Card";
 }elseif(substr_count($bodyContent, 'lost_card') || substr_count($bodyContent, 'stolen_card')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Lost/Stolen Card";
 }elseif(substr_count($bodyContent, 'pickup_card')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Pickup Card";
 }elseif(substr_count($bodyContent, 'processing_error') || substr_count($bodyContent, 'Processing error')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Processing Error";
 }elseif(substr_count($bodyContent, 'generic_decline')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Generic Decline";
 }elseif(substr_count($bodyContent, 'transaction_not_allowed')){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Transaction Not Allowed";
 }else{
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $finalMsg = !empty($mgs) && $mgs != "null" ? $mgs : 
            (!empty($mgs2) && $mgs2 != "null" ? $mgs2 : 
            (!empty($mgs3) && $mgs3 != "null" ? $mgs3 : 

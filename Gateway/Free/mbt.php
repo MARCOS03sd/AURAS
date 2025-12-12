@@ -282,7 +282,7 @@ bot('editMessageText',[
     'message_id'=>$messageidtoedit,
     'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>ALMOST FINISHED 🟩</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... 🟦</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -296,31 +296,31 @@ bot('editMessageText',[
 'reply_to_message_id'=> $message_id]);
 
 if($message == 'success":true' || strpos($result2, 'success":true') !== false){ 
-$status = "Approved ✅";
+$status = "Approved! 🟩";
 $response = "Approved!";
 }elseif($message == "Your card's security code is incorrect." || strpos($result2, 'incorrect_cvc') !== false){
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "CVV Mismatch - Card Valid";
 }elseif (strpos($result2, "Insufficient funds") !== false || strpos($result2, 'insufficient_funds') !== false){ 
-$status = "APPROVED ✅";
+$status = "Approved! 🟩";
 $response = "Insufficient Funds - Card Valid";
 }elseif (strpos($result2, "3D secure failed") !== false || strpos($result2, 'authentication_required') !== false){ 
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "3D Secure Required";
 }elseif (strpos($result2, 'do_not_honor') !== false){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Do Not Honor";
 }elseif (strpos($result2, 'card_declined') !== false){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Card Declined";
 }elseif (strpos($result2, 'expired_card') !== false){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Expired Card";
 }elseif (strpos($result2, 'generic_decline') !== false){
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = "Generic Decline";
 }else{
-$status = "DECLINED 🔴";
+$status = "[ DECLINED ] ❌";
 $response = !empty($message) && $message != "null" ? $message : "Unknown Error";
 }
 bot('editMessageText',[

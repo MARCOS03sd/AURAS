@@ -110,6 +110,23 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
     -   Agregado `fastcgi_finish_request()` para liberar la conexión con Telegram inmediatamente
     -   Esto permite que el bot procese múltiples peticiones de diferentes usuarios simultáneamente
 
+### Gates Updated with Color Emojis (December 2025)
+Los siguientes gates fueron actualizados para usar emojis de color estandarizados:
+-   **Patrón de colores:**
+    -   🟥 = Estado inicial "WAIT A FEW SECONDS"
+    -   🟧🟪🟦 = Estados de procesamiento
+    -   🟩 = Approved
+    -   ❌ = Declined
+-   **Gates actualizados:**
+    -   `Gateway/Free/lazuu.php` (.ZS) - Ya tenía emojis, verificado
+    -   `Gateway/Free/nks.php` - Actualizado status y emojis
+    -   `Gateway/Free/chk.php` - Actualizado PROCESSING 🟦 y status finales
+    -   `Gateway/Free/mbt.php` - Actualizado PROCESSING 🟦 y status finales
+    -   `Gateway/Free/sfp.php` - Actualizado PROCESSING 🟦 y status finales
+    -   `Gateway/Free/au.php` - Actualizado PROCESSING 🟧🟦
+    -   `Gateway/Free/at.php` - Actualizado PROCESSING 🟦
+    -   `Gateway/CCN/tlv.php` - Emojis rotativos completos con retry
+
 ## External Dependencies
 -   **Telegram Bot API:** Primary interaction platform.
 -   **PostgreSQL:** Replit's integrated database for all persistent data storage.
