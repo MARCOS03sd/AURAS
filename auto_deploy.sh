@@ -1,10 +1,10 @@
 #!/bin/bash
 
-SAVED_VPS_SSH_PASSWORD="$VPS_SSH_PASSWORD"
+SAVED_VPS_SSH_PASSWORD="${VPS_SSH_PASSWORD:-$VPS_PASSWORD}"
 
 source ./deploy.config
 
-VPS_SSH_PASSWORD="${SAVED_VPS_SSH_PASSWORD:-$VPS_SSH_PASSWORD}"
+VPS_SSH_PASSWORD="${SAVED_VPS_SSH_PASSWORD:-${VPS_PASSWORD:-$VPS_SSH_PASSWORD}}"
 
 VPS_DIR="/var/www/telegram-bot"
 DB_PASSWORD="${DB_PASSWORD:-$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)}"
