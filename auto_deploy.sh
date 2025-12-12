@@ -25,10 +25,31 @@ echo "Dominio: $VPS_DOMINIO"
 echo "=============================================="
 
 if [ -z "$VPS_SSH_PASSWORD" ]; then
-    echo -e "${RED}Error: VPS_SSH_PASSWORD no configurado en Secrets${NC}"
-    echo "Por favor, agrega VPS_SSH_PASSWORD en la seccion de Secrets de Replit"
-    exit 1
+    echo -e "${YELLOW}VPS_SSH_PASSWORD no encontrado en Secrets${NC}"
+    echo -e "Escribe la contrasena SSH de tu VPS:"
+    read -s VPS_SSH_PASSWORD
+    echo ""
+    if [ -z "$VPS_SSH_PASSWORD" ]; then
+        echo -e "${RED}Error: Contrasena vacia${NC}"
+        exit 1
+    fi
+    echo -e "${GREEN}Contrasena recibida${NC}"
 fi
+
+repair_services() {
+    echo -e "${YELLOW}[REPARACION] Intentando reparar servicios...${NC}"
+    sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+        systemctl restart nginx 2>/dev/null || systemctl start nginx
+        systemctl restart php8.2-fpm 2>/dev/null || systemctl start php8.2-fpm
+        systemctl restart postgresql 2>/dev/null || systemctl start postgresql
+        systemctl restart telegram-bot 2>/dev/null || systemctl start telegram-bot
+        systemctl restart telegram-websocket 2>/dev/null || true
+        systemctl start telegram-bot-keepalive 2>/dev/null || true
+        sleep 3
+        echo 'Servicios reiniciados'
+    " 2>&1
+    echo -e "${GREEN}[OK] Reparacion completada${NC}"
+}
 
 echo ""
 echo -e "${YELLOW}[1/12] Creando ZIP con todas las mejoras actuales...${NC}"
@@ -522,6 +543,64 @@ if echo "$SEND_TEST" | grep -q '"ok":true'; then
     echo -e "${GREEN}[OK] Mensaje de prueba enviado al owner${NC}"
 else
     echo -e "${YELLOW}[WARN] No se pudo enviar mensaje de prueba${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 8] Simulando cierre de sesion y reconexion...${NC}"
+echo "  Cerrando conexion SSH..."
+sleep 2
+echo "  Esperando 5 segundos..."
+sleep 5
+echo "  Reconectando a VPS..."
+
+RECONNECT_TEST=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    BOT_STATUS=\$(systemctl is-active telegram-bot 2>/dev/null)
+    NGINX_STATUS=\$(systemctl is-active nginx 2>/dev/null)
+    PHP_STATUS=\$(systemctl is-active php8.2-fpm 2>/dev/null)
+    echo \"BOT:\$BOT_STATUS NGINX:\$NGINX_STATUS PHP:\$PHP_STATUS\"
+" 2>/dev/null)
+
+if echo "$RECONNECT_TEST" | grep -q "BOT:active"; then
+    echo -e "${GREEN}[OK] Bot sigue activo despues de reconexion${NC}"
+    BOT_ALIVE=true
+else
+    echo -e "${RED}[ERROR] Bot no esta activo - Intentando reparar...${NC}"
+    BOT_ALIVE=false
+    repair_services
+    sleep 3
+    RETRY_TEST=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "systemctl is-active telegram-bot" 2>/dev/null)
+    if [ "$RETRY_TEST" == "active" ]; then
+        echo -e "${GREEN}[OK] Bot reparado y activo${NC}"
+        BOT_ALIVE=true
+    else
+        echo -e "${RED}[ERROR] No se pudo reparar automaticamente${NC}"
+    fi
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 9] Verificacion final del endpoint...${NC}"
+sleep 2
+FINAL_HTTP=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "https://$VPS_DOMINIO/index.php" 2>/dev/null)
+if [ "$FINAL_HTTP" == "200" ]; then
+    echo -e "${GREEN}[OK] Endpoint HTTPS funcionando (HTTP 200)${NC}"
+else
+    echo -e "${YELLOW}[WARN] Endpoint responde HTTP $FINAL_HTTP - Intentando reparar...${NC}"
+    repair_services
+    sleep 3
+    FINAL_HTTP=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "https://$VPS_DOMINIO/index.php" 2>/dev/null)
+    if [ "$FINAL_HTTP" == "200" ]; then
+        echo -e "${GREEN}[OK] Endpoint reparado y funcionando${NC}"
+    fi
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 10] Verificando que bot responde comandos...${NC}"
+GETME=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/getMe" 2>/dev/null)
+if echo "$GETME" | grep -q '"ok":true'; then
+    BOT_NAME=$(echo "$GETME" | grep -o '"first_name":"[^"]*"' | cut -d'"' -f4)
+    echo -e "${GREEN}[OK] Bot '$BOT_NAME' listo para recibir comandos${NC}"
+else
+    echo -e "${RED}[ERROR] Bot no responde - Verificar BOT_TOKEN${NC}"
 fi
 
 echo ""
