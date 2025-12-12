@@ -2843,7 +2843,12 @@ $freecommands = urlencode("<b>
 ║  Selecciona una categoría
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 
 #ENd #
@@ -2938,7 +2943,12 @@ $freecommands = urlencode("<b>
 ║  👋 Usa los botones para navegar
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
         }
 #Tool
 if ($cdata2 == "tool"){
@@ -2985,7 +2995,12 @@ $freecommands = urlencode("<b>
 ║  📄 Página 1/2
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
 
 }
 if ($cdata2 == "tool2"){
@@ -3028,7 +3043,12 @@ $freecommands = urlencode("<b>
 ║  📄 Página 2/2
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
 
 }
 
@@ -3064,7 +3084,12 @@ $freecommands = urlencode("<b>
 ║  🇪🇸 🇺🇸 🇷🇺 🇧🇷
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
 }
 
 if ($cdata2 == "myprofile"){ 
@@ -3141,7 +3166,12 @@ $freecommands = urlencode("<b>
 $premiumExpires
 ╚══════════════════════════════╝</b>");
 $free = json_encode($keyboard);
-        file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        $hasPhoto = isset($query["message"]["photo"]) || isset($query["message"]["caption"]);
+        if ($hasPhoto) {
+            file_get_contents("$website/editMessageCaption?chat_id=$cchatid2&caption=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        } else {
+            file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+        }
 }
 
 if ($cdata2 == "es"){ 
