@@ -189,11 +189,14 @@ $regioncode = $stateAb["$state"];
 $password = substr(str_shuffle('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 14);
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$capsolverKey = getenv('CAPSOLVER_API_KEY') ?: 'CAP-5361C0C774F336BECC410D69E869566E';
+$solver = new \Capsolver\CapsolverClient($capsolverKey);
 $curl = new CurlX;
 $cookie = uniqid();
 
-$server = ["METHOD" => "CUSTOM", "SERVER" => 'all.dc.smartproxy.com:10000', "AUTH" => 'Testingthis123:Testingpassword12+'];
+$proxyServer = $socks5 ?: getenv('PROXY_SERVER') ?: 'all.dc.smartproxy.com:10000';
+$proxyAuth = $rotate ?: getenv('PROXY_AUTH') ?: '';
+$server = ["METHOD" => "CUSTOM", "SERVER" => $proxyServer, "AUTH" => $proxyAuth];
 
 $req2 = $curl::Get('https://bartonfamilywines.orderport.net/product-details/0029/Wine-Bottle-Candle', $headers = ['Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
 'Accept-Language: es-ES,es;q=0.9',
