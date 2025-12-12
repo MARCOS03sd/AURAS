@@ -1,9 +1,11 @@
 {
-    "last_deploy": "2025-12-12T07:32:39+00:00",
-    "current_step": "2",
-    "status": "running",
-    "message": "Subiendo ZIP a VPS",
+    "last_deploy": "2025-12-12 07:39:37",
     "vps_ip": "85.31.233.46",
-    "vps_domain": "devsuroeoer.hopto.org",
-    "owner_id": "5466915332"
+    "domain": "devsuroeoer.hopto.org",
+    "status": "success",
+    "files_count": 614,
+    "gates_ccn": 36,
+    "gates_free": 9,
+    "http_status": 200,
+    "services": "active active active "
 }
