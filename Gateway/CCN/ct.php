@@ -168,7 +168,7 @@ $zip = trim(strip_tags($n9va->getStrnv($get,'<td>Zip Code/Postal code','</tr>'))
 
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 
 $curl = ShopifyIa('https://www.totaldiabetessupply.com/pages/privacy-policy%5C',"$cc|$mes|$ano|$cvv", $solver);

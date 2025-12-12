@@ -165,7 +165,7 @@ $cart_token = substr(str_shuffle('abcdefghijklmnopqrstuvwxyz0123456789'), 0, 24)
 
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 $curl = new CurlX;
 $cookie = uniqid();

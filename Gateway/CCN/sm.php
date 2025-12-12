@@ -138,7 +138,7 @@ bot('editMessageText',[
 
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 $curl = ShopifyIa('https://www.graceeleyae.com/',"$cc|$mes|$ano|$cvv", $solver);
 $resp = GetStr($curl, '<p class="notice__text">', '</p>');

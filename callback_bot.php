@@ -1,6 +1,7 @@
 <?php
 
 error_reporting(E_ALL);
+require __DIR__ . "/config.php";
 require __DIR__ . "/CurlX.php";
 require __DIR__ . "/V2SOLVER/vendor/autoload.php";
 
@@ -24,7 +25,7 @@ $cvv = $separa[3];
 $curl = new CurlX;
 $cookie = uniqid();
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 
 if ($mes < 10) {

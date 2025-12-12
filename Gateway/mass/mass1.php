@@ -279,7 +279,7 @@ function mass1mc($lista) {
     $retries = 0;
     $curl = new CurlX;
     $cookie = uniqid();
-    $solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+    $solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 
     $separa = explode("|", trim($lista));

@@ -127,7 +127,7 @@ if ($mes < 10) {
 
 
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 $json = file_get_contents("https://randomuser.me/api/?nat=us");
 $data = json_decode($json, true);

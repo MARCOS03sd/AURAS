@@ -803,7 +803,7 @@ $s = GetStr($cursl, "s: '", "'");
 
 
 $data = [
-    'clientKey' => 'CAP-5361C0C774F336BECC410D69E869566E',
+    'clientKey' => CAPSOLVER_API_KEY,
     'task' => [
         'type' => 'ReCaptchaV2EnterpriseTaskProxyLess',
         'websiteURL' => $url,
@@ -1118,7 +1118,7 @@ $s = GetStr($cursl, "s: '", "'");
 
 
 $data = [
-    'clientKey' => 'CAP-5361C0C774F336BECC410D69E869566E',
+    'clientKey' => CAPSOLVER_API_KEY,
     'task' => [
         'type' => 'ReCaptchaV2EnterpriseTaskProxyLess',
         'websiteURL' => $url,

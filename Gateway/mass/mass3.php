@@ -342,7 +342,7 @@ if ($response->getStatusCode() != 200) {
 $token = trim(GetStr($response->getBody(), '"token":"', '"'));
         
 
-$solver = new \Capsolver\CapsolverClient('CAP-5361C0C774F336BECC410D69E869566E');
+$solver = new \Capsolver\CapsolverClient(CAPSOLVER_API_KEY);
 
 $solution = $solver->recaptchaV2(
     \Capsolver\Solvers\Token\ReCaptchaV2::TASK_PROXYLESS,
