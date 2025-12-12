@@ -108,7 +108,35 @@ $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',')
 antisppre($userId); //Premium
 antispFree($userId); //Free User
 
+$colorSteps = ['🟥', '🟧', '🟨', '🟦', '🟪'];
+$stepTexts = ['INITIALIZING...', 'CONNECTING...', 'PROCESSING...', 'VALIDATING...', 'FINALIZING...'];
 
+for ($progressStep = 0; $progressStep < 3; $progressStep++) {
+    $currentColor = $colorSteps[$progressStep % count($colorSteps)];
+    $currentText = $stepTexts[$progressStep % count($stepTexts)];
+    $elapsed = ($progressStep + 1) * 2;
+    
+    bot('editMessageText', [
+        'chat_id' => $chatId,
+        'message_id' => $messageidtoedit,
+        'disable_web_page_preview' => true,
+        'parse_mode' => 'HTML',
+        'text' => "<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ \$- Stripe Auth
+━━━━━━━━━━━━━━━━
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>$currentText $currentColor</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
+━━━━━━━━━━━━━━━━
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Country: <code>$country - $emoji</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
+━━━━━━━━━━━━━━━━
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>{$elapsed}s</code> | Gate: <code>$NameGater</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
+━━━━━━━━━━━━━━━━</b>"
+    ]);
+    usleep(800000);
+}
 
 $rotate = rotate();
 $socks5 = socks5();
