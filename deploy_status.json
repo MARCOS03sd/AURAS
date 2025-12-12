@@ -1,13 +1,11 @@
 {
     "last_deploy": "2025-12-12 07:12:00",
-    "current_step": "completed",
-    "status": "deployed",
-    "message": "Deploy exitoso. Bot funcionando en VPS.",
     "vps_ip": "85.31.233.46",
-    "vps_domain": "devsuroeoer.hopto.org",
-    "owner_id": "5466915332",
+    "domain": "devsuroeoer.hopto.org",
+    "status": "success",
     "files_count": 602,
-    "db_password": "xEKITm4X5KCQT9gh",
-    "ssl": "active",
-    "webhook": "configured"
+    "gates_ccn": 20,
+    "gates_free": 9,
+    "http_status": 200,
+    "services": "active active active"
 }

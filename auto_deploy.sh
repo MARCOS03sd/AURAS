@@ -123,14 +123,41 @@ WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=
 echo "Webhook: $WEBHOOK_RESULT"
 echo -e "${GREEN}[OK] SSL y Webhook configurados${NC}"
 
+echo ""
+echo -e "${YELLOW}[VERIFICACION] Comprobando que todo funciona...${NC}"
+
+FILES_COUNT=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "find $VPS_DIR -type f | wc -l" 2>/dev/null)
+GATES_CCN=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/CCN/*.php 2>/dev/null | wc -l")
+GATES_FREE=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "ls $VPS_DIR/Gateway/Free/*.php 2>/dev/null | wc -l")
+HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://$VPS_DOMINIO/index.php")
+SERVICES=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "systemctl is-active nginx php8.2-fpm postgresql | tr '\n' ' '")
+
+echo "  Archivos: $FILES_COUNT"
+echo "  Gates CCN: $GATES_CCN"
+echo "  Gates Free: $GATES_FREE"
+echo "  HTTP Status: $HTTP_STATUS"
+echo "  Servicios: $SERVICES"
+
+if [ "$HTTP_STATUS" == "200" ]; then
+    DEPLOY_STATUS="success"
+    echo -e "${GREEN}[OK] Bot respondiendo correctamente${NC}"
+else
+    DEPLOY_STATUS="warning"
+    echo -e "${RED}[WARN] Bot no responde HTTP 200${NC}"
+fi
+
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 cat > deploy_status.json << EOF
 {
     "last_deploy": "$TIMESTAMP",
     "vps_ip": "$VPS_IP",
     "domain": "$VPS_DOMINIO",
-    "status": "success",
-    "files_count": $(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "find $VPS_DIR -type f | wc -l" 2>/dev/null)
+    "status": "$DEPLOY_STATUS",
+    "files_count": $FILES_COUNT,
+    "gates_ccn": $GATES_CCN,
+    "gates_free": $GATES_FREE,
+    "http_status": $HTTP_STATUS,
+    "services": "$SERVICES"
 }
 EOF
 
@@ -139,5 +166,6 @@ echo "=============================================="
 echo -e "${GREEN}   DEPLOY COMPLETADO${NC}"
 echo "=============================================="
 echo "Bot: https://$VPS_DOMINIO"
+echo "Archivos: $FILES_COUNT | Gates CCN: $GATES_CCN | Gates Free: $GATES_FREE"
 echo "Ultimo deploy: $TIMESTAMP"
 echo "=============================================="
