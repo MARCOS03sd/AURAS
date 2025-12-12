@@ -10,22 +10,45 @@ class ProxyManager {
     private static $rotateFile = 'rotate.txt';
     private static $validatedProxies = [];
     private static $lastValidation = 0;
-    private static $validationCacheTime = 3600; // 1 hora
+    private static $validationCacheTime = 3600;
+    private static $currentProxyIndex = 0;
     
     /**
      * Obtiene un proxy aleatorio del archivo de proxies
-     * Retorna vacío para usar conexión directa (más estable)
      */
     public static function getProxy() {
-        return ''; // Desactivado - usar conexión directa
+        $proxies = self::loadProxies(self::$proxyFile);
+        if (empty($proxies)) {
+            return getenv('DEFAULT_PROXY') ?: '';
+        }
+        return self::formatProxy($proxies[array_rand($proxies)]);
     }
     
     /**
-     * Obtiene configuración SOCKS5
-     * Retorna vacío para usar conexión directa (más estable)
+     * Obtiene configuración SOCKS5/HTTP proxy
      */
     public static function getSocks5() {
-        return ''; // Desactivado - usar conexión directa
+        $socks5 = self::loadProxies(self::$socks5File);
+        if (!empty($socks5)) {
+            return self::formatProxy($socks5[array_rand($socks5)]);
+        }
+        $proxies = self::loadProxies(self::$proxyFile);
+        if (!empty($proxies)) {
+            return self::formatProxy($proxies[array_rand($proxies)]);
+        }
+        return getenv('DEFAULT_PROXY') ?: '';
+    }
+    
+    /**
+     * Obtiene el siguiente proxy en rotación (round-robin)
+     */
+    public static function getNextProxy() {
+        $proxies = self::loadProxies(self::$proxyFile);
+        if (empty($proxies)) {
+            return '';
+        }
+        self::$currentProxyIndex = (self::$currentProxyIndex + 1) % count($proxies);
+        return self::formatProxy($proxies[self::$currentProxyIndex]);
     }
     
     /**
@@ -43,6 +66,9 @@ class ProxyManager {
      * Valida un proxy con timeout rápido
      */
     public static function validateProxy($proxy, $timeout = 5) {
+        if (empty($proxy)) {
+            return false;
+        }
         $ch = curl_init();
         curl_setopt_array($ch, [
             CURLOPT_URL => 'https://httpbin.org/ip',
@@ -98,12 +124,17 @@ class ProxyManager {
      * Carga proxies desde archivo
      */
     private static function loadProxies($file) {
-        if (!file_exists($file)) {
-            error_log("ProxyManager: File not found - $file");
-            return [];
+        $basePath = defined('BOT_ROOT') ? BOT_ROOT . '/' : __DIR__ . '/';
+        $fullPath = $basePath . $file;
+        
+        if (!file_exists($fullPath)) {
+            if (!file_exists($file)) {
+                return [];
+            }
+            $fullPath = $file;
         }
         
-        $content = file_get_contents($file);
+        $content = file_get_contents($fullPath);
         if (empty($content)) {
             return [];
         }
@@ -115,10 +146,13 @@ class ProxyManager {
     }
     
     /**
-     * Formatea proxy a formato correcto
+     * Formatea proxy a formato correcto (sin http://)
      */
     private static function formatProxy($proxy) {
         $proxy = trim($proxy);
+        if (empty($proxy)) {
+            return '';
+        }
         if (strpos($proxy, 'http://') === 0 || strpos($proxy, 'https://') === 0) {
             $proxy = preg_replace('#^https?://#', '', $proxy);
         }
@@ -140,7 +174,7 @@ class ProxyManager {
         $lastError = '';
         
         while ($retry < $maxRetries) {
-            $proxy = self::getSocks5();
+            $proxy = self::getNextProxy();
             $rotate = self::getRotate();
             
             $ch = curl_init();
@@ -181,7 +215,7 @@ class ProxyManager {
             
             $lastError = $error ?: "HTTP $httpCode";
             $retry++;
-            usleep(100000); // 100ms delay
+            usleep(100000);
         }
         
         return [
@@ -191,25 +225,51 @@ class ProxyManager {
             'error' => $lastError
         ];
     }
+    
+    /**
+     * Obtiene estadísticas de proxies
+     */
+    public static function getStats() {
+        $proxies = self::loadProxies(self::$proxyFile);
+        $socks5 = self::loadProxies(self::$socks5File);
+        $rotates = self::loadProxies(self::$rotateFile);
+        
+        return [
+            'http_proxies' => count($proxies),
+            'socks5_proxies' => count($socks5),
+            'rotate_credentials' => count($rotates),
+            'total' => count($proxies) + count($socks5)
+        ];
+    }
 }
 
-// Funciones globales de compatibilidad (solo si no existen)
 if (!function_exists('socks5')) {
     function socks5() {
-        return ''; // Conexión directa - sin proxy
+        return ProxyManager::getSocks5();
     }
 }
 
 if (!function_exists('rotate')) {
     function rotate() {
-        return ''; // Sin autenticación de proxy
+        return ProxyManager::getRotate();
     }
 }
 
-// Función helper para configurar cURL con o sin proxy
+if (!function_exists('getRandomProxy')) {
+    function getRandomProxy() {
+        return ProxyManager::getProxy();
+    }
+}
+
 if (!function_exists('setupCurlProxy')) {
-    function setupCurlProxy($ch, $proxy = '', $auth = '') {
-        // Solo configurar proxy si no está vacío
+    function setupCurlProxy($ch, $proxy = null, $auth = null) {
+        if ($proxy === null) {
+            $proxy = ProxyManager::getSocks5();
+        }
+        if ($auth === null) {
+            $auth = ProxyManager::getRotate();
+        }
+        
         if (!empty($proxy)) {
             curl_setopt($ch, CURLOPT_PROXY, $proxy);
             if (!empty($auth)) {

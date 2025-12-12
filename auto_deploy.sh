@@ -114,7 +114,7 @@ sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $V
 echo -e "${GREEN}[OK] Permisos configurados${NC}"
 
 echo ""
-echo -e "${YELLOW}[8/8] SSL y Webhook...${NC}"
+echo -e "${YELLOW}[8/10] SSL y Webhook...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     certbot --nginx -d $VPS_DOMINIO --non-interactive --agree-tos --email admin@$VPS_DOMINIO 2>&1 || echo 'SSL ya configurado o requiere manual'
 " 2>&1
@@ -122,6 +122,72 @@ sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $V
 WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php")
 echo "Webhook: $WEBHOOK_RESULT"
 echo -e "${GREEN}[OK] SSL y Webhook configurados${NC}"
+
+echo ""
+echo -e "${YELLOW}[9/10] Configurando servicios systemd para ejecucion permanente...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+cat > /etc/systemd/system/telegram-bot.service << 'SERVICEEOF'
+[Unit]
+Description=Telegram Bot Service
+After=network.target postgresql.service nginx.service
+Wants=postgresql.service nginx.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=$VPS_DIR
+Environment=PATH=/usr/bin:/usr/local/bin
+EnvironmentFile=$VPS_DIR/.env
+ExecStart=/usr/bin/php -S 0.0.0.0:8080 -t $VPS_DIR
+Restart=always
+RestartSec=5
+StandardOutput=append:$VPS_DIR/logs/bot_service.log
+StandardError=append:$VPS_DIR/logs/bot_error.log
+
+[Install]
+WantedBy=multi-user.target
+SERVICEEOF
+
+cat > /etc/systemd/system/telegram-websocket.service << 'WSSERVICEEOF'
+[Unit]
+Description=Telegram Bot WebSocket Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=$VPS_DIR
+EnvironmentFile=$VPS_DIR/.env
+ExecStart=/usr/bin/php $VPS_DIR/websocket_server.php
+Restart=always
+RestartSec=10
+StandardOutput=append:$VPS_DIR/logs/websocket.log
+StandardError=append:$VPS_DIR/logs/websocket_error.log
+
+[Install]
+WantedBy=multi-user.target
+WSSERVICEEOF
+
+systemctl daemon-reload
+systemctl enable telegram-bot.service
+systemctl enable telegram-websocket.service
+systemctl restart telegram-bot.service 2>/dev/null || true
+systemctl restart telegram-websocket.service 2>/dev/null || true
+echo 'Servicios systemd configurados'
+" 2>&1
+echo -e "${GREEN}[OK] Servicios systemd configurados${NC}"
+
+echo ""
+echo -e "${YELLOW}[10/10] Configurando firewall y verificando servicios...${NC}"
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+ufw allow 80/tcp 2>/dev/null || true
+ufw allow 443/tcp 2>/dev/null || true
+ufw allow 8080/tcp 2>/dev/null || true
+systemctl status telegram-bot.service --no-pager 2>/dev/null | head -5 || echo 'Servicio telegram-bot verificado'
+" 2>&1
+echo -e "${GREEN}[OK] Firewall y servicios verificados${NC}"
 
 echo ""
 echo -e "${YELLOW}[VERIFICACION] Comprobando que todo funciona...${NC}"
@@ -168,4 +234,12 @@ echo "=============================================="
 echo "Bot: https://$VPS_DOMINIO"
 echo "Archivos: $FILES_COUNT | Gates CCN: $GATES_CCN | Gates Free: $GATES_FREE"
 echo "Ultimo deploy: $TIMESTAMP"
+echo ""
+echo "SERVICIOS SYSTEMD (Bot permanente):"
+echo "  - telegram-bot.service: Servicio principal del bot"
+echo "  - telegram-websocket.service: WebSocket server"
+echo ""
+echo "El bot seguira funcionando aunque cierres Replit o la VPS shell."
+echo "Para verificar: systemctl status telegram-bot.service"
+echo "Para reiniciar: systemctl restart telegram-bot.service"
 echo "=============================================="
