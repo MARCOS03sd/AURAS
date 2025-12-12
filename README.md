@@ -1,8 +1,8 @@
-# TELEGRAM BOT CC CHECKER - IRUMA
+# TELEGRAM BOT CC CHECKER - IRUMA CHK
 
 <div align="center">
 
-![Header](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=300&section=header&text=IRUMA%20BOT&fontSize=70&animation=fadeIn&fontAlignY=38&desc=Telegram%20CC%20Checker%20Bot&descAlignY=51&descAlign=62&fontColor=000000&descFontColor=000000)
+![Header](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=300&section=header&text=IRUMA%20CHK%20BOT&fontSize=70&animation=fadeIn&fontAlignY=38&desc=Telegram%20CC%20Checker%20Bot&descAlignY=51&descAlign=62&fontColor=000000&descFontColor=000000)
 
 [![PHP](https://img.shields.io/badge/PHP-8.2+-FF0000?style=for-the-badge&logo=php&logoColor=white&labelColor=000000)](https://php.net)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-DC143C?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=1a1a1a)](https://postgresql.org)
@@ -12,7 +12,7 @@
 
 ---
 
-# INSTALACION VPS UBUNTU - COPIAR Y PEGAR
+# INSTALACION VPS UBUNTU/LINUX - COPIAR Y PEGAR
 
 ## Herramientas Necesarias
 
@@ -167,7 +167,7 @@ $ownerId = getenv('TELEGRAM_OWNER_ID');
 $offset = 0;
 
 echo "========================================\n";
-echo "   IRUMA BOT - POLLING MODE\n";
+echo "   IRUMA CHK BOT - POLLING MODE\n";
 echo "========================================\n";
 echo "Token: " . substr($token, 0, 15) . "...\n";
 echo "Owner ID: $ownerId\n";
@@ -313,80 +313,53 @@ Si dice **"active (running)"** el bot ya esta funcionando!
 
 # COMANDOS DE CONTROL VPS
 
-## Iniciar Bot
-
-```bash
-systemctl start telegram-bot
-```
-
-## Detener Bot
-
-```bash
-systemctl stop telegram-bot
-```
-
-## Reiniciar Bot
-
-```bash
-systemctl restart telegram-bot
-```
-
-## Ver Estado
-
-```bash
-systemctl status telegram-bot
-```
-
-## Ver Logs en Tiempo Real
-
-```bash
-tail -f /var/www/telegram-bot/logs/bot.log
-```
+| Accion | Comando |
+|--------|---------|
+| Iniciar Bot | `systemctl start telegram-bot` |
+| Detener Bot | `systemctl stop telegram-bot` |
+| Reiniciar Bot | `systemctl restart telegram-bot` |
+| Ver Estado | `systemctl status telegram-bot` |
+| Ver Logs | `tail -f /var/www/telegram-bot/logs/bot.log` |
 
 ---
 
-# CAMBIAR TOKEN
+# TODOS LOS COMANDOS DEL BOT
 
-## Metodo Rapido
-
-```bash
-sed -i 's/TELEGRAM_BOT_TOKEN=.*/TELEGRAM_BOT_TOKEN=NUEVO-TOKEN-AQUI/' /var/www/telegram-bot/.env && systemctl restart telegram-bot
-```
-
-## Metodo Manual
-
-```bash
-nano /var/www/telegram-bot/.env
-```
-
-Edita `TELEGRAM_BOT_TOKEN=`, guarda con `Ctrl+O`, `Enter`, `Ctrl+X`
-
-```bash
-systemctl restart telegram-bot
-```
+**Nota:** Los comandos funcionan con prefijo `/`, `!` o `.`
 
 ---
 
-# COMANDOS DEL BOT EN TELEGRAM
-
-## Comandos Basicos
+## COMANDOS BASICOS
 
 | Comando | Descripcion | Acceso |
 |---------|-------------|--------|
-| `/start` | Menu de inicio | Todos |
+| `/start` | Menu principal del bot | Todos |
 | `/cmds` | Ver todos los comandos y gateways | Todos |
-| `/myid` o `/me` | Ver tu perfil y rango | Todos |
-| `/info @user` | Ver info de otro usuario | Todos |
+| `/myid` `/id` `/me` | Ver tu perfil, ID y rango | Todos |
+| `/info @usuario` | Ver informacion de otro usuario | Todos |
 
-## Herramientas
+---
 
-| Comando | Descripcion | Acceso |
-|---------|-------------|--------|
-| `/bin 424242` | Consultar informacion del BIN | Premium/Free |
-| `/gen 424242` | Generar tarjetas desde BIN | Premium/Free |
-| `/gen 424242xxxxxx\|MM\|YY\|CVV` | Generar con formato | Premium/Free |
+## HERRAMIENTAS (TOOLS)
 
-## Gateways Auth (Validacion)
+| Comando | Descripcion | Uso | Acceso |
+|---------|-------------|-----|--------|
+| `/bin 424242` | Consultar informacion del BIN | `/bin 424242` | Premium |
+| `/gen` | Generar tarjetas desde BIN | `/gen 424242xxxxxx\|MM\|YY\|CVV` | Premium |
+| `/sk` | Verificar Stripe Secret Key | `/sk sk_live_xxxx` | Premium |
+| `/zip` | Buscar info de codigo postal USA | `/zip 10001` | Premium |
+| `/curp` | Consultar CURP mexicana | `/curp XXXX000000XXXXXX00` | Creditos |
+| `/gdata` | Generar datos aleatorios MX | `/gdata` | Creditos |
+| `/addr` | Generar direccion aleatoria | `/addr us` `/addr mx` | Premium |
+| `/cc` | Generar tarjeta aleatoria | `/cc` | Premium |
+| `/btc` | Consultar precio Bitcoin | `/btc` | Premium |
+| `/spotify` | Checker Spotify | `/spotify email:pass` | Premium |
+| `/tc` | Consultar Telcel | `/tc numero` | Premium |
+| `/country` `/countrys` | Ver paises soportados | `/country` | Todos |
+
+---
+
+## GATEWAYS AUTH (VALIDACION SIN CARGO)
 
 | Comando | Gateway | Pasarela | Acceso |
 |---------|---------|----------|--------|
@@ -394,13 +367,16 @@ systemctl restart telegram-bot
 | `/at` | Auth | Stripe Auth | Free |
 | `/nks` | Auth 2 | Stripe Auth | Free |
 | `/chk` | Recurly | Recurly | Free |
+| `/an` | Anya | Add Payment | Free |
 | `/au` | Nova | Add Payment | Premium |
 | `/ko` | Kroon | Stripe Auth | Premium |
-| `/mt` | Michilopotzli | Moneri | Premium |
+| `/mt` | Michilopotzli | Moneris | Premium |
 | `/ali` | AliNova | Adyen Auth | Premium |
 | `/tlv` | Trvil | Auth | Premium |
 
-## Gateways Charged (Con Cargo)
+---
+
+## GATEWAYS CHARGED (CON CARGO)
 
 | Comando | Gateway | Pasarela | Acceso |
 |---------|---------|----------|--------|
@@ -408,7 +384,7 @@ systemctl restart telegram-bot
 | `/br` | Braintre | Braintree | Free |
 | `/pp` | Paypal | Paypal | Free |
 | `/shp` | Shopify | Shopify Auth | Free |
-| `/dr` | Dreyfus | Paypal | Premium |
+| `/ll` | Layla | Paypal $10 | Premium |
 | `/ms` | Mons | Adyen | Premium |
 | `/ct` | Citlalli | Shopify+B3 | Premium |
 | `/sf` | ShBraintre | Shopify+B3 | Premium |
@@ -417,32 +393,45 @@ systemctl restart telegram-bot
 | `/ps` | Poseidon | Spreedly | Premium |
 | `/ys` | Yiris | BluePay | Premium |
 | `/rt` | Rita | Bolt | Premium |
-| `/ax` | Alexa | Zuora | Premium |
-| `/ly` | Lytos | Square Avs | Premium |
+| `/ax` | Alexa | Moneris | Premium |
+| `/ly` | Lytos | Square AVS | Premium |
 | `/sm` | Samael | Shopify | Premium |
-| `/wf` | Wolf | Square Avs | Premium |
-| `/ne` | Never | Payflow+AVS | Premium |
-| `/ew` | Undeer | Payflow PRO | Premium |
+| `/wf` | Wolf | Square AVS | Premium |
 | `/st` | Stranger | Payflow | Premium |
-| `/nl` | Noelle | Charged AVS | Premium |
-| `/dm` | Deimos | Shopify | Premium |
-| `/es` | Estrella | Square | Premium |
-| `/pw` | Payflow | Payflow | Premium |
-| `/rl` | Reality | Braintree | Premium |
+| `/sd` | Soldier | Square AVS | Premium |
 | `/inu` | Inumaki | Braintree Auth | Premium |
-| `/adr` | Adriana | Braintree | Premium |
-| `/sd` | Soldier | Square Avs | Premium |
-| `/za` | Zara | Adyen | Premium |
-| `/mp` | Mercado Pago | Mercado Pago | Premium |
-| `/rx` | Roxy | Shopify+Braintree | Premium |
+| `/hg` | Holger | Unknown | Premium |
+| `/kd` | KD | Unknown | Premium |
+| `/lw` | LW | Unknown | Premium |
+| `/tg` | Tang | Unknown | Premium |
+| `/vtc` | VTC | Unknown | Premium |
 
-## VBV / 3D Secure
+---
+
+## GATEWAYS CCN CHARGED (CREDITOS)
+
+| Comando | Gateway | Pasarela | Acceso |
+|---------|---------|----------|--------|
+| `/qn` | Queen | Unknown | Creditos |
+| `/pz` | SFPZ | Unknown | Creditos |
+| `/00` | AR | Unknown | Creditos |
+| `/mx` | MX | Unknown | Creditos |
+| `/lk` | Lucky | Unknown | Creditos |
+| `/kr` | Krispy | Unknown | Creditos |
+| `/mxc` | AMX Cookie | Unknown | Creditos |
+| `/3d` | 3D Ali | 3D Secure | Creditos |
+
+---
+
+## VBV / 3D SECURE
 
 | Comando | Gateway | Pasarela | Acceso |
 |---------|---------|----------|--------|
 | `/vbv` | VBV | 3D Braintree | Free |
 
-## Mass Check (Validacion Masiva)
+---
+
+## MASS CHECK (VALIDACION MASIVA)
 
 | Comando | Gateway | Acceso |
 |---------|---------|--------|
@@ -450,23 +439,44 @@ systemctl restart telegram-bot
 | `/mass2` | Mass Shopify 2 | Creditos |
 | `/mass3` | Mass Payeezy | Creditos |
 
-## Comandos de Admin
+---
 
-| Comando | Descripcion | Acceso |
-|---------|-------------|--------|
-| `/ban ID` | Banear usuario | Admin |
-| `/unban ID` | Desbanear usuario | Admin |
-| `/addadmin ID` | Agregar admin | Owner |
-| `/unadmin ID` | Quitar admin | Owner |
+## COMANDOS DE ADMIN
 
-## Comandos de Owner
+| Comando | Descripcion | Formato | Acceso |
+|---------|-------------|---------|--------|
+| `/ban` | Banear usuario | `/ban ID` | Admin |
+| `/unban` | Desbanear usuario | `/unban ID` | Admin |
+| `/addadmin` | Agregar admin | `/addadmin ID` | Owner |
+| `/unadmin` | Quitar admin | `/unadmin ID` | Owner |
+| `/on` | Activar gateway | `/on gateway` | Admin |
+| `/off` | Desactivar gateway | `/off gateway\|razon` | Admin |
+| `/addg` | Agregar gateway | `/addg nombre` | Admin |
+| `/addbin` | Agregar BIN baneado | `/addbin 424242` | Admin |
+| `/alluser` | Ver estadisticas usuarios | `/alluser` | Admin |
+| `/count` | Ver contador de comandos | `/count` | Admin |
 
-| Comando | Descripcion | Acceso |
-|---------|-------------|--------|
-| `/gn 30d` | Generar key premium (30 dias) | Owner |
-| `/neo 7d` | Generar key admin (7 dias) | Admin |
+---
 
-## Sistema de Keys
+## COMANDOS DE OWNER
+
+| Comando | Descripcion | Formato | Acceso |
+|---------|-------------|---------|--------|
+| `/gn` | Generar key premium | `/gn 30d` `/gn 24h` `/gn 60m` | Owner |
+| `/neo` | Generar key admin | `/neo 7d` | Owner/Admin |
+| `/cred` | Agregar creditos | `/cred ID\|cantidad\|tiempo` | Owner |
+| `/ucrd` | Eliminar creditos | `/ucrd ID` | Owner |
+| `/apo` | Cambiar apodo usuario | `/apo ID\|apodo` | Owner |
+| `/aps` | Cambiar tiempo antispam | `/aps ID\|tiempo` | Owner |
+| `/broadcast` `/mgs` | Enviar mensaje a todos | `/broadcast mensaje` | Owner |
+| `/group` | Gestionar grupos | `/group` | Owner |
+| `/gropmod` | Modificar grupo | `/gropmod` | Owner |
+| `/extra` | Comandos extra | `/extra` | Owner |
+| `/ffs` | Funcion especial | `/ffs` | Owner |
+
+---
+
+## SISTEMA DE KEYS
 
 | Comando | Descripcion |
 |---------|-------------|
@@ -474,8 +484,42 @@ systemctl restart telegram-bot
 
 **Formatos de tiempo para keys:**
 - `30d` = 30 dias
+- `7d` = 7 dias
 - `24h` = 24 horas
 - `60m` = 60 minutos
+
+---
+
+## PLANTILLAS (TEMPLATES)
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/settemplate` | Configurar plantilla | Admin |
+| `/viewtemplates` | Ver plantillas | Admin |
+| `/showtemplate` | Mostrar plantilla | Admin |
+| `/resettemplate` | Resetear plantilla | Admin |
+
+---
+
+## COMANDOS DE PRECIOS
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/price` `/precios` `/planes` `/pay` | Ver planes premium | Todos |
+| `/creditos` | Ver precios de creditos | Todos |
+
+---
+
+## OTROS COMANDOS
+
+| Comando | Descripcion | Acceso |
+|---------|-------------|--------|
+| `/register` | Registrarse en el bot | Todos |
+| `/tru` | Detectar script | Admin |
+| `/am` | Army | Premium |
+| `.cdelete` | Eliminar chat | Owner |
+| `.pdelete` | Eliminar premium | Owner |
+| `.dh` | Debug | Owner |
 
 ---
 
@@ -485,10 +529,7 @@ systemctl restart telegram-bot
 /chk 4111111111111111|12|25|123
 ```
 
-O con separadores:
-```
-/chk 4111111111111111/12/25/123
-```
+Separadores soportados: `|` `/` `:` ` `
 
 **Formato:** `CC|MES|AÑO|CVV`
 
@@ -510,18 +551,63 @@ O con separadores:
 │   ├── premium.json
 │   └── admins.json
 ├── Gateway/                # Gateways
-│   ├── CCN/               # Premium gates
-│   ├── CCN CHARGED/       # Gates con cargo
-│   ├── Free/              # Gates gratuitos
-│   ├── Funtcion/          # Funciones (start, premium, key)
-│   └── mass/              # Mass check
+│   ├── CCN/               # Premium gates (ali, ax, br, ct, dr, gb, etc.)
+│   ├── CCN CHARGED/       # Gates con creditos (Queen, sfpz, mx, etc.)
+│   ├── Free/              # Gates gratuitos (at, mbt, nks, chk, zs, etc.)
+│   ├── Funtcion/          # Funciones core
+│   │   ├── start.php      # Comando /start, /myid, /info, /cmds
+│   │   ├── Premium.php    # /ban, /unban, /addadmin, /unadmin
+│   │   ├── Key.php        # /gn, /neo, /claim
+│   │   ├── price.php      # /price, /creditos
+│   │   ├── rand.php       # /addr
+│   │   ├── grouptime.php  # /group, /gropmod
+│   │   ├── extra.php      # /extra
+│   │   └── sdd.php        # /ffs
+│   ├── mass/              # Mass check (/mass1, /mass2, /mass3)
+│   │   └── bin.php        # /bin
+│   ├── vbv.php            # /vbv
+│   └── _base.php          # /on, /off
 ├── Tool/                   # Herramientas
-│   ├── gen.php            # Generador
-│   ├── antiscript.php     # Anti-script
-│   └── auto_register.php  # Auto registro
+│   ├── gen.php            # /gen
+│   ├── skchk.php          # /sk
+│   ├── zip.php            # /zip
+│   ├── curp.php           # /curp
+│   ├── gcurp.php          # /gdata
+│   ├── creditos.php       # /cred, /ucrd
+│   ├── apodo.php          # /apo, /aps
+│   ├── addGateway.php     # /addg
+│   ├── binbanned.php      # /addbin
+│   ├── btc.php            # /btc
+│   ├── country.php        # /country
+│   ├── randcc.php         # /cc
+│   ├── spotify.php        # /spotify
+│   ├── Telcel.php         # /tc
+│   ├── templates.php      # /settemplate, /viewtemplates
+│   ├── seedmesaa.php      # /mgs, /broadcast
+│   ├── register.php       # /register
+│   └── unchat.php         # .cdelete, .pdelete
+├── Tool_Admin/            # Herramientas admin
+│   └── alluser.php        # /alluser
 ├── logs/                   # Logs
 └── vendor/                 # Composer
 ```
+
+---
+
+# TABLAS DE BASE DE DATOS
+
+| Tabla | Descripcion |
+|-------|-------------|
+| `userpublic` | Usuarios registrados (Free) |
+| `prmiumtime` | Usuarios premium con tiempo |
+| `admin` | Administradores |
+| `ban` | Usuarios baneados |
+| `creditos` | Sistema de creditos |
+| `GenKey` | Keys generadas |
+| `gruoptime` | Grupos autorizados |
+| `gateroff` | Gateways desactivados |
+| `gater_status` | Estado de gateways |
+| `binban` | BINs baneados |
 
 ---
 
@@ -563,13 +649,41 @@ php -v
 cat /var/www/telegram-bot/.env
 ```
 
+## Ver logs de error
+
+```bash
+tail -50 /var/www/telegram-bot/logs/bot_error.log
+```
+
+---
+
+# CAMBIAR TOKEN
+
+## Metodo Rapido
+
+```bash
+sed -i 's/TELEGRAM_BOT_TOKEN=.*/TELEGRAM_BOT_TOKEN=NUEVO-TOKEN-AQUI/' /var/www/telegram-bot/.env && systemctl restart telegram-bot
+```
+
+## Metodo Manual
+
+```bash
+nano /var/www/telegram-bot/.env
+```
+
+Edita `TELEGRAM_BOT_TOKEN=`, guarda con `Ctrl+O`, `Enter`, `Ctrl+X`
+
+```bash
+systemctl restart telegram-bot
+```
+
 ---
 
 # CONFIGURACION ACTUAL
 
 ```
 TOKEN: 8392121956:AAFFsk9XBKWnNHduR2kv9uJtzxfK1XTqNik
-OWNER: 5466915332
+OWNER ID: 5466915332
 DATABASE: telegram_bot
 DB USER: bot_user
 DB PASS: IrumaBot2024Pass
@@ -577,10 +691,44 @@ DB PASS: IrumaBot2024Pass
 
 ---
 
+# PLANES Y PRECIOS
+
+## Planes Premium
+
+| Plan | Duracion | Incluye | Precio |
+|------|----------|---------|--------|
+| Lite | 15 dias | Premium + grupo premium | $4 USD |
+| Premium | 30 dias | Premium + 30 creditos + grupos | $8 USD |
+| VIP+ | 30 dias | Premium + 50 creditos + todo | $10 USD |
+| Unlimited | 30 dias | Premium + todo ilimitado | $24 USD |
+| Friend | 30 dias | 2 usuarios + 50 creditos c/u | $18 USD |
+
+## Precios de Creditos
+
+| Cantidad | Precio |
+|----------|--------|
+| 50 creditos | $3.50 USD |
+| 150 creditos | $6.00 USD |
+| Unlimited 15 dias | $13.50 USD |
+| Unlimited 30 dias | $18.50 USD |
+
+## Tasas por Pais
+
+| Pais | Metodo | Tasa |
+|------|--------|------|
+| Mexico | Transferencia SPEI | 20 MXN = 1 USD |
+| Colombia | Nequi/Bancolombia | 4000 COP = 1 USD |
+| Peru | Yape | 4 PEN = 1 USD |
+| Venezuela | Pago Movil | 40-45 VES = 1 USD |
+
+---
+
 <div align="center">
 
 ![Footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,1,2,3&height=100&section=footer)
 
-**IRUMA BOT** - Diciembre 2025
+**IRUMA CHK BOT** - Documentacion Completa
+
+**Total de comandos documentados: 80+**
 
 </div>
