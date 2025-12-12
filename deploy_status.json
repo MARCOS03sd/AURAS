@@ -1,9 +1,13 @@
 {
-    "last_deploy": null,
-    "current_step": "ready",
-    "status": "not_deployed",
-    "message": "Listo para deploy. Ejecuta: bash DEPLOY_VPS.sh",
+    "last_deploy": "2025-12-12 07:12:00",
+    "current_step": "completed",
+    "status": "deployed",
+    "message": "Deploy exitoso. Bot funcionando en VPS.",
     "vps_ip": "85.31.233.46",
     "vps_domain": "devsuroeoer.hopto.org",
-    "owner_id": "5466915332"
+    "owner_id": "5466915332",
+    "files_count": 602,
+    "db_password": "xEKITm4X5KCQT9gh",
+    "ssl": "active",
+    "webhook": "configured"
 }
