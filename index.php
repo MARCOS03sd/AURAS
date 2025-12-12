@@ -2234,7 +2234,7 @@ Plan: <code>$type</code> | Status: <code>Mant! ⚠️</code></b>";
 
 #GATER Auth
 if ($cdata2 == "auth2"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2277,7 +2277,7 @@ $free = json_encode($keyboard);
         
         
 if ($cdata2 == "auth"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2327,7 +2327,7 @@ $free = json_encode($keyboard);
 
 #gater charget 
 if ($cdata2 == "gcharg"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2372,7 +2372,7 @@ $free = json_encode($keyboard);
 
 // ================ MASS =======================
 if ($cdata2 == "mass"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2407,7 +2407,7 @@ $free = json_encode($keyboard);
 
 
 if ($cdata2 == "cchae2"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2448,7 +2448,7 @@ $free = json_encode($keyboard);
 
 
 if ($cdata2 == "cchae3"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2489,7 +2489,7 @@ $free = json_encode($keyboard);
 
 
 if ($cdata2 == "charged6"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2526,7 +2526,7 @@ $free = json_encode($keyboard);
         }
         
 if ($cdata2 == "charged5"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2567,7 +2567,7 @@ $free = json_encode($keyboard);
         
         
 if ($cdata2 == "charged4"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2611,7 +2611,7 @@ $free = json_encode($keyboard);
     
 $b3d = StuGta('B3D');
 if ($cdata2 == "Vbv"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2712,7 +2712,7 @@ Review: <code>None!</code>
 
 #CCN CHARGED
 if ($cdata2 == "cchargs"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2752,7 +2752,7 @@ $free = json_encode($keyboard);
         
 #Gater tipos #
 if ($cdata2 == "CvvChage"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2788,7 +2788,7 @@ $free = json_encode($keyboard);
         }
 
 if ($cdata2 == "tpgate"){
-if ($queryOriginId != $queryUserId) {
+if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
     $response = "Access denied, use your own buttons";
     answerCallbackQuery($queryId, $response, true);
     exit;
@@ -2849,7 +2849,7 @@ $free = json_encode($keyboard);
 #ENd #
 
 if ($cdata2 == "showcmds"){
-if ($queryOriginId != $queryUserId) {
+if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
     $response = "Access denied, use your own buttons";
     answerCallbackQuery($queryId, $response, true);
     exit;
@@ -2893,7 +2893,7 @@ $free = json_encode($keyboard);
 }
 
 if ($cdata2 == "return"){
-if ($queryOriginId != $queryUserId) {
+if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
     $response = "Access denied, use your own buttons";
     answerCallbackQuery($queryId, $response, true);
     exit;
@@ -2942,7 +2942,7 @@ $free = json_encode($keyboard);
         }
 #Tool
 if ($cdata2 == "tool"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -2989,7 +2989,7 @@ $free = json_encode($keyboard);
 
 }
 if ($cdata2 == "tool2"){
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied, use your own buttons";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3034,7 +3034,7 @@ $free = json_encode($keyboard);
 
 
 if ($cdata2 == "Language"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3068,7 +3068,7 @@ $free = json_encode($keyboard);
 }
 
 if ($cdata2 == "myprofile"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "Access denied";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3145,7 +3145,7 @@ $free = json_encode($keyboard);
 }
 
 if ($cdata2 == "es"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "ACESSO DENEGADO";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3159,7 +3159,7 @@ answerCallbackQuery($queryId, $text, true);
 
 
 if ($cdata2 == "en"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "ACESSO DENEGADO";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3173,7 +3173,7 @@ answerCallbackQuery($queryId, $text, true);
 
 
 if ($cdata2 == "ru"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "ACESSO DENEGADO";
         answerCallbackQuery($queryId, $response, true);
         exit;
@@ -3186,7 +3186,7 @@ answerCallbackQuery($queryId, $text, true);
 }
 
 if ($cdata2 == "pt"){ 
-    if ($queryOriginId != $queryUserId) {
+    if ($queryOriginId !== null && $queryOriginId != $queryUserId) {
         $response = "ACESSO DENEGADO";
         answerCallbackQuery($queryId, $response, true);
         exit;
