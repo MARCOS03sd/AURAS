@@ -382,23 +382,25 @@ function Contador($gateway) {
 
 function is_valid_year($ano)
 {
-
-        if (strlen($ano) == 4 || strlen($ano) == 2) {
-
-                if ($ano >= 23 and $ano <= 40 || $ano >= 2023 and $ano <= 2040) return true;
+        if (empty($ano) || !is_numeric($ano)) return false;
+        
+        $len = strlen($ano);
+        if ($len == 4 || $len == 2) {
+                $anoNum = intval($ano);
+                if (($anoNum >= 23 && $anoNum <= 40) || ($anoNum >= 2023 && $anoNum <= 2040)) return true;
                 return false;
-                
         } else {
                 return false;
         }
 }
 function Is_ValidMes($mes)
 {
+        if (empty($mes) || !is_numeric($mes)) return false;
+        
         if (strlen($mes) <= 2) {
-
-                if ($mes >= 01 and $mes <= 12) return true;
+                $mesNum = intval($mes);
+                if ($mesNum >= 1 && $mesNum <= 12) return true;
                 return false;
-
         } else {
                 return false;
         }
@@ -407,18 +409,22 @@ function Is_ValidMes($mes)
 
 
 function TypeCard($input){
-        if($input[0] >= 3 and $input[0] <= 6) return true;
+        if(empty($input) || !is_string($input) || strlen($input) < 1) return false;
+        if(!ctype_digit($input)) return false;
+        $firstDigit = intval($input[0]);
+        if($firstDigit >= 3 && $firstDigit <= 6) return true;
         return false;
 }
 function NumberLeng($input){
-        if(TypeCard($input)){
-                if ($input[0] == 3) {
-                        if (strlen($input) == 15) return true;
-                }else{
-                        if (strlen($input) == 16) return true;
-                        return false;
-                }
-        } return false;
+        if(empty($input) || !is_string($input) || !ctype_digit($input)) return false;
+        $len = strlen($input);
+        if(!TypeCard($input)) return false;
+        $firstDigit = intval($input[0]);
+        if ($firstDigit == 3) {
+                return ($len == 15);
+        } else {
+                return ($len == 16);
+        }
 }
 function cleanData($input){
         $input = str_replace(['CVV2', 'cvv2'], ' ', $input);
@@ -432,6 +438,8 @@ function cleanData($input){
 function Parser1($input){
         $input = cleanData($input);
         $input = explode(' ', $input);
+        
+        $input = array_pad($input, 6, '');
 
         $card = [];
 
@@ -449,7 +457,7 @@ function Parser1($input){
                 $card['card'] = $input[5];
         }
 
-        if ($card['card'][0] == 3) {
+        if (isset($card['card']) && !empty($card['card']) && isset($card['card'][0]) && $card['card'][0] == 3) {
                 $card['Amex'] = true;
         }else{
                 $card['Amex'] = false;
@@ -465,11 +473,11 @@ function Parser1($input){
         $card["MES"] = $input[3];
     }elseif(Is_ValidMes($input[4])){
         $card["MES"] = $input[4];
-    }elseif(Is_ValidMes(substr($input[1], 0, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 2 && Is_ValidMes(substr($input[1], 0, 2))){
         $card['MES'] = substr($input[1], 0, 2);
-    }elseif(Is_ValidMes(substr($input[1], 2, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 4 && Is_ValidMes(substr($input[1], 2, 2))){
         $card['MES'] = substr($input[1], 2, 2);
-    }elseif(Is_ValidMes(substr($input[1], 4, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 6 && Is_ValidMes(substr($input[1], 4, 2))){
         $card['MES'] = substr($input[1], 4, 2);
     }
 
@@ -483,63 +491,76 @@ function Parser1($input){
         $card["ANO"] = $input[3];
     }elseif(is_valid_year($input[4])){
         $card["ANO"] = $input[4];
-    }elseif(is_valid_year(substr($input[1], 0, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 2 && is_valid_year(substr($input[1], 0, 2))){
         $card['ANO'] = substr($input[1], 0, 2);
-    }elseif(is_valid_year(substr($input[1], 2, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 4 && is_valid_year(substr($input[1], 2, 2))){
         $card['ANO'] = substr($input[1], 2, 2);
-    }elseif(is_valid_year(substr($input[1], 4, 2))){
+    }elseif(!empty($input[1]) && strlen($input[1]) >= 6 && is_valid_year(substr($input[1], 4, 2))){
         $card['ANO'] = substr($input[1], 4, 2);
     }
 #--------------------------------CVV AMEX--------------------------#
 
-    if($card["Amex"] == true){
+    if(isset($card["ANO"]) && strlen($card["ANO"]) == 2) {
+        $yearVal = intval($card["ANO"]);
+        if($yearVal >= 23 && $yearVal <= 99) {
+            $card["ANO"] = "20" . str_pad($card["ANO"], 2, "0", STR_PAD_LEFT);
+        } elseif($yearVal >= 0 && $yearVal <= 40) {
+            $card["ANO"] = "20" . str_pad($card["ANO"], 2, "0", STR_PAD_LEFT);
+        }
+    }
+    
+    $ano = $card["ANO"] ?? '';
+    
+    if(isset($card["Amex"]) && $card["Amex"] == true){
 
-        if (strlen($input[0]) == 4 and $input[0] != $card["ANO"]) {
+        if (!empty($input[0]) && strlen($input[0]) == 4 && $input[0] != $ano) {
                 $card["CVV"] = $input[0];
-        }elseif (strlen($input[1]) == 4 and $input[1] != $card["ANO"]) {
+        }elseif (!empty($input[1]) && strlen($input[1]) == 4 && $input[1] != $ano) {
                 $card["CVV"] = $input[1];
-        }elseif (strlen($input[2]) == 4 and $input[2] != $card["ANO"]) {
+        }elseif (!empty($input[2]) && strlen($input[2]) == 4 && $input[2] != $ano) {
                 $card["CVV"] = $input[2];
-        }elseif (strlen($input[3]) == 4 and $input[3] != $card["ANO"]) {
+        }elseif (!empty($input[3]) && strlen($input[3]) == 4 && $input[3] != $ano) {
                 $card["CVV"] = $input[3];
-        }elseif (strlen($input[4]) == 4 and $input[4] != $card["ANO"]) {
+        }elseif (!empty($input[4]) && strlen($input[4]) == 4 && $input[4] != $ano) {
                 $card["CVV"] = $input[4];
-        }elseif (strlen($input[5]) == 4 and $input[5] != $card["ANO"]) {
+        }elseif (!empty($input[5]) && strlen($input[5]) == 4 && $input[5] != $ano) {
                 $card["CVV"] = $input[5];
-        }elseif (strlen($input[0]) == 4) {
+        }elseif (!empty($input[0]) && strlen($input[0]) == 4) {
                 $card["CVV"] = $input[0];
-        }elseif (strlen($input[1]) == 4) {
+        }elseif (!empty($input[1]) && strlen($input[1]) == 4) {
                 $card["CVV"] = $input[1];
-        }elseif (strlen($input[2]) == 4) {
+        }elseif (!empty($input[2]) && strlen($input[2]) == 4) {
                 $card["CVV"] = $input[2];
-        }elseif (strlen($input[3]) == 4) {
+        }elseif (!empty($input[3]) && strlen($input[3]) == 4) {
                 $card["CVV"] = $input[3];
-        }elseif (strlen($input[4]) == 4) {
+        }elseif (!empty($input[4]) && strlen($input[4]) == 4) {
                 $card["CVV"] = $input[4];
-        }elseif (strlen($input[5]) == 4) {
+        }elseif (!empty($input[5]) && strlen($input[5]) == 4) {
                 $card["CVV"] = $input[5];
         }
 
     }else{
 
-        if(strlen($input[0]) == 3) {
+        if(!empty($input[0]) && strlen($input[0]) == 3) {
                 $card["CVV"] = $input[0];
-        }elseif (strlen($input[1]) == 3) {
+        }elseif (!empty($input[1]) && strlen($input[1]) == 3) {
                 $card["CVV"] = $input[1];
-        }elseif (strlen($input[2]) == 3) {
+        }elseif (!empty($input[2]) && strlen($input[2]) == 3) {
                 $card["CVV"] = $input[2];
-        }elseif (strlen($input[3]) == 3) {
+        }elseif (!empty($input[3]) && strlen($input[3]) == 3) {
                 $card["CVV"] = $input[3];
-        }elseif (strlen($input[4]) == 3) {
+        }elseif (!empty($input[4]) && strlen($input[4]) == 3) {
                 $card["CVV"] = $input[4];
-        }elseif (strlen($input[5]) == 3) {
+        }elseif (!empty($input[5]) && strlen($input[5]) == 3) {
                 $card["CVV"] = $input[5];
         }
 
     }
 
-        if (count($card) < 5) {
+    if (empty($card['card']) || empty($card['MES']) || empty($card['ANO']) || empty($card['CVV'])) {
         $card['valid'] = "ERROR";
+    } else {
+        $card['valid'] = "OK";
     }
 
         return $card;
