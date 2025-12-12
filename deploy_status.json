@@ -1,0 +1,9 @@
+{
+    "last_deploy": null,
+    "current_step": "ready",
+    "status": "not_deployed",
+    "message": "Listo para deploy. Ejecuta: bash DEPLOY_VPS.sh",
+    "vps_ip": "85.31.233.46",
+    "vps_domain": "devsuroeoer.hopto.org",
+    "owner_id": "5466915332"
+}

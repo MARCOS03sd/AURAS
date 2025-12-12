@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "============================================"
+echo "   PANEL DE CONTROL - BOT IRUMA"
+echo "   (Solo para updates, bot corre en VPS)"
+echo "============================================"
+echo ""
+echo "Este panel NO ejecuta el bot."
+echo "El bot corre en tu VPS: https://devsuroeoer.hopto.org"
+echo ""
+echo "Para hacer deploy, ejecuta en Shell:"
+echo "  bash DEPLOY_VPS.sh"
+echo ""
+echo "============================================"
+echo ""
+php -S 0.0.0.0:5000 panel_deploy.php
