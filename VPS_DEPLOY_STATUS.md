@@ -143,3 +143,33 @@ bash cambiar_webhook_vps.sh
 - El bot ahora corre 100% en la VPS
 - Replit solo se usa para desarrollo/actualizaciones
 - Para volver a usar Replit, reiniciar el workflow "Telegram Bot"
+
+---
+
+## CORRECCIONES AL DEPLOY (12 Dic 2025)
+
+### Problemas corregidos en auto_deploy.sh:
+
+1. **Variables no se expandían en heredocs**: Los heredocs usaban comillas simples (`<< 'EOF'`) que impedían la expansión de variables. Cambiado a heredocs sin comillas (`<< EOF`).
+
+2. **Rutas hardcodeadas**: Cambiado `$VPS_DIR` por `/var/www/telegram-bot` para evitar problemas de expansión de variables en contexto SSH.
+
+3. **Configuración PHP-FPM**: Agregada configuración para que php-fpm cargue las variables de entorno (`clear_env = no` y variables env[]).
+
+4. **Servicio telegram-bot rediseñado**: El servicio ahora verifica que nginx y php-fpm estén activos en lugar de intentar ejecutar un servidor PHP built-in que conflictuaba con nginx.
+
+5. **Servicios keepalive corregidos**: Ahora monitorean php-fpm y nginx en lugar del servicio telegram-bot.
+
+### Arquitectura del bot en VPS:
+```
+Telegram --> HTTPS --> Nginx (puerto 443)
+                         |
+                         v
+                    PHP-FPM 8.2
+                         |
+                         v
+                    index.php
+                         |
+                         v
+                    PostgreSQL
+```

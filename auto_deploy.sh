@@ -175,34 +175,57 @@ echo -e "${GREEN}[OK] PostgreSQL configurado${NC}"
 
 echo ""
 echo -e "${YELLOW}[8/12] Creando archivo .env y configurando permisos...${NC}"
-sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-cat > $VPS_DIR/.env << ENVEOF
-DATABASE_URL=postgresql://bot_user:$DB_PASSWORD@localhost:5432/telegram_bot
+
+ENV_CONTENT="DATABASE_URL=postgresql://bot_user:${DB_PASSWORD}@localhost:5432/telegram_bot
 PGHOST=localhost
 PGPORT=5432
 PGUSER=bot_user
-PGPASSWORD=$DB_PASSWORD
+PGPASSWORD=${DB_PASSWORD}
 PGDATABASE=telegram_bot
-TELEGRAM_BOT_TOKEN=$BOT_TOKEN
-TELEGRAM_OWNER_ID=$OWNER_ID
-REPLIT_DEV_DOMAIN=$VPS_DOMINIO
-BOT_TOKEN=$BOT_TOKEN
-OWNER_ID=$OWNER_ID
+TELEGRAM_BOT_TOKEN=${BOT_TOKEN}
+TELEGRAM_OWNER_ID=${OWNER_ID}
+REPLIT_DEV_DOMAIN=${VPS_DOMINIO}
+BOT_TOKEN=${BOT_TOKEN}
+OWNER_ID=${OWNER_ID}
 CAPTCHA_SERVICE=brightdata
-BRIGHTDATA_CUSTOMER_ID=$BRIGHTDATA_CUSTOMER_ID
-BRIGHTDATA_ZONE_NAME=$BRIGHTDATA_ZONE_NAME
-BRIGHTDATA_PASSWORD=$BRIGHTDATA_PASSWORD
-ENVEOF
-chmod 600 $VPS_DIR/.env
+BRIGHTDATA_CUSTOMER_ID=${BRIGHTDATA_CUSTOMER_ID}
+BRIGHTDATA_ZONE_NAME=${BRIGHTDATA_ZONE_NAME}
+BRIGHTDATA_PASSWORD=${BRIGHTDATA_PASSWORD}"
 
-chown -R www-data:www-data $VPS_DIR
-chmod -R 755 $VPS_DIR
-chmod -R 777 $VPS_DIR/logs $VPS_DIR/data $VPS_DIR/Cache
+sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+echo '$ENV_CONTENT' > /var/www/telegram-bot/.env
+chmod 600 /var/www/telegram-bot/.env
 
-cd $VPS_DIR
+chown -R www-data:www-data /var/www/telegram-bot
+chmod -R 755 /var/www/telegram-bot
+chmod -R 777 /var/www/telegram-bot/logs /var/www/telegram-bot/data /var/www/telegram-bot/Cache 2>/dev/null || true
+
+# Configurar PHP-FPM para cargar variables de entorno
+PHP_FPM_POOL='/etc/php/8.2/fpm/pool.d/www.conf'
+if [ -f \"\$PHP_FPM_POOL\" ]; then
+    grep -q 'clear_env = no' \$PHP_FPM_POOL || echo 'clear_env = no' >> \$PHP_FPM_POOL
+    
+    # Agregar variables de entorno directamente al pool de php-fpm
+    grep -q 'env\[TELEGRAM_BOT_TOKEN\]' \$PHP_FPM_POOL || echo 'env[TELEGRAM_BOT_TOKEN] = ${BOT_TOKEN}' >> \$PHP_FPM_POOL
+    grep -q 'env\[TELEGRAM_OWNER_ID\]' \$PHP_FPM_POOL || echo 'env[TELEGRAM_OWNER_ID] = ${OWNER_ID}' >> \$PHP_FPM_POOL
+    grep -q 'env\[PGHOST\]' \$PHP_FPM_POOL || echo 'env[PGHOST] = localhost' >> \$PHP_FPM_POOL
+    grep -q 'env\[PGPORT\]' \$PHP_FPM_POOL || echo 'env[PGPORT] = 5432' >> \$PHP_FPM_POOL
+    grep -q 'env\[PGUSER\]' \$PHP_FPM_POOL || echo 'env[PGUSER] = bot_user' >> \$PHP_FPM_POOL
+    grep -q 'env\[PGPASSWORD\]' \$PHP_FPM_POOL || echo 'env[PGPASSWORD] = ${DB_PASSWORD}' >> \$PHP_FPM_POOL
+    grep -q 'env\[PGDATABASE\]' \$PHP_FPM_POOL || echo 'env[PGDATABASE] = telegram_bot' >> \$PHP_FPM_POOL
+    grep -q 'env\[REPLIT_DEV_DOMAIN\]' \$PHP_FPM_POOL || echo 'env[REPLIT_DEV_DOMAIN] = ${VPS_DOMINIO}' >> \$PHP_FPM_POOL
+    grep -q 'env\[CAPTCHA_SERVICE\]' \$PHP_FPM_POOL || echo 'env[CAPTCHA_SERVICE] = brightdata' >> \$PHP_FPM_POOL
+    grep -q 'env\[BRIGHTDATA_CUSTOMER_ID\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_CUSTOMER_ID] = ${BRIGHTDATA_CUSTOMER_ID}' >> \$PHP_FPM_POOL
+    grep -q 'env\[BRIGHTDATA_ZONE_NAME\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_ZONE_NAME] = ${BRIGHTDATA_ZONE_NAME}' >> \$PHP_FPM_POOL
+    grep -q 'env\[BRIGHTDATA_PASSWORD\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_PASSWORD] = ${BRIGHTDATA_PASSWORD}' >> \$PHP_FPM_POOL
+fi
+
+cd /var/www/telegram-bot
 export \$(cat .env | xargs)
 composer install --no-dev --optimize-autoloader 2>/dev/null || true
 php db_init.php 2>/dev/null || true
+
+systemctl restart php8.2-fpm 2>/dev/null || true
 
 echo '.env y permisos configurados'
 " 2>&1
@@ -211,23 +234,23 @@ echo -e "${GREEN}[OK] .env y permisos configurados${NC}"
 echo ""
 echo -e "${YELLOW}[9/12] Configurando Nginx con optimizaciones...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-cat > /etc/nginx/sites-available/telegram-bot << 'NGINXEOF'
+cat > /etc/nginx/sites-available/telegram-bot << NGINXEOF
 server {
     listen 80;
     server_name $VPS_DOMINIO;
-    root $VPS_DIR;
+    root /var/www/telegram-bot;
     index index.php;
     
     client_max_body_size 50M;
     
     location / {
-        try_files \$uri \$uri/ /index.php?\$query_string;
+        try_files \\\$uri \\\$uri/ /index.php?\\\$query_string;
     }
     
-    location ~ \.php\$ {
+    location ~ \.php\\\$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
+        fastcgi_param SCRIPT_FILENAME \\\$document_root\\\$fastcgi_script_name;
         include fastcgi_params;
         fastcgi_read_timeout 300;
         fastcgi_send_timeout 300;
@@ -257,33 +280,25 @@ echo -e "${GREEN}[OK] Nginx configurado${NC}"
 echo ""
 echo -e "${YELLOW}[10/12] Configurando servicios PERMANENTES (bot nunca se apaga)...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-cat > /etc/systemd/system/telegram-bot.service << 'SERVICEEOF'
+cat > /etc/systemd/system/telegram-bot.service << SERVICEEOF
 [Unit]
 Description=Telegram Bot Service - Permanente
-After=network.target postgresql.service nginx.service
-Wants=postgresql.service nginx.service
+After=network.target postgresql.service php8.2-fpm.service nginx.service
+Wants=postgresql.service php8.2-fpm.service nginx.service
 StartLimitIntervalSec=0
 
 [Service]
-Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=$VPS_DIR
-Environment=PATH=/usr/bin:/usr/local/bin
-EnvironmentFile=$VPS_DIR/.env
-ExecStartPre=/bin/sleep 5
-ExecStart=/usr/bin/php -S 0.0.0.0:8080 -t $VPS_DIR
-Restart=always
-RestartSec=3
-StandardOutput=append:$VPS_DIR/logs/bot_service.log
-StandardError=append:$VPS_DIR/logs/bot_error.log
-WatchdogSec=60
+Type=oneshot
+RemainAfterExit=yes
+User=root
+ExecStart=/bin/bash -c 'systemctl is-active php8.2-fpm && systemctl is-active nginx && echo Bot activo via Nginx+PHP-FPM'
+ExecStartPost=/bin/bash -c 'curl -s https://$VPS_DOMINIO/index.php > /dev/null 2>&1 || true'
 
 [Install]
 WantedBy=multi-user.target
 SERVICEEOF
 
-cat > /etc/systemd/system/telegram-websocket.service << 'WSEOF'
+cat > /etc/systemd/system/telegram-websocket.service << WSEOF
 [Unit]
 Description=Telegram Bot WebSocket Server - Permanente
 After=network.target
@@ -293,28 +308,27 @@ StartLimitIntervalSec=0
 Type=simple
 User=www-data
 Group=www-data
-WorkingDirectory=$VPS_DIR
-EnvironmentFile=$VPS_DIR/.env
-ExecStart=/usr/bin/php $VPS_DIR/websocket_server.php
+WorkingDirectory=/var/www/telegram-bot
+EnvironmentFile=/var/www/telegram-bot/.env
+ExecStart=/usr/bin/php /var/www/telegram-bot/websocket_server.php
 Restart=always
 RestartSec=5
-StandardOutput=append:$VPS_DIR/logs/websocket.log
-StandardError=append:$VPS_DIR/logs/websocket_error.log
+StandardOutput=append:/var/www/telegram-bot/logs/websocket.log
+StandardError=append:/var/www/telegram-bot/logs/websocket_error.log
 
 [Install]
 WantedBy=multi-user.target
 WSEOF
 
-cat > /etc/systemd/system/telegram-bot-keepalive.service << 'KEEPEOF'
+cat > /etc/systemd/system/telegram-bot-keepalive.service << KEEPEOF
 [Unit]
-Description=Telegram Bot Keep Alive - Mantiene bot activo
-After=telegram-bot.service
-Requires=telegram-bot.service
+Description=Telegram Bot Keep Alive - Mantiene servicios activos
+After=network.target
 
 [Service]
 Type=simple
 User=root
-ExecStart=/bin/bash -c 'while true; do systemctl is-active telegram-bot.service || systemctl restart telegram-bot.service; sleep 30; done'
+ExecStart=/bin/bash -c 'while true; do systemctl is-active php8.2-fpm.service || systemctl restart php8.2-fpm.service; systemctl is-active nginx.service || systemctl restart nginx.service; sleep 30; done'
 Restart=always
 RestartSec=10
 
@@ -322,7 +336,7 @@ RestartSec=10
 WantedBy=multi-user.target
 KEEPEOF
 
-cat > /etc/systemd/system/telegram-bot-watcher.timer << 'TIMEREOF'
+cat > /etc/systemd/system/telegram-bot-watcher.timer << TIMEREOF
 [Unit]
 Description=Verificar bot cada minuto
 
@@ -335,21 +349,25 @@ Unit=telegram-bot-watcher.service
 WantedBy=timers.target
 TIMEREOF
 
-cat > /etc/systemd/system/telegram-bot-watcher.service << 'WATCHEREOF'
+cat > /etc/systemd/system/telegram-bot-watcher.service << WATCHEREOF
 [Unit]
 Description=Verificar y reiniciar bot si es necesario
 
 [Service]
 Type=oneshot
-ExecStart=/bin/bash -c 'systemctl is-active telegram-bot.service || systemctl restart telegram-bot.service; systemctl is-active php8.2-fpm.service || systemctl restart php8.2-fpm.service; systemctl is-active nginx.service || systemctl restart nginx.service'
+ExecStart=/bin/bash -c 'systemctl is-active php8.2-fpm.service || systemctl restart php8.2-fpm.service; systemctl is-active nginx.service || systemctl restart nginx.service; curl -s https://$VPS_DOMINIO/index.php > /dev/null 2>&1 || true'
 WATCHEREOF
 
 systemctl daemon-reload
+systemctl enable php8.2-fpm.service
+systemctl enable nginx.service
 systemctl enable telegram-bot.service
 systemctl enable telegram-websocket.service
 systemctl enable telegram-bot-keepalive.service
 systemctl enable telegram-bot-watcher.timer
 
+systemctl restart php8.2-fpm.service
+systemctl restart nginx.service
 systemctl restart telegram-bot.service
 systemctl restart telegram-websocket.service
 systemctl start telegram-bot-keepalive.service
