@@ -163,21 +163,40 @@ echo -e "${GREEN}[OK] Dependencias instaladas${NC}"
 echo ""
 echo -e "${YELLOW}[7/12] Configurando PostgreSQL...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    # Crear usuario y base de datos
     sudo -u postgres psql -c \"CREATE USER bot_user WITH PASSWORD '$DB_PASSWORD';\" 2>/dev/null || sudo -u postgres psql -c \"ALTER USER bot_user WITH PASSWORD '$DB_PASSWORD';\"
     sudo -u postgres psql -c \"CREATE DATABASE telegram_bot OWNER bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -c \"GRANT ALL PRIVILEGES ON DATABASE telegram_bot TO bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -d telegram_bot -c \"GRANT ALL ON SCHEMA public TO bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -d telegram_bot -c \"GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO bot_user;\" 2>/dev/null || true
     sudo -u postgres psql -d telegram_bot -c \"GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO bot_user;\" 2>/dev/null || true
-    echo 'PostgreSQL configurado'
+    sudo -u postgres psql -d telegram_bot -c \"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO bot_user;\" 2>/dev/null || true
+    sudo -u postgres psql -d telegram_bot -c \"ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO bot_user;\" 2>/dev/null || true
+    
+    # IMPORTANTE: Configurar pg_hba.conf para usar MD5 en lugar de scram-sha-256
+    PG_HBA=\$(find /etc/postgresql -name pg_hba.conf | head -1)
+    if [ -n \"\$PG_HBA\" ]; then
+        # Cambiar scram-sha-256 a md5 para compatibilidad
+        sed -i 's/scram-sha-256/md5/g' \$PG_HBA
+        # Agregar reglas para bot_user si no existen
+        grep -q 'bot_user.*md5' \$PG_HBA || echo 'local   telegram_bot    bot_user                                md5' >> \$PG_HBA
+        grep -q 'bot_user.*127.0.0.1.*md5' \$PG_HBA || echo 'host    telegram_bot    bot_user        127.0.0.1/32            md5' >> \$PG_HBA
+    fi
+    
+    # Arreglar servicio de postgresql si tiene configuracion corrupta
+    rm -f /etc/systemd/system/postgresql.service.d/restart.conf 2>/dev/null
+    systemctl daemon-reload
+    systemctl restart postgresql
+    
+    echo 'PostgreSQL configurado con MD5'
 " 2>&1
 echo -e "${GREEN}[OK] PostgreSQL configurado${NC}"
 
 echo ""
 echo -e "${YELLOW}[8/12] Creando archivo .env y configurando permisos...${NC}"
 
-ENV_CONTENT="DATABASE_URL=postgresql://bot_user:${DB_PASSWORD}@localhost:5432/telegram_bot
-PGHOST=localhost
+ENV_CONTENT="DATABASE_URL=postgresql://bot_user:${DB_PASSWORD}@127.0.0.1:5432/telegram_bot
+PGHOST=127.0.0.1
 PGPORT=5432
 PGUSER=bot_user
 PGPASSWORD=${DB_PASSWORD}
@@ -200,24 +219,31 @@ chown -R www-data:www-data /var/www/telegram-bot
 chmod -R 755 /var/www/telegram-bot
 chmod -R 777 /var/www/telegram-bot/logs /var/www/telegram-bot/data /var/www/telegram-bot/Cache 2>/dev/null || true
 
-# Configurar PHP-FPM para cargar variables de entorno
+# Configurar PHP-FPM para cargar variables de entorno - LIMPIAR Y RECREAR
 PHP_FPM_POOL='/etc/php/8.2/fpm/pool.d/www.conf'
 if [ -f \"\$PHP_FPM_POOL\" ]; then
-    grep -q 'clear_env = no' \$PHP_FPM_POOL || echo 'clear_env = no' >> \$PHP_FPM_POOL
+    # Eliminar configuraciones anteriores para evitar duplicados
+    sed -i '/env\[PG/d' \$PHP_FPM_POOL
+    sed -i '/env\[TELEGRAM/d' \$PHP_FPM_POOL
+    sed -i '/env\[REPLIT/d' \$PHP_FPM_POOL
+    sed -i '/env\[CAPTCHA/d' \$PHP_FPM_POOL
+    sed -i '/env\[BRIGHTDATA/d' \$PHP_FPM_POOL
+    sed -i '/clear_env/d' \$PHP_FPM_POOL
     
-    # Agregar variables de entorno directamente al pool de php-fpm
-    grep -q 'env\[TELEGRAM_BOT_TOKEN\]' \$PHP_FPM_POOL || echo 'env[TELEGRAM_BOT_TOKEN] = ${BOT_TOKEN}' >> \$PHP_FPM_POOL
-    grep -q 'env\[TELEGRAM_OWNER_ID\]' \$PHP_FPM_POOL || echo 'env[TELEGRAM_OWNER_ID] = ${OWNER_ID}' >> \$PHP_FPM_POOL
-    grep -q 'env\[PGHOST\]' \$PHP_FPM_POOL || echo 'env[PGHOST] = localhost' >> \$PHP_FPM_POOL
-    grep -q 'env\[PGPORT\]' \$PHP_FPM_POOL || echo 'env[PGPORT] = 5432' >> \$PHP_FPM_POOL
-    grep -q 'env\[PGUSER\]' \$PHP_FPM_POOL || echo 'env[PGUSER] = bot_user' >> \$PHP_FPM_POOL
-    grep -q 'env\[PGPASSWORD\]' \$PHP_FPM_POOL || echo 'env[PGPASSWORD] = ${DB_PASSWORD}' >> \$PHP_FPM_POOL
-    grep -q 'env\[PGDATABASE\]' \$PHP_FPM_POOL || echo 'env[PGDATABASE] = telegram_bot' >> \$PHP_FPM_POOL
-    grep -q 'env\[REPLIT_DEV_DOMAIN\]' \$PHP_FPM_POOL || echo 'env[REPLIT_DEV_DOMAIN] = ${VPS_DOMINIO}' >> \$PHP_FPM_POOL
-    grep -q 'env\[CAPTCHA_SERVICE\]' \$PHP_FPM_POOL || echo 'env[CAPTCHA_SERVICE] = brightdata' >> \$PHP_FPM_POOL
-    grep -q 'env\[BRIGHTDATA_CUSTOMER_ID\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_CUSTOMER_ID] = ${BRIGHTDATA_CUSTOMER_ID}' >> \$PHP_FPM_POOL
-    grep -q 'env\[BRIGHTDATA_ZONE_NAME\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_ZONE_NAME] = ${BRIGHTDATA_ZONE_NAME}' >> \$PHP_FPM_POOL
-    grep -q 'env\[BRIGHTDATA_PASSWORD\]' \$PHP_FPM_POOL || echo 'env[BRIGHTDATA_PASSWORD] = ${BRIGHTDATA_PASSWORD}' >> \$PHP_FPM_POOL
+    # Agregar configuracion limpia con 127.0.0.1
+    echo 'clear_env = no' >> \$PHP_FPM_POOL
+    echo 'env[PGHOST] = 127.0.0.1' >> \$PHP_FPM_POOL
+    echo 'env[PGPORT] = 5432' >> \$PHP_FPM_POOL
+    echo 'env[PGUSER] = bot_user' >> \$PHP_FPM_POOL
+    echo 'env[PGPASSWORD] = ${DB_PASSWORD}' >> \$PHP_FPM_POOL
+    echo 'env[PGDATABASE] = telegram_bot' >> \$PHP_FPM_POOL
+    echo 'env[TELEGRAM_BOT_TOKEN] = ${BOT_TOKEN}' >> \$PHP_FPM_POOL
+    echo 'env[TELEGRAM_OWNER_ID] = ${OWNER_ID}' >> \$PHP_FPM_POOL
+    echo 'env[REPLIT_DEV_DOMAIN] = ${VPS_DOMINIO}' >> \$PHP_FPM_POOL
+    echo 'env[CAPTCHA_SERVICE] = brightdata' >> \$PHP_FPM_POOL
+    echo 'env[BRIGHTDATA_CUSTOMER_ID] = ${BRIGHTDATA_CUSTOMER_ID}' >> \$PHP_FPM_POOL
+    echo 'env[BRIGHTDATA_ZONE_NAME] = ${BRIGHTDATA_ZONE_NAME}' >> \$PHP_FPM_POOL
+    echo 'env[BRIGHTDATA_PASSWORD] = ${BRIGHTDATA_PASSWORD}' >> \$PHP_FPM_POOL
 fi
 
 cd /var/www/telegram-bot
@@ -378,14 +404,80 @@ echo 'Servicios permanentes configurados - El bot NUNCA se apagara'
 echo -e "${GREEN}[OK] Servicios permanentes configurados${NC}"
 
 echo ""
-echo -e "${YELLOW}[11/12] Configurando SSL y Webhook...${NC}"
+echo -e "${YELLOW}[11/12] Configurando SSL, Webhook y auto_setup.php...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
     certbot --nginx -d $VPS_DOMINIO --non-interactive --agree-tos --email admin@$VPS_DOMINIO 2>&1 || echo 'SSL ya configurado o requiere configuracion manual'
+    
+    # Crear auto_setup.php optimizado para VPS (no cambia webhook a Replit)
+    cat > /var/www/telegram-bot/auto_setup.php << 'AUTOSETUPEOF'
+<?php
+require_once __DIR__ . '/config.php';
+
+function autoConfigureWebhook() {
+    \$botToken = getenv('TELEGRAM_BOT_TOKEN');
+    if (empty(\$botToken)) {
+        \$botToken = getBotToken();
+    }
+    if (empty(\$botToken)) {
+        return false;
+    }
+    
+    // En VPS usar siempre el dominio correcto
+    \$domain = '$VPS_DOMINIO';
+    \$webhookConfigFile = __DIR__ . '/webhook_config.json';
+    \$webhookUrl = \"https://{\$domain}/index.php\";
+    
+    \$needsUpdate = true;
+    if (file_exists(\$webhookConfigFile)) {
+        \$config = json_decode(file_get_contents(\$webhookConfigFile), true);
+        if (isset(\$config['domain']) && \$config['domain'] === \$domain) {
+            \$needsUpdate = false;
+        }
+    }
+    
+    if (\$needsUpdate) {
+        \$ch = curl_init(\"https://api.telegram.org/bot{\$botToken}/setWebhook\");
+        curl_setopt(\$ch, CURLOPT_POST, true);
+        curl_setopt(\$ch, CURLOPT_POSTFIELDS, ['url' => \$webhookUrl, 'allowed_updates' => json_encode(['message', 'callback_query'])]);
+        curl_setopt(\$ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt(\$ch, CURLOPT_SSL_VERIFYPEER, false);
+        \$response = curl_exec(\$ch);
+        curl_close(\$ch);
+        \$result = json_decode(\$response, true);
+        if (\$result['ok'] ?? false) {
+            @file_put_contents(\$webhookConfigFile, json_encode(['webhook_url' => \$webhookUrl, 'configured_at' => date('Y-m-d H:i:s'), 'domain' => \$domain], JSON_PRETTY_PRINT));
+            return true;
+        }
+    }
+    return true;
+}
+
+function checkBotConfiguration() {
+    \$errors = [];
+    if (empty(getenv('TELEGRAM_BOT_TOKEN'))) \$errors[] = 'TELEGRAM_BOT_TOKEN no configurado';
+    if (empty(getenv('TELEGRAM_OWNER_ID'))) \$errors[] = 'TELEGRAM_OWNER_ID no configurado';
+    return \$errors;
+}
+?>
+AUTOSETUPEOF
+    
+    # Crear webhook_config.json
+    cat > /var/www/telegram-bot/webhook_config.json << WEBHOOKCONFIGEOF
+{
+    \"webhook_url\": \"https://$VPS_DOMINIO/index.php\",
+    \"configured_at\": \"\$(date '+%Y-%m-%d %H:%M:%S')\",
+    \"domain\": \"$VPS_DOMINIO\"
+}
+WEBHOOKCONFIGEOF
+    
+    chown www-data:www-data /var/www/telegram-bot/auto_setup.php /var/www/telegram-bot/webhook_config.json
+    chmod 644 /var/www/telegram-bot/auto_setup.php
+    chmod 666 /var/www/telegram-bot/webhook_config.json
 " 2>&1
 
-WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php")
+WEBHOOK_RESULT=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook?url=https://$VPS_DOMINIO/index.php&allowed_updates=%5B%22message%22%2C%22callback_query%22%5D")
 echo "Webhook: $WEBHOOK_RESULT"
-echo -e "${GREEN}[OK] SSL y Webhook configurados${NC}"
+echo -e "${GREEN}[OK] SSL, Webhook y auto_setup.php configurados${NC}"
 
 echo ""
 echo -e "${YELLOW}[12/12] Configurando firewall y verificacion final...${NC}"
