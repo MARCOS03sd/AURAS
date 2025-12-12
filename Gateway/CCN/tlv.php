@@ -104,10 +104,8 @@ $messageidtoedit = capture(json_encode($messageidtoedit1), '"message_id":', ',')
 
 antisppre($userId);
 antispFree($userId);
-$rotate = rotate();
-$socks5 = socks5();
 
-$maxRetries = 5;
+$maxRetries = 3;
 $retries = 0;
 $success = false;
 $message = '';
@@ -116,8 +114,6 @@ $result = '';
 $lastError = '';
 
 while ($retries < $maxRetries && !$success) {
-    $socks5 = socks5();
-    $rotate = rotate();
     
     bot('editMessageText',[
         'chat_id'=>$chatId,
@@ -146,22 +142,6 @@ while ($retries < $maxRetries && !$success) {
     $cookies = tempnam(sys_get_temp_dir(), 'cookie');
 
     $ch = curl_init();
-    $socks5_trimmed = trim($socks5 ?? '');
-    $rotate_trimmed = trim($rotate ?? '');
-    
-    if (!empty($socks5_trimmed)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5_trimmed);
-        $proxyParts = explode(':', $socks5_trimmed);
-        $proxyPort = isset($proxyParts[1]) ? (int)$proxyParts[1] : 0;
-        if (in_array($proxyPort, [1080, 1081, 9050, 9150])) {
-            curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5);
-        } else {
-            curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);
-        }
-        if (!empty($rotate_trimmed)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate_trimmed);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/csrf');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HEADER, 1);
@@ -207,12 +187,6 @@ while ($retries < $maxRetries && !$success) {
     }
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/apollo');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HEADER, 1);
@@ -248,12 +222,6 @@ while ($retries < $maxRetries && !$success) {
     $order_sig = trim(strip_tags(getStr($result, 'set-cookie: wf-order-id.sig=', ';')));
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://munstertint.ie/checkout');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
@@ -271,12 +239,6 @@ while ($retries < $maxRetries && !$success) {
     curl_close($ch);
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/apollo');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
@@ -302,12 +264,6 @@ while ($retries < $maxRetries && !$success) {
     curl_close($ch);
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/apollo');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
@@ -358,12 +314,6 @@ while ($retries < $maxRetries && !$success) {
     }
 
     $ch = curl_init();
-    if (!empty($socks5)) {
-        curl_setopt($ch, CURLOPT_PROXY, $socks5);
-        if (!empty($rotate)) {
-            curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-        }
-    }
     curl_setopt($ch, CURLOPT_URL, 'https://www.munstertint.ie/.wf_graphql/apollo');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
@@ -445,7 +395,7 @@ bot('editMessageText',[
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Type: <code>$type - $brand - $scheme</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Bank: <code>$bank</code> 
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy: <code>".(!empty($socks5) ? "Active" : "Direct")."</code> 
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card Check info: Proxy: <code>Direct</code> 
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Time: <code>$tiempo</code> | Gate: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>",
