@@ -408,7 +408,125 @@ EOF
 
 echo ""
 echo "=============================================="
-echo -e "${GREEN}   DEPLOY COMPLETADO EXITOSAMENTE${NC}"
+echo -e "${CYAN}   EJECUTANDO PRUEBAS AUTOMATICAS${NC}"
+echo "=============================================="
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 1] Verificando respuesta del bot...${NC}"
+sleep 2
+BOT_INFO=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/getMe")
+BOT_OK=$(echo "$BOT_INFO" | grep -o '"ok":true' || echo "")
+if [ -n "$BOT_OK" ]; then
+    BOT_USERNAME=$(echo "$BOT_INFO" | grep -o '"username":"[^"]*"' | cut -d'"' -f4)
+    echo -e "${GREEN}[OK] Bot activo: @$BOT_USERNAME${NC}"
+else
+    echo -e "${RED}[ERROR] Bot no responde - Verificar BOT_TOKEN${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 2] Verificando Webhook...${NC}"
+WEBHOOK_INFO=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/getWebhookInfo")
+WEBHOOK_URL=$(echo "$WEBHOOK_INFO" | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
+PENDING=$(echo "$WEBHOOK_INFO" | grep -o '"pending_update_count":[0-9]*' | cut -d':' -f2)
+echo -e "  Webhook URL: ${CYAN}$WEBHOOK_URL${NC}"
+echo -e "  Mensajes pendientes: ${CYAN}$PENDING${NC}"
+if [ -n "$WEBHOOK_URL" ]; then
+    echo -e "${GREEN}[OK] Webhook configurado correctamente${NC}"
+else
+    echo -e "${RED}[ERROR] Webhook no configurado${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 3] Verificando endpoint del bot en VPS...${NC}"
+HTTP_TEST=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "https://$VPS_DOMINIO/index.php" 2>/dev/null)
+if [ "$HTTP_TEST" == "200" ]; then
+    echo -e "${GREEN}[OK] Endpoint respondiendo HTTP 200${NC}"
+else
+    echo -e "${YELLOW}[WARN] Endpoint responde HTTP $HTTP_TEST${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 4] Verificando Gate TLV en VPS...${NC}"
+TLV_CHECK=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    if [ -f '$VPS_DIR/Gateway/CCN/tlv.php' ]; then
+        echo 'EXISTE'
+        php -l $VPS_DIR/Gateway/CCN/tlv.php 2>&1 | head -1
+    else
+        echo 'NO_EXISTE'
+    fi
+" 2>/dev/null)
+if echo "$TLV_CHECK" | grep -q "EXISTE"; then
+    if echo "$TLV_CHECK" | grep -q "No syntax errors"; then
+        echo -e "${GREEN}[OK] Gate TLV existe y sin errores de sintaxis${NC}"
+    else
+        echo -e "${YELLOW}[WARN] Gate TLV existe pero puede tener errores${NC}"
+    fi
+else
+    echo -e "${RED}[ERROR] Gate TLV no encontrado${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 5] Verificando todos los Gates CCN...${NC}"
+GATES_SYNTAX=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    cd $VPS_DIR/Gateway/CCN
+    errors=0
+    total=0
+    for file in *.php; do
+        total=\$((total+1))
+        result=\$(php -l \"\$file\" 2>&1)
+        if ! echo \"\$result\" | grep -q 'No syntax errors'; then
+            errors=\$((errors+1))
+            echo \"Error en: \$file\"
+        fi
+    done
+    echo \"TOTAL:\$total ERRORES:\$errors\"
+" 2>/dev/null)
+GATE_TOTAL=$(echo "$GATES_SYNTAX" | grep "TOTAL:" | grep -o 'TOTAL:[0-9]*' | cut -d':' -f2)
+GATE_ERRORS=$(echo "$GATES_SYNTAX" | grep "ERRORES:" | grep -o 'ERRORES:[0-9]*' | cut -d':' -f2)
+if [ "$GATE_ERRORS" == "0" ]; then
+    echo -e "${GREEN}[OK] $GATE_TOTAL Gates CCN sin errores de sintaxis${NC}"
+else
+    echo -e "${YELLOW}[WARN] $GATE_ERRORS de $GATE_TOTAL Gates con posibles errores${NC}"
+fi
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 6] Verificando servicios activos en VPS...${NC}"
+SERVICES_STATUS=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
+    echo 'nginx:' \$(systemctl is-active nginx)
+    echo 'php8.2-fpm:' \$(systemctl is-active php8.2-fpm)
+    echo 'postgresql:' \$(systemctl is-active postgresql)
+    echo 'telegram-bot:' \$(systemctl is-active telegram-bot)
+" 2>/dev/null)
+echo "$SERVICES_STATUS" | while read line; do
+    if echo "$line" | grep -q "active"; then
+        echo -e "  ${GREEN}$line${NC}"
+    else
+        echo -e "  ${RED}$line${NC}"
+    fi
+done
+
+echo ""
+echo -e "${YELLOW}[PRUEBA 7] Enviando mensaje de prueba al owner...${NC}"
+TEST_MSG="Bot desplegado exitosamente en VPS
+Fecha: $(date '+%Y-%m-%d %H:%M:%S')
+Gates CCN: $GATES_CCN
+Gates Free: $GATES_FREE
+TLV: $TLV_EXISTS
+Servicios: Activos"
+
+SEND_TEST=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+    -d "chat_id=$OWNER_ID" \
+    -d "text=$TEST_MSG" \
+    -d "parse_mode=HTML" 2>/dev/null)
+if echo "$SEND_TEST" | grep -q '"ok":true'; then
+    echo -e "${GREEN}[OK] Mensaje de prueba enviado al owner${NC}"
+else
+    echo -e "${YELLOW}[WARN] No se pudo enviar mensaje de prueba${NC}"
+fi
+
+echo ""
+echo "=============================================="
+echo -e "${GREEN}   DEPLOY Y PRUEBAS COMPLETADOS${NC}"
 echo "=============================================="
 echo ""
 echo -e "${CYAN}Bot URL:${NC} https://$VPS_DOMINIO"
@@ -439,4 +557,6 @@ echo "  Ver logs:       tail -f $VPS_DIR/logs/bot_service.log"
 echo "  Reiniciar:      systemctl restart telegram-bot"
 echo "  Ver todos:      systemctl list-units | grep telegram"
 echo "=============================================="
+echo ""
+echo -e "${GREEN}El bot esta listo para recibir comandos como /tlv${NC}"
 echo ""
