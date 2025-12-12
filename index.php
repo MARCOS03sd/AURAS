@@ -3,7 +3,8 @@ ini_set("log_errors", TRUE);
 ini_set("error_log", "./error_log.txt");
 
 //error_reporting(E_ALL);
-ignore_user_abort(true); // optional
+ignore_user_abort(true);
+set_time_limit(0);
 
 // Auto-configuración del webhook y base de datos al iniciar
 require_once __DIR__ . '/config.php';
@@ -28,6 +29,11 @@ if (!headers_sent()) {
     header("Content-Length: $size");
     ob_end_flush();
     flush();
+}
+
+// Liberar la conexión con Telegram inmediatamente para permitir peticiones concurrentes
+if (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
 }
 
 

@@ -88,7 +88,7 @@ $messageidtoedit1 = bot('sendMessage', [
 'parse_mode'=>'HTML',
     'text' =>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>WAIT A FEW SECONDS 🟥</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -115,13 +115,16 @@ $lastError = '';
 
 while ($retries < $maxRetries && !$success) {
     
+    $colorEmojis = ['🟧', '🟪', '🟦'];
+    $currentColor = $colorEmojis[$retries % count($colorEmojis)];
+    
     bot('editMessageText',[
         'chat_id'=>$chatId,
         'disable_web_page_preview' => true,
         'message_id'=>$messageidtoedit,
         'text'=>"<b>[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gate Auth: >_ $-Stripe Auth
 ━━━━━━━━━━━━━━━━
-[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... (Attempt ".($retries+1)."/$maxRetries)</code>
+[<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Status: <code>PROCESSING... (Attempt ".($retries+1)."/$maxRetries) $currentColor</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Gateway: <code>$NameGater</code>
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Card: <code>$cc|$mes|$ano|$cvv</code> 
 ━━━━━━━━━━━━━━━━
@@ -371,13 +374,13 @@ $res_live = array(
 );
 
 if(in_array($message1, $res_live)){
-    $status = "Approved!";
+    $status = "Approved! 🟩";
     $response = "$message";
 }elseif(!empty($result) && substr_count($result, '"ok":true,')){
-    $status = "Approved!";
+    $status = "Approved! 🟩";
     $response = "Approved!";
 }else{
-    $status = "[ DECLINED ]";
+    $status = "[ DECLINED ] ❌";
     $response = "$message ($message1)";
 }
 

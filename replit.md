@@ -93,6 +93,23 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 -   **Validation Tool:** `validate_proxies.php` - Script to test and filter working proxies
 -   **VPS Migration:** Complete guide in `INSTRUCCIONES_VPS_HOSTINGER.md`
 
+## Recent Changes (December 2025)
+
+### TLV Gate - Color Buttons Added
+-   **Archivo:** `Gateway/CCN/tlv.php`
+-   **Cambios:**
+    -   Agregado emoji 🟥 al mensaje inicial de "WAIT A FEW SECONDS"
+    -   Agregados emojis de color rotativos (🟧, 🟪, 🟦) durante el procesamiento
+    -   Agregados emojis de estado final: 🟩 para Approved, ❌ para Declined
+    -   Ahora el TLV tiene botones de color igual que el gate .ZS
+
+### Bug Fix - Multiple User Requests
+-   **Archivo:** `index.php`
+-   **Cambios:**
+    -   Agregado `set_time_limit(0)` para evitar timeouts en peticiones largas
+    -   Agregado `fastcgi_finish_request()` para liberar la conexión con Telegram inmediatamente
+    -   Esto permite que el bot procese múltiples peticiones de diferentes usuarios simultáneamente
+
 ## External Dependencies
 -   **Telegram Bot API:** Primary interaction platform.
 -   **PostgreSQL:** Replit's integrated database for all persistent data storage.
