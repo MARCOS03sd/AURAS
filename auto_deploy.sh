@@ -176,7 +176,7 @@ echo -e "${GREEN}[OK] PostgreSQL configurado${NC}"
 echo ""
 echo -e "${YELLOW}[8/12] Creando archivo .env y configurando permisos...${NC}"
 sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-cat > $VPS_DIR/.env << 'ENVEOF'
+cat > $VPS_DIR/.env << ENVEOF
 DATABASE_URL=postgresql://bot_user:$DB_PASSWORD@localhost:5432/telegram_bot
 PGHOST=localhost
 PGPORT=5432
@@ -188,6 +188,10 @@ TELEGRAM_OWNER_ID=$OWNER_ID
 REPLIT_DEV_DOMAIN=$VPS_DOMINIO
 BOT_TOKEN=$BOT_TOKEN
 OWNER_ID=$OWNER_ID
+CAPTCHA_SERVICE=brightdata
+BRIGHTDATA_CUSTOMER_ID=$BRIGHTDATA_CUSTOMER_ID
+BRIGHTDATA_ZONE_NAME=$BRIGHTDATA_ZONE_NAME
+BRIGHTDATA_PASSWORD=$BRIGHTDATA_PASSWORD
 ENVEOF
 chmod 600 $VPS_DIR/.env
 
