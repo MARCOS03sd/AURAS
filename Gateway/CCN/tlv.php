@@ -1,4 +1,4 @@
-<?php
+OK <?php
 list($cmd) = explode(" ", $message);
 if($cmd == "/tlv" or $cmd == ".tlv" or $cmd == "!tlv"){
 

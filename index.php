@@ -3918,7 +3918,9 @@ function Dcred($userId)
 }
 
 function cmd($text, $tx){ 
+    if(empty($text)) return false;
     $comand = explode(" ", $text);
+    if(empty($comand[0]) || !isset($comand[0][0])) return false;
     if (!is_numeric($comand[0][0]) && !ctype_alpha($comand[0][0]) && substr($comand[0], 1) == $tx) return true;
     return false;
 }
