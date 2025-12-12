@@ -1289,18 +1289,31 @@ function generar_correo_aleatorio() {
 
 
 function ProxyStateR_S() {
-    global $socks5, $rotate, $chatId, $messageidtoedit, $message_id; 
+    global $chatId, $messageidtoedit, $message_id; 
+    
+    $socks5 = ProxyManager::getSocks5();
+    $rotate = ProxyManager::getRotate();
     
     $url = "https://httpbin.org/ip"; 
     
     $ch = curl_init();
-    curl_setopt($ch, CURLOPT_PROXY, $socks5);
-    curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate); 
+    if (!empty($socks5)) {
+        curl_setopt($ch, CURLOPT_PROXY, $socks5);
+    }
+    if (!empty($rotate)) {
+        curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate); 
+    }
     curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); 
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
     
-    $ip1 = curl_exec($ch); 
-    if (empty($ip1)) { 
+    $ip1 = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    
+    if (empty($ip1) || $httpCode != 200) { 
         bot('editMessageText', [
             'chat_id' => $chatId,
             'message_id' => $messageidtoedit,
@@ -2153,81 +2166,20 @@ global $message_id,$chatId,$roles;
 
 
 
-function BotProxyUser(){
-    $http_proxy = explode("\n", file_get_contents('BotProxyUser.txt'));
-    if (isset($http_proxy)) { 
-        return $http_proxy[array_rand($http_proxy)]; 
-    } else {
-        return false;
-    }
-}
-function BotProxyUrl(){
-    $http_proxy = explode("\n", file_get_contents('BotProxyUrl.txt'));
-    if (isset($http_proxy)) { 
-        return $http_proxy[array_rand($http_proxy)]; 
-    } else {
-        return false;
-    }
-}
-function Rotate_V2(){
-    $http_proxy = explode("\n", file_get_contents('rotate.txt'));
-    if (isset($http_proxy)) { 
-        return $http_proxy[array_rand($http_proxy)]; 
-    } else {
-        return false;
-    }
-}
-
-
-function socks5(){
-    $http_proxy = explode("\n", file_get_contents('soip.txt'));
-    if (isset($http_proxy)) { 
-        return $http_proxy[array_rand($http_proxy)]; 
-    } else {
-        return false;
-    }
-}
-
-function rotate()
-{
-    $retry = 0;
-
-    start:
-    if ($retry > 10) {
-    return $rotate;
-    }
-
-    $rotate = Rotate_V2();
-    $socks5 = socks5();
-
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_PROXY, $socks5);
-    curl_setopt($ch, CURLOPT_PROXYUSERPWD, $rotate);
-    curl_setopt($ch, CURLOPT_URL, 'https://www.netflix.com/login');
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
-    $headers = array();
-    $headers[] = 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36';
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER,1);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-    curl_setopt($ch, CURLOPT_TIMEOUT,10);
-    $curl = curl_exec($ch);
-
-    if (empty($curl)) {
-        $retry++;
-        goto start;
-    }
-
-    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    if ($http_code != 200) {
-        $retry++;
-        goto start;
-    }
-
-    return $rotate;
-}
+// =====================================================
+// FUNCIONES DE PROXY - CENTRALIZADAS EN ProxyManager.php
+// =====================================================
+// Las siguientes funciones ahora están definidas en ProxyManager.php:
+// - socks5() -> ProxyManager::getSocks5()
+// - rotate() -> ProxyManager::getRotate()
+// - Rotate_V2() -> ProxyManager::getRotate()
+// - BotProxyUser() -> ProxyManager::getRotate()
+// - BotProxyUrl() -> ProxyManager::getSocks5()
+// - getRandomProxy() -> ProxyManager::getProxy()
+// - setupCurlProxy() -> Configura proxy en curl handle
+//
+// Ver ProxyManager.php para la implementación completa
+// =====================================================
 
 
 function StuGta($Gas){

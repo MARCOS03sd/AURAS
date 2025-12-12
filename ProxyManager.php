@@ -122,6 +122,7 @@ class ProxyManager {
     
     /**
      * Carga proxies desde archivo
+     * Filtra líneas vacías y comentarios (líneas que empiezan con #)
      */
     private static function loadProxies($file) {
         $basePath = defined('BOT_ROOT') ? BOT_ROOT . '/' : __DIR__ . '/';
@@ -134,15 +135,16 @@ class ProxyManager {
             $fullPath = $file;
         }
         
-        $content = file_get_contents($fullPath);
+        $content = @file_get_contents($fullPath);
         if (empty($content)) {
             return [];
         }
         
         $proxies = explode("\n", $content);
-        return array_filter($proxies, function($p) {
-            return !empty(trim($p));
-        });
+        return array_values(array_filter($proxies, function($p) {
+            $p = trim($p);
+            return !empty($p) && $p[0] !== '#';
+        }));
     }
     
     /**

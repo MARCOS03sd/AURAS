@@ -76,12 +76,20 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
     -   `verificar_vps.sh` - Ver estado del bot en VPS
     -   `VPS_DEPLOY_STATUS.md` - Documento de estado completo
 
-## Proxy System (Updated December 2024)
+## Proxy System (Updated December 2025)
 -   **ProxyManager.php:** Centralized proxy management with validation, rotation, and fallback.
+    - Todas las funciones de proxy (`socks5()`, `rotate()`, `Rotate_V2()`, `BotProxyUser()`, `BotProxyUrl()`) están centralizadas aquí
+    - Filtra automáticamente comentarios (líneas que empiezan con #) de archivos de proxy
+    - Incluye fallback a variables de entorno `DEFAULT_PROXY` y `PROXY_AUTH`
 -   **Proxy Files:**
-    -   `proxies.txt`: List of HTTP proxies
-    -   `soip.txt`: SOCKS5/HTTP proxy servers
-    -   `rotate.txt`: Authentication credentials for rotating proxies
+    -   `proxies.txt`: List of HTTP proxies (99 proxies disponibles)
+    -   `soip.txt`: SOCKS5/HTTP proxy servers validados (13 proxies activos)
+    -   `rotate.txt`: Authentication credentials for rotating proxies (formato: usuario:contraseña)
+-   **Funciones Globales Disponibles:**
+    -   `socks5()` - Obtiene proxy aleatorio de soip.txt
+    -   `rotate()` - Obtiene credenciales de rotación
+    -   `setupCurlProxy($ch)` - Configura proxy en curl handle automáticamente
+    -   `getRandomProxy()` - Obtiene proxy aleatorio de proxies.txt
 -   **Validation Tool:** `validate_proxies.php` - Script to test and filter working proxies
 -   **VPS Migration:** Complete guide in `INSTRUCCIONES_VPS_HOSTINGER.md`
 
