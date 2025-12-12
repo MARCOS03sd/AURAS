@@ -1869,54 +1869,25 @@ function antisppre($userID){
         }
         
 function bininfo($bin) {
-    global $base_bot;
-    $base_bot->conectar();
-    $query = "SELECT * FROM bins WHERE bin='$bin' LIMIT 1";
-    $result = $base_bot->consulta($query);
+    global $base_bot, $roles;
     
-    if (!empty($result[0]['bin'])) {
-        return $result[0];
-    }
+    $countryEmojis = [
+        'US' => '🇺🇸', 'CA' => '🇨🇦', 'GB' => '🇬🇧', 'MX' => '🇲🇽', 'BR' => '🇧🇷',
+        'AR' => '🇦🇷', 'CO' => '🇨🇴', 'CL' => '🇨🇱', 'PE' => '🇵🇪', 'VE' => '🇻🇪',
+        'ES' => '🇪🇸', 'FR' => '🇫🇷', 'DE' => '🇩🇪', 'IT' => '🇮🇹', 'PT' => '🇵🇹',
+        'AU' => '🇦🇺', 'NZ' => '🇳🇿', 'JP' => '🇯🇵', 'CN' => '🇨🇳', 'IN' => '🇮🇳',
+        'RU' => '🇷🇺', 'KR' => '🇰🇷', 'SA' => '🇸🇦', 'AE' => '🇦🇪', 'ZA' => '🇿🇦',
+        'NL' => '🇳🇱', 'BE' => '🇧🇪', 'SE' => '🇸🇪', 'NO' => '🇳🇴', 'DK' => '🇩🇰',
+        'FI' => '🇫🇮', 'PL' => '🇵🇱', 'CH' => '🇨🇭', 'AT' => '🇦🇹', 'IE' => '🇮🇪',
+        'TR' => '🇹🇷', 'GR' => '🇬🇷', 'IL' => '🇮🇱', 'EG' => '🇪🇬', 'NG' => '🇳🇬',
+        'PH' => '🇵🇭', 'TH' => '🇹🇭', 'VN' => '🇻🇳', 'ID' => '🇮🇩', 'MY' => '🇲🇾',
+        'SG' => '🇸🇬', 'HK' => '🇭🇰', 'TW' => '🇹🇼', 'PK' => '🇵🇰', 'BD' => '🇧🇩',
+        'EC' => '🇪🇨', 'UY' => '🇺🇾', 'PY' => '🇵🇾', 'BO' => '🇧🇴', 'CR' => '🇨🇷',
+        'PA' => '🇵🇦', 'GT' => '🇬🇹', 'HN' => '🇭🇳', 'SV' => '🇸🇻', 'NI' => '🇳🇮',
+        'DO' => '🇩🇴', 'PR' => '🇵🇷', 'CU' => '🇨🇺', 'JM' => '🇯🇲', 'TT' => '🇹🇹',
+    ];
     
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_URL, "https://lookup.binlist.net/" . $bin);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Accept-Version: 3'));
-    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-    $response = curl_exec($ch);
-    curl_close($ch);
-    
-    $data = json_decode($response, true);
-    
-    if ($data && isset($data['scheme'])) {
-        $countryEmojis = [
-            'US' => '🇺🇸', 'CA' => '🇨🇦', 'GB' => '🇬🇧', 'MX' => '🇲🇽', 'BR' => '🇧🇷',
-            'AR' => '🇦🇷', 'CO' => '🇨🇴', 'CL' => '🇨🇱', 'PE' => '🇵🇪', 'VE' => '🇻🇪',
-            'ES' => '🇪🇸', 'FR' => '🇫🇷', 'DE' => '🇩🇪', 'IT' => '🇮🇹', 'PT' => '🇵🇹',
-            'AU' => '🇦🇺', 'NZ' => '🇳🇿', 'JP' => '🇯🇵', 'CN' => '🇨🇳', 'IN' => '🇮🇳',
-            'RU' => '🇷🇺', 'KR' => '🇰🇷', 'SA' => '🇸🇦', 'AE' => '🇦🇪', 'ZA' => '🇿🇦',
-            'NL' => '🇳🇱', 'BE' => '🇧🇪', 'SE' => '🇸🇪', 'NO' => '🇳🇴', 'DK' => '🇩🇰',
-            'FI' => '🇫🇮', 'PL' => '🇵🇱', 'CH' => '🇨🇭', 'AT' => '🇦🇹', 'IE' => '🇮🇪',
-            'TR' => '🇹🇷', 'GR' => '🇬🇷', 'IL' => '🇮🇱', 'EG' => '🇪🇬', 'NG' => '🇳🇬',
-            'PH' => '🇵🇭', 'TH' => '🇹🇭', 'VN' => '🇻🇳', 'ID' => '🇮🇩', 'MY' => '🇲🇾',
-            'SG' => '🇸🇬', 'HK' => '🇭🇰', 'TW' => '🇹🇼', 'PK' => '🇵🇰', 'BD' => '🇧🇩',
-        ];
-        $countryCode = $data['country']['alpha2'] ?? '';
-        $emoji = $countryEmojis[$countryCode] ?? '🏳️';
-        
-        return [
-            'bin' => $bin,
-            'type' => ucfirst($data['type'] ?? 'Unknown'),
-            'bank' => $data['bank']['name'] ?? 'Unknown',
-            'brand' => ucfirst($data['scheme'] ?? 'Unknown'),
-            'level' => $data['brand'] ?? 'Unknown',
-            'country' => $data['country']['name'] ?? 'Unknown',
-            'Emoji' => $emoji
-        ];
-    }
-    
-    return [
+    $defaultResult = [
         'bin' => $bin,
         'type' => 'Unknown',
         'bank' => 'Unknown',
@@ -1925,6 +1896,133 @@ function bininfo($bin) {
         'country' => 'Unknown',
         'Emoji' => '🏳️'
     ];
+    
+    if(empty($bin) || !ctype_digit($bin) || strlen($bin) < 6) {
+        return $defaultResult;
+    }
+    
+    $bin = substr($bin, 0, 6);
+    
+    $base_bot->conectar();
+    $binEscaped = pg_escape_string($roles, $bin);
+    $query = "SELECT * FROM bins WHERE bin='$binEscaped' LIMIT 1";
+    $result = $base_bot->consulta($query);
+    
+    if (!empty($result[0]['bin'])) {
+        return $result[0];
+    }
+    
+    $binData = null;
+    
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, "https://lookup.binlist.net/" . $bin);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array('Accept-Version: 3'));
+    curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    
+    if ($httpCode == 200 && !empty($response)) {
+        $data = json_decode($response, true);
+        if ($data && isset($data['scheme'])) {
+            $countryCode = $data['country']['alpha2'] ?? '';
+            $binData = [
+                'bin' => $bin,
+                'type' => ucfirst($data['type'] ?? 'Unknown'),
+                'bank' => $data['bank']['name'] ?? 'Unknown',
+                'brand' => ucfirst($data['scheme'] ?? 'Unknown'),
+                'level' => $data['brand'] ?? 'Unknown',
+                'country' => $data['country']['name'] ?? 'Unknown',
+                'Emoji' => $countryEmojis[$countryCode] ?? '🏳️'
+            ];
+        }
+    }
+    
+    if (!$binData) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, "https://data.handyapi.com/bin/" . $bin);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+            'Accept: application/json',
+            'User-Agent: Mozilla/5.0'
+        ));
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        
+        if ($httpCode == 200 && !empty($response)) {
+            $data = json_decode($response, true);
+            if ($data && isset($data['Scheme'])) {
+                $countryCode = $data['Country']['A2'] ?? '';
+                $binData = [
+                    'bin' => $bin,
+                    'type' => ucfirst($data['Type'] ?? 'Unknown'),
+                    'bank' => $data['Issuer'] ?? 'Unknown',
+                    'brand' => ucfirst($data['Scheme'] ?? 'Unknown'),
+                    'level' => $data['CardTier'] ?? 'Unknown',
+                    'country' => $data['Country']['Name'] ?? 'Unknown',
+                    'Emoji' => $countryEmojis[$countryCode] ?? '🏳️'
+                ];
+            }
+        }
+    }
+    
+    if (!$binData) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, "https://bins.antipublic.cc/bins/" . $bin);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+            'Accept: application/json',
+            'User-Agent: Mozilla/5.0'
+        ));
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        
+        if ($httpCode == 200 && !empty($response)) {
+            $data = json_decode($response, true);
+            if ($data && isset($data['brand'])) {
+                $countryCode = $data['country_code'] ?? '';
+                $binData = [
+                    'bin' => $bin,
+                    'type' => ucfirst($data['type'] ?? 'Unknown'),
+                    'bank' => $data['bank'] ?? 'Unknown',
+                    'brand' => ucfirst($data['brand'] ?? 'Unknown'),
+                    'level' => $data['level'] ?? 'Unknown',
+                    'country' => $data['country'] ?? 'Unknown',
+                    'Emoji' => $countryEmojis[$countryCode] ?? '🏳️'
+                ];
+            }
+        }
+    }
+    
+    if ($binData) {
+        try {
+            $insertQuery = "INSERT INTO bins (bin, type, bank, brand, level, country, \"Emoji\") 
+                           VALUES ('".pg_escape_string($roles, $binData['bin'])."', 
+                                   '".pg_escape_string($roles, $binData['type'])."',
+                                   '".pg_escape_string($roles, $binData['bank'])."',
+                                   '".pg_escape_string($roles, $binData['brand'])."',
+                                   '".pg_escape_string($roles, $binData['level'])."',
+                                   '".pg_escape_string($roles, $binData['country'])."',
+                                   '".pg_escape_string($roles, $binData['Emoji'])."')
+                           ON CONFLICT (bin) DO NOTHING";
+            @pg_query($roles, $insertQuery);
+        } catch (Exception $e) {
+        }
+        return $binData;
+    }
+    
+    return $defaultResult;
 }
 
 #..... Verifcador Chat...#
