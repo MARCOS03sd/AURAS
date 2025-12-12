@@ -2847,6 +2847,51 @@ $free = json_encode($keyboard);
         }
 
 #ENd #
+
+if ($cdata2 == "showcmds"){
+if ($queryOriginId != $queryUserId) {
+    $response = "Access denied, use your own buttons";
+    answerCallbackQuery($queryId, $response, true);
+    exit;
+}
+
+$keyboard = ['inline_keyboard'=>[
+     [
+        ['text'=>'⚡ Gateway','callback_data'=>"tpgate"],
+        ['text'=> '🛠️ Tools','callback_data'=>"tool"]
+     ],
+     [
+        ['text'=>'👤 Mi Perfil','callback_data'=>"myprofile"],
+        ['text'=>"🌐 Idioma",'callback_data'=>"Language"]
+     ],
+     [
+        ['text' => '📢 Canal', 'url' => 'https://t.me/+GlywyMVHJbMzYzgx'],
+        ['text' => '👺 Grupo', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']
+     ]
+],'resize_keyboard'=>true];
+
+$gd_result = @pg_query($roles, "SELECT COUNT(*) as total FROM gater_status");
+$gd = 0;
+if ($gd_result) {
+    $row = pg_fetch_assoc($gd_result);
+    $gd = $row['total'] ?? 0;
+}
+
+$freecommands = urlencode("<b>
+╔══════════════════════════════╗
+║      👺 𝐉𝐑𝐔𝐌𝐀 𝐂𝐇𝐊 𝐁𝐎𝐓 👺      
+╠══════════════════════════════╣
+║  🔥 Premium CC Checker Bot
+║  ⚡ Fast & Reliable Gates
+║  💎 Multiple Payment Gateways
+╠══════════════════════════════╣
+║  📊 Gateways: <code>$gd</code>
+║  👋 Usa los botones para navegar
+╚══════════════════════════════╝</b>");
+$free = json_encode($keyboard);
+        file_get_contents("$website/editMessageText?chat_id=$cchatid2&text=$freecommands&message_id=$cmessage_id2&parse_mode=HTML&reply_markup=$free");
+}
+
 if ($cdata2 == "return"){
 if ($queryOriginId != $queryUserId) {
     $response = "Access denied, use your own buttons";

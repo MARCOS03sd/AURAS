@@ -26,12 +26,6 @@ $imagenes = array();
     
     if (strpos($message, "/start")===0 or strpos($message, "!start")===0 or strpos($message, ".start")===0){
     sendaction($chatId, typing);
-    
-    $startParam = trim(str_replace(['/start', '!start', '.start'], '', $message));
-    
-    if ($startParam === 'cmds') {
-        $message = '/cmds';
-    } else {
   
     date_default_timezone_set('America/New_York');
     $currentTime = date("h:i A");
@@ -58,7 +52,7 @@ $imagenes = array();
     $startKeyboard = json_encode([
         'inline_keyboard' => [
             [
-                ['text' => '📋 Ver Comandos (/cmds)', 'url' => 'https://t.me/IRUMACHK_BOT?start=cmds']
+                ['text' => '📋 Ver Comandos', 'callback_data' => 'showcmds']
             ],
             [
                 ['text' => '👺 Grupo Principal', 'url' => 'https://t.me/+nRc3oRuMWLMxNzkx']
@@ -77,7 +71,6 @@ $imagenes = array();
         'parse_mode' => 'HTML',
         'reply_markup' => $startKeyboard
     ]);
-    }
 }
 
 if (strpos($message, "/myid")===0 or strpos($message, "!myid")===0 or strpos($message, ".myid")===0 or strpos($message, "/id")===0 or strpos($message, "!id")===0 or strpos($message, ".id")===0 or strpos($message, "/me")===0 or strpos($message, "!me")===0 or strpos($message, ".me")===0){
