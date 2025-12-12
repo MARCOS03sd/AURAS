@@ -4,7 +4,7 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
-packages = ["sshpass", "rsync", "openssh", "zip", "unzip"]
+packages = ["sshpass", "rsync", "openssh", "zip", "unzip", "sc"]
 
 [workflows]
 

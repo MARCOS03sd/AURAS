@@ -1,5 +1,5 @@
 {
-    "last_deploy": "2025-12-12 23:09:53",
+    "last_deploy": "2025-12-12 23:48:39",
     "vps_ip": "85.31.233.46",
     "domain": "devsuroeoer.hopto.org",
     "status": "success",
@@ -8,5 +8,18 @@
     "gates_free": 9,
     "tlv_gate": "SI",
     "http_status": "200",
-    "services": "active active active active "
+    "services": "active active active active ",
+    "brightdata_proxy": {
+        "host": "brd.superproxy.io",
+        "port": "33335",
+        "customer": "hl_f5d63f0f",
+        "zone": "web_unlocker"
+    },
+    "pruebas_automaticas": {
+        "proxy_local": "pending",
+        "proxy_vps": "pending",
+        "bot_responde": "pending",
+        "webhook": "pending",
+        "servicios_24_7": "pending"
+    }
 }
