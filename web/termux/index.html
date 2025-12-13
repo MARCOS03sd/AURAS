@@ -88,12 +88,21 @@
             border-radius: 20px;
         }
 
+        .status-indicator.disconnected {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
         .status-dot {
             width: 8px;
             height: 8px;
             background: var(--accent-green);
             border-radius: 50%;
             animation: pulse 2s infinite;
+        }
+
+        .status-dot.disconnected {
+            background: var(--accent-red);
         }
 
         @keyframes pulse {
@@ -196,7 +205,7 @@
         }
 
         .terminal-body {
-            height: 400px;
+            height: 500px;
             overflow-y: auto;
             padding: 20px;
             font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
@@ -219,6 +228,8 @@
 
         .terminal-line {
             margin-bottom: 4px;
+            white-space: pre-wrap;
+            word-break: break-all;
         }
 
         .prompt {
@@ -253,6 +264,7 @@
             color: var(--accent-green);
             margin-right: 10px;
             font-family: 'Fira Code', monospace;
+            white-space: nowrap;
         }
 
         .terminal-input {
@@ -263,6 +275,10 @@
             font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
             font-size: 14px;
             outline: none;
+        }
+
+        .terminal-input:disabled {
+            opacity: 0.5;
         }
 
         .options-grid {
@@ -333,103 +349,84 @@
             margin-top: 12px;
         }
 
-        .modal-overlay {
-            display: none;
+        .auth-overlay {
+            display: flex;
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.9);
             backdrop-filter: blur(10px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
         }
 
-        .modal-overlay.active {
-            display: flex;
+        .auth-overlay.hidden {
+            display: none;
         }
 
-        .modal-content {
+        .auth-box {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
             width: 90%;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-            padding: 30px;
         }
 
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .modal-title {
-            font-size: 22px;
+        .auth-title {
+            font-size: 24px;
             font-weight: 700;
+            margin-bottom: 10px;
         }
 
-        .modal-close {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+        .auth-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 16px 20px;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            transition: all 0.3s ease;
-        }
-
-        .modal-close:hover {
-            background: var(--accent-red);
-            border-color: var(--accent-red);
-        }
-
-        .code-block {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 20px;
-            font-family: 'Fira Code', monospace;
-            font-size: 13px;
-            line-height: 1.8;
-            overflow-x: auto;
-            position: relative;
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
         }
 
-        .code-block code {
-            color: var(--accent-cyan);
+        .auth-input:focus {
+            border-color: var(--accent-cyan);
         }
 
-        .copy-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 8px 16px;
+        .auth-btn {
+            width: 100%;
+            padding: 16px;
             background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             color: white;
-            font-size: 12px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .copy-btn:hover {
-            transform: scale(1.05);
+        .auth-btn:hover {
+            transform: scale(1.02);
             box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .auth-error {
+            color: var(--accent-red);
+            margin-top: 15px;
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -471,6 +468,10 @@
             .options-grid {
                 grid-template-columns: 1fr;
             }
+
+            .terminal-body {
+                height: 350px;
+            }
         }
 
         @media (min-width: 769px) {
@@ -479,21 +480,22 @@
             }
         }
 
-        .loading-animation {
+        .loading-spinner {
             display: inline-block;
-            width: 20px;
-            height: 20px;
+            width: 14px;
+            height: 14px;
             border: 2px solid var(--border-color);
             border-top-color: var(--accent-cyan);
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin-left: 10px;
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        .typing-effect::after {
+        .typing-cursor::after {
             content: '|';
             animation: blink 1s infinite;
         }
@@ -502,17 +504,31 @@
             0%, 50% { opacity: 1; }
             51%, 100% { opacity: 0; }
         }
+
+        .help-text {
+            color: var(--accent-orange);
+        }
     </style>
 </head>
 <body>
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-box">
+            <div class="auth-title">TERMUX CONSOLE</div>
+            <div class="auth-subtitle">Ingresa tu password para acceder</div>
+            <input type="password" class="auth-input" id="auth-password" placeholder="Password..." onkeypress="if(event.key==='Enter')authenticate()">
+            <button class="auth-btn" onclick="authenticate()">ACCEDER</button>
+            <div class="auth-error" id="auth-error">Password incorrecto</div>
+        </div>
+    </div>
+
     <div class="app-container">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo">TERMUX</div>
                 <div class="logo-sub">CONSOLE PRO v3.0</div>
-                <div class="status-indicator">
-                    <span class="status-dot"></span>
-                    <span style="font-size: 12px; color: var(--accent-green);">ONLINE</span>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span style="font-size: 12px;" id="status-text">CONECTADO</span>
                 </div>
             </div>
 
@@ -538,13 +554,9 @@
                     <span class="nav-icon">&#128200;</span>
                     <span class="nav-text">Estadisticas</span>
                 </div>
-                <div class="nav-item" onclick="showSection('config')">
-                    <span class="nav-icon">&#128736;</span>
-                    <span class="nav-text">Configuracion</span>
-                </div>
-                <div class="nav-item" onclick="showSection('logs')">
-                    <span class="nav-icon">&#128221;</span>
-                    <span class="nav-text">Logs</span>
+                <div class="nav-item" onclick="showSection('help')">
+                    <span class="nav-icon">&#128712;</span>
+                    <span class="nav-text">Ayuda</span>
                 </div>
             </div>
 
@@ -573,7 +585,7 @@
                         </div>
                         <div class="terminal-title">
                             <span>&#128187;</span>
-                            root@termux:~
+                            <span id="terminal-path">root@vps:~</span>
                         </div>
                         <div></div>
                     </div>
@@ -582,52 +594,40 @@
                             <span class="success">[*]</span> Inicializando TERMUX CONSOLE PRO v3.0...
                         </div>
                         <div class="terminal-line">
-                            <span class="success">[+]</span> Kernel cargado correctamente
+                            <span class="success">[+]</span> Conexion establecida con el servidor
                         </div>
                         <div class="terminal-line">
-                            <span class="success">[+]</span> Servicios iniciados
-                        </div>
-                        <div class="terminal-line">
-                            <span class="success">[+]</span> Red conectada
-                        </div>
-                        <div class="terminal-line">
-                            <span class="success">[+]</span> Protocolos de seguridad activos
+                            <span class="success">[+]</span> Consola LIBRE activada - Ejecuta cualquier comando
                         </div>
                         <div class="terminal-line">&nbsp;</div>
                         <div class="terminal-line">
-                            <span class="prompt">root@termux:~#</span> <span class="command">whoami</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="output">seller_authorized</span>
+                            <span class="help-text">Escribe 'help' para ver comandos de ayuda</span>
                         </div>
                         <div class="terminal-line">&nbsp;</div>
-                        <div class="terminal-line">
-                            <span class="prompt">root@termux:~#</span> <span class="command typing-effect">_</span>
-                        </div>
                     </div>
                     <div class="terminal-input-container">
-                        <span class="terminal-input-prompt">root@termux:~#</span>
-                        <input type="text" class="terminal-input" id="terminal-input" placeholder="Escribe un comando..." onkeypress="handleCommand(event)">
+                        <span class="terminal-input-prompt" id="input-prompt">root@vps:~#</span>
+                        <input type="text" class="terminal-input" id="terminal-input" placeholder="Escribe cualquier comando..." onkeydown="handleCommand(event)">
                     </div>
                 </div>
 
                 <div class="options-grid">
+                    <div class="option-card" onclick="runQuickCommand('pkg update -y && pkg upgrade -y')">
+                        <div class="option-icon">&#128260;</div>
+                        <div class="option-title">Actualizar Sistema</div>
+                        <div class="option-desc">Actualiza todos los paquetes del sistema</div>
+                        <div class="option-tag">pkg update && upgrade</div>
+                    </div>
+                    <div class="option-card" onclick="runQuickCommand('ls -la')">
+                        <div class="option-icon">&#128193;</div>
+                        <div class="option-title">Listar Archivos</div>
+                        <div class="option-desc">Ver todos los archivos y carpetas</div>
+                        <div class="option-tag">ls -la</div>
+                    </div>
                     <div class="option-card" onclick="executeScript('op1')">
                         <div class="option-icon">&#128293;</div>
                         <div class="option-title">BinsGenRH</div>
-                        <div class="option-desc">Generador de Bins avanzado con soporte para multiples formatos</div>
-                        <div class="option-tag">1-CLICK INSTALL</div>
-                    </div>
-                    <div class="option-card" onclick="executeScript('op2')">
-                        <div class="option-icon">&#9889;</div>
-                        <div class="option-title">BraintreeCHK</div>
-                        <div class="option-desc">Checker Braintree con verificacion rapida y precisa</div>
-                        <div class="option-tag">1-CLICK INSTALL</div>
-                    </div>
-                    <div class="option-card" onclick="executeScript('op3')">
-                        <div class="option-icon">&#128142;</div>
-                        <div class="option-title">BraintreeCHK Pro</div>
-                        <div class="option-desc">Version profesional con caracteristicas avanzadas</div>
+                        <div class="option-desc">Instalar generador de Bins</div>
                         <div class="option-tag">1-CLICK INSTALL</div>
                     </div>
                 </div>
@@ -658,115 +658,177 @@
             </div>
 
             <div id="tools-section" style="display: none;">
-                <h2 style="margin-bottom: 20px;">Herramientas</h2>
+                <h2 style="margin-bottom: 20px;">Herramientas Rapidas</h2>
                 <div class="options-grid">
-                    <div class="option-card">
-                        <div class="option-icon">&#128269;</div>
-                        <div class="option-title">Generadores</div>
-                        <div class="option-desc">Herramientas de generacion</div>
+                    <div class="option-card" onclick="runQuickCommand('python3 --version')">
+                        <div class="option-icon">&#128013;</div>
+                        <div class="option-title">Python Version</div>
+                        <div class="option-desc">Ver version de Python</div>
                     </div>
-                    <div class="option-card">
-                        <div class="option-icon">&#9989;</div>
-                        <div class="option-title">Verificadores</div>
-                        <div class="option-desc">Herramientas de verificacion</div>
+                    <div class="option-card" onclick="runQuickCommand('php -v')">
+                        <div class="option-icon">&#128268;</div>
+                        <div class="option-title">PHP Version</div>
+                        <div class="option-desc">Ver version de PHP</div>
+                    </div>
+                    <div class="option-card" onclick="runQuickCommand('df -h')">
+                        <div class="option-icon">&#128190;</div>
+                        <div class="option-title">Espacio en Disco</div>
+                        <div class="option-desc">Ver espacio disponible</div>
+                    </div>
+                    <div class="option-card" onclick="runQuickCommand('free -m')">
+                        <div class="option-icon">&#128187;</div>
+                        <div class="option-title">Memoria RAM</div>
+                        <div class="option-desc">Ver uso de memoria</div>
                     </div>
                 </div>
             </div>
 
             <div id="stats-section" style="display: none;">
-                <h2 style="margin-bottom: 20px;">Estadisticas</h2>
+                <h2 style="margin-bottom: 20px;">Estadisticas del Sistema</h2>
                 <div class="options-grid">
-                    <div class="option-card">
+                    <div class="option-card" onclick="runQuickCommand('uptime')">
+                        <div class="option-icon">&#9200;</div>
+                        <div class="option-title">Uptime</div>
+                        <div class="option-desc">Tiempo activo del servidor</div>
+                    </div>
+                    <div class="option-card" onclick="runQuickCommand('top -b -n 1 | head -20')">
                         <div class="option-icon">&#128200;</div>
-                        <div class="option-title">Uso del Sistema</div>
-                        <div class="option-desc">Metricas en tiempo real</div>
+                        <div class="option-title">Procesos</div>
+                        <div class="option-desc">Ver procesos activos</div>
                     </div>
                 </div>
             </div>
 
-            <div id="config-section" style="display: none;">
-                <h2 style="margin-bottom: 20px;">Configuracion</h2>
-                <div class="options-grid">
-                    <div class="option-card">
-                        <div class="option-icon">&#128736;</div>
-                        <div class="option-title">Ajustes</div>
-                        <div class="option-desc">Configuracion del panel</div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="logs-section" style="display: none;">
-                <h2 style="margin-bottom: 20px;">Logs del Sistema</h2>
+            <div id="help-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Ayuda - Comandos Utiles</h2>
                 <div class="terminal-container">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <div class="terminal-title">system.log</div>
-                        <div></div>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-line"><span class="output">[2025-01-01 00:00:00] Sistema iniciado</span></div>
-                        <div class="terminal-line"><span class="success">[2025-01-01 00:00:01] Conexion establecida</span></div>
-                        <div class="terminal-line"><span class="success">[2025-01-01 00:00:02] Usuario autenticado</span></div>
+                    <div class="terminal-body" style="height: auto;">
+                        <div class="terminal-line"><span class="success">=== NAVEGACION ===</span></div>
+                        <div class="terminal-line"><span class="command">ls</span> - Listar archivos</div>
+                        <div class="terminal-line"><span class="command">cd [dir]</span> - Cambiar directorio</div>
+                        <div class="terminal-line"><span class="command">pwd</span> - Directorio actual</div>
+                        <div class="terminal-line"><span class="command">mkdir [nombre]</span> - Crear carpeta</div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line"><span class="success">=== ARCHIVOS ===</span></div>
+                        <div class="terminal-line"><span class="command">cat [archivo]</span> - Ver contenido</div>
+                        <div class="terminal-line"><span class="command">nano [archivo]</span> - Editar archivo</div>
+                        <div class="terminal-line"><span class="command">cp [origen] [destino]</span> - Copiar</div>
+                        <div class="terminal-line"><span class="command">mv [origen] [destino]</span> - Mover</div>
+                        <div class="terminal-line"><span class="command">rm [archivo]</span> - Eliminar</div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line"><span class="success">=== PAQUETES ===</span></div>
+                        <div class="terminal-line"><span class="command">apt update</span> - Actualizar lista</div>
+                        <div class="terminal-line"><span class="command">apt install [paquete]</span> - Instalar</div>
+                        <div class="terminal-line"><span class="command">pip install [libreria]</span> - Instalar Python</div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line"><span class="success">=== GIT ===</span></div>
+                        <div class="terminal-line"><span class="command">git clone [url]</span> - Clonar repositorio</div>
+                        <div class="terminal-line"><span class="command">git pull</span> - Actualizar repo</div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line"><span class="success">=== SCRIPTS ===</span></div>
+                        <div class="terminal-line"><span class="command">python3 [script.py]</span> - Ejecutar Python</div>
+                        <div class="terminal-line"><span class="command">bash [script.sh]</span> - Ejecutar Bash</div>
+                        <div class="terminal-line"><span class="command">chmod +x [archivo]</span> - Dar permisos</div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <div class="modal-overlay" id="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title" id="modal-title">Script</div>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
-            </div>
-            <div id="modal-body"></div>
-        </div>
-    </div>
-
     <script>
+        let authToken = localStorage.getItem('termux_auth') || '';
+        let currentPath = '/tmp/termux_workspace';
+        let commandHistory = [];
+        let historyIndex = -1;
+        let isExecuting = false;
+
         const scripts = {
             op1: {
-                title: 'BinsGenRH - Generador de Bins',
-                autoInstall: `pkg update -y && pkg upgrade -y && pkg install git python toilet -y && git clone https://github.com/RealHackRH593/BinsGenRH && cd BinsGenRH && bash requirement.sh && chmod +x * && python3 mundobins.py`,
-                code: `pkg update -y && pkg upgrade -y
-pkg install git python toilet -y
-git clone https://github.com/RealHackRH593/BinsGenRH
-cd BinsGenRH
-bash requirement.sh
-chmod +x *
-python3 mundobins.py`,
-                credentials: `Usuario: nowen
-Password: XNeEugavFGzzzTtS3zzd25jcxA==`
+                title: 'BinsGenRH',
+                commands: [
+                    'apt update -y',
+                    'apt install git python3 -y',
+                    'git clone https://github.com/RealHackRH593/BinsGenRH',
+                    'cd BinsGenRH',
+                    'pip install -r requirements.txt || true',
+                    'python3 mundobins.py || echo "Instalacion completada"'
+                ]
             },
             op2: {
-                title: 'BraintreeCHK - Checker Braintree',
-                autoInstall: `termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git -y && pip install --upgrade pip && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh`,
-                code: `termux-setup-storage
-pkg update -y && pkg upgrade -y
-pkg install python git -y
-pip install --upgrade pip
-git clone https://github.com/KianSantang777/BraintreeCHK.git
-cd BraintreeCHK
-chmod +x run.sh
-./run.sh`
+                title: 'BraintreeCHK',
+                commands: [
+                    'apt update -y',
+                    'apt install python3 git -y',
+                    'pip install --upgrade pip',
+                    'git clone https://github.com/KianSantang777/BraintreeCHK.git',
+                    'cd BraintreeCHK',
+                    'chmod +x run.sh',
+                    './run.sh || echo "Instalacion completada"'
+                ]
             },
             op3: {
-                title: 'BraintreeCHK Pro - Version Profesional',
-                autoInstall: `termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git nano -y && pip install --upgrade pip requests colorama && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh`,
-                code: `termux-setup-storage
-pkg update -y && pkg upgrade -y
-pkg install python git nano -y
-pip install --upgrade pip requests colorama
-git clone https://github.com/KianSantang777/BraintreeCHK.git
-cd BraintreeCHK
-chmod +x run.sh
-./run.sh`
+                title: 'BraintreeCHK Pro',
+                commands: [
+                    'apt update -y',
+                    'apt install python3 git nano -y',
+                    'pip install --upgrade pip requests colorama',
+                    'git clone https://github.com/KianSantang777/BraintreeCHK.git',
+                    'cd BraintreeCHK',
+                    'chmod +x run.sh',
+                    './run.sh || echo "Instalacion completada"'
+                ]
             }
         };
+
+        function checkAuth() {
+            if (authToken) {
+                document.getElementById('auth-overlay').classList.add('hidden');
+                updatePrompt();
+            }
+        }
+
+        function authenticate() {
+            const password = document.getElementById('auth-password').value;
+            if (!password) return;
+
+            fetch('execute.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Auth-Token': password
+                },
+                body: JSON.stringify({ command: 'whoami' })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.auth_required) {
+                    document.getElementById('auth-error').style.display = 'block';
+                } else {
+                    authToken = password;
+                    localStorage.setItem('termux_auth', password);
+                    document.getElementById('auth-overlay').classList.add('hidden');
+                    if (data.cwd) currentPath = data.cwd;
+                    updatePrompt();
+                    addLine('<span class="success">[+]</span> Autenticacion exitosa - Consola LIBRE activada');
+                }
+            })
+            .catch(err => {
+                document.getElementById('auth-error').textContent = 'Error de conexion';
+                document.getElementById('auth-error').style.display = 'block';
+            });
+        }
+
+        function updatePrompt() {
+            const shortPath = currentPath.replace('/tmp/termux_workspace', '~');
+            document.getElementById('input-prompt').textContent = `root@vps:${shortPath}#`;
+            document.getElementById('terminal-path').textContent = `root@vps:${shortPath}`;
+        }
+
+        function addLine(html) {
+            const output = document.getElementById('terminal-output');
+            output.innerHTML += `<div class="terminal-line">${html}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
 
         function showSection(section) {
             document.querySelectorAll('[id$="-section"]').forEach(el => el.style.display = 'none');
@@ -784,163 +846,149 @@ chmod +x run.sh
             document.getElementById('sidebar').classList.toggle('open');
         }
 
-        function openModal(scriptId) {
-            const script = scripts[scriptId];
-            document.getElementById('modal-title').textContent = script.title;
-            
-            let html = `
-                <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">INSTALACION AUTOMATICA (1 CLICK):</h4>
-                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 10px;">Copia y pega esta linea en Termux:</p>
-                <div class="code-block" style="margin-bottom: 20px;">
-                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
-                    <code style="word-break: break-all;">${script.autoInstall}</code>
-                </div>
-                
-                <h4 style="color: var(--text-secondary); margin-bottom: 10px;">O PASO A PASO:</h4>
-                <div class="code-block">
-                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
-                    <code>${script.code}</code>
-                </div>
-            `;
-            
-            if (script.credentials) {
-                html += `
-                    <div style="margin-top: 20px;">
-                        <h4 style="margin-bottom: 10px;">Credenciales:</h4>
-                        <div class="code-block">
-                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
-                            <code>${script.credentials}</code>
-                        </div>
-                    </div>
-                `;
+        async function executeCommand(cmd) {
+            if (isExecuting) return;
+            isExecuting = true;
+
+            const input = document.getElementById('terminal-input');
+            input.disabled = true;
+
+            addLine(`<span class="prompt">root@vps:${currentPath.replace('/tmp/termux_workspace', '~')}#</span> <span class="command">${escapeHtml(cmd)}</span>`);
+
+            if (cmd === 'clear') {
+                document.getElementById('terminal-output').innerHTML = '';
+                input.disabled = false;
+                isExecuting = false;
+                return;
             }
-            
-            html += `<p style="margin-top: 20px; color: var(--accent-green);">Copia y pega estos comandos en Termux</p>`;
-            
-            document.getElementById('modal-body').innerHTML = html;
-            document.getElementById('modal').classList.add('active');
-        }
 
-        function closeModal() {
-            document.getElementById('modal').classList.remove('active');
-        }
+            if (cmd === 'help') {
+                addLine('<span class="success">=== CONSOLA LIBRE - COMANDOS DISPONIBLES ===</span>');
+                addLine('Puedes ejecutar CUALQUIER comando de Linux.');
+                addLine('');
+                addLine('<span class="command">ls, cd, pwd, mkdir, rm, cp, mv</span> - Navegacion');
+                addLine('<span class="command">cat, nano, vim</span> - Ver/Editar archivos');
+                addLine('<span class="command">git clone [url]</span> - Clonar repositorios');
+                addLine('<span class="command">python3, pip, php</span> - Lenguajes');
+                addLine('<span class="command">apt install [paquete]</span> - Instalar software');
+                addLine('<span class="command">clear</span> - Limpiar pantalla');
+                input.disabled = false;
+                isExecuting = false;
+                return;
+            }
 
-        function copyCode(btn) {
-            const code = btn.nextElementSibling.textContent;
-            navigator.clipboard.writeText(code).then(() => {
-                btn.textContent = 'Copiado!';
-                setTimeout(() => btn.textContent = 'Copiar', 2000);
-            });
+            try {
+                const response = await fetch('execute.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Auth-Token': authToken
+                    },
+                    body: JSON.stringify({ command: cmd })
+                });
+
+                const data = await response.json();
+
+                if (data.auth_required) {
+                    localStorage.removeItem('termux_auth');
+                    authToken = '';
+                    document.getElementById('auth-overlay').classList.remove('hidden');
+                    addLine('<span class="error">Sesion expirada. Autenticate de nuevo.</span>');
+                } else if (data.output) {
+                    const lines = data.output.split('\n');
+                    lines.forEach(line => {
+                        if (line.trim()) {
+                            const cssClass = data.success ? 'output' : 'error';
+                            addLine(`<span class="${cssClass}">${escapeHtml(line)}</span>`);
+                        }
+                    });
+                }
+
+                if (data.cwd) {
+                    currentPath = data.cwd;
+                    updatePrompt();
+                }
+
+            } catch (err) {
+                addLine(`<span class="error">Error de conexion: ${err.message}</span>`);
+                document.getElementById('status-indicator').classList.add('disconnected');
+                document.getElementById('status-dot').classList.add('disconnected');
+                document.getElementById('status-text').textContent = 'DESCONECTADO';
+                document.getElementById('status-text').style.color = 'var(--accent-red)';
+            }
+
+            input.disabled = false;
+            input.focus();
+            isExecuting = false;
         }
 
         function handleCommand(e) {
+            const input = document.getElementById('terminal-input');
+            
             if (e.key === 'Enter') {
-                const input = document.getElementById('terminal-input');
-                const output = document.getElementById('terminal-output');
                 const cmd = input.value.trim();
-                
                 if (cmd) {
-                    const lastLine = output.querySelector('.typing-effect');
-                    if (lastLine) lastLine.classList.remove('typing-effect');
-                    
-                    output.innerHTML += `
-                        <div class="terminal-line">
-                            <span class="prompt">root@termux:~#</span> <span class="command">${cmd}</span>
-                        </div>
-                    `;
-                    
-                    processCommand(cmd, output);
-                    
-                    output.innerHTML += `
-                        <div class="terminal-line">
-                            <span class="prompt">root@termux:~#</span> <span class="command typing-effect">_</span>
-                        </div>
-                    `;
-                    
+                    commandHistory.push(cmd);
+                    historyIndex = commandHistory.length;
+                    executeCommand(cmd);
                     input.value = '';
-                    output.scrollTop = output.scrollHeight;
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    input.value = commandHistory[historyIndex];
+                }
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (historyIndex < commandHistory.length - 1) {
+                    historyIndex++;
+                    input.value = commandHistory[historyIndex];
+                } else {
+                    historyIndex = commandHistory.length;
+                    input.value = '';
                 }
             }
         }
 
-        function processCommand(cmd, output) {
-            const responses = {
-                'help': '<span class="output">Comandos: help, clear, scripts, info, version, install1, install2, install3</span>',
-                'clear': 'CLEAR',
-                'scripts': '<span class="output">Scripts: [1] BinsGenRH  [2] BraintreeCHK  [3] BraintreeCHK Pro</span>',
-                'info': '<span class="output">TERMUX CONSOLE PRO v3.0 - Panel de Vendedor</span>',
-                'version': '<span class="output">v3.0.0</span>',
-                'whoami': '<span class="output">seller_authorized</span>',
-                'ls': '<span class="output">scripts/  tools/  config/  logs/</span>',
-                'pwd': '<span class="output">/home/termux</span>',
-                '1': 'INSTALL_OP1',
-                '2': 'INSTALL_OP2', 
-                '3': 'INSTALL_OP3',
-                'install1': 'INSTALL_OP1',
-                'install2': 'INSTALL_OP2',
-                'install3': 'INSTALL_OP3'
-            };
-            
-            if (cmd === 'clear') {
-                output.innerHTML = '';
-                return;
-            }
-            
-            const cmdLower = cmd.toLowerCase();
-            if (responses[cmdLower] && responses[cmdLower].startsWith('INSTALL_')) {
-                const opNum = responses[cmdLower].replace('INSTALL_OP', '');
-                runInstallAnimation('op' + opNum, output);
-                return;
-            }
-            
-            const response = responses[cmdLower] || `<span class="error">Comando no reconocido. Escribe 'help' para ver comandos.</span>`;
-            output.innerHTML += `<div class="terminal-line">${response}</div>`;
-        }
-        
-        function executeScript(scriptId) {
+        function runQuickCommand(cmd) {
             showSection('console');
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             document.querySelector('.nav-item').classList.add('active');
-            const output = document.getElementById('terminal-output');
-            runInstallAnimation(scriptId, output);
+            executeCommand(cmd);
         }
-        
-        function runInstallAnimation(scriptId, output) {
+
+        async function executeScript(scriptId) {
+            showSection('console');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector('.nav-item').classList.add('active');
+
             const script = scripts[scriptId];
-            const lines = script.code.split('\n').filter(l => l.trim());
-            let i = 0;
-            
-            output.innerHTML += `<div class="terminal-line"><span class="success">[*]</span> Iniciando instalacion de ${script.title}...</div>`;
-            output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
-            
-            function typeLine() {
-                if (i < lines.length) {
-                    const line = lines[i];
-                    output.innerHTML += `<div class="terminal-line"><span class="prompt">$</span> <span class="command">${line}</span></div>`;
-                    output.innerHTML += `<div class="terminal-line"><span class="output">[████████████████████] OK</span></div>`;
-                    output.scrollTop = output.scrollHeight;
-                    i++;
-                    setTimeout(typeLine, 300);
-                } else {
-                    output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
-                    output.innerHTML += `<div class="terminal-line"><span class="success">[+]</span> Instalacion completada!</div>`;
-                    if (script.credentials) {
-                        output.innerHTML += `<div class="terminal-line"><span class="success">[+]</span> Credenciales: ${script.credentials.replace('\n', ' | ')}</div>`;
-                    }
-                    output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
-                    output.innerHTML += `<div class="terminal-line"><span class="output">Comando copiado al portapapeles. Pegalo en Termux real.</span></div>`;
-                    navigator.clipboard.writeText(script.autoInstall);
-                    output.scrollTop = output.scrollHeight;
-                }
+            addLine(`<span class="success">[*]</span> Iniciando instalacion de ${script.title}...`);
+            addLine('');
+
+            for (const cmd of script.commands) {
+                await executeCommand(cmd);
+                await new Promise(r => setTimeout(r, 500));
             }
-            typeLine();
+
+            addLine('');
+            addLine('<span class="success">[+]</span> Instalacion completada!');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
 
         function logout() {
+            localStorage.removeItem('termux_auth');
+            authToken = '';
             if (window.Telegram && window.Telegram.WebApp) {
                 window.Telegram.WebApp.close();
             } else {
-                alert('Sesion cerrada');
+                document.getElementById('auth-overlay').classList.remove('hidden');
             }
         }
 
@@ -949,10 +997,7 @@ chmod +x run.sh
                 window.Telegram.WebApp.ready();
                 window.Telegram.WebApp.expand();
             }
-        });
-
-        document.getElementById('modal').addEventListener('click', (e) => {
-            if (e.target.id === 'modal') closeModal();
+            checkAuth();
         });
     </script>
 </body>

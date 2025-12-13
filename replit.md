@@ -95,21 +95,38 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 
 ## Recent Changes (December 2025)
 
-### TERMUX Console Panel (13 Diciembre 2025)
--   **Archivos:** `Tool/termux.php`, `index.php`, `data/termux_passwords.json`
--   **Descripción:** Nuevo comando /termux con panel de consola moderna y sistema de contraseñas
--   **Comandos agregados:**
-    -   `/termux` - Abre el panel principal con diseño épico de consola
-    -   `/termux_auth [pass]` - Autenticarse con contraseña para acceder al panel de vendedor
+### TERMUX Console LIBRE - Actualizado (13 Diciembre 2025)
+-   **Archivos:** 
+    -   `Tool/termux.php` - Comandos del bot de Telegram
+    -   `web/termux/index.html` - Consola web interactiva
+    -   `web/termux/execute.php` - Backend que ejecuta comandos reales
+    -   `web/termux/console.php` - Servidor de la consola
+    -   `termux_data/` - Directorio donde se guardan instalaciones por usuario
+    -   `data/termux_passwords.json` - Contraseñas de acceso
+-   **Descripción:** Consola LIBRE que ejecuta CUALQUIER comando Linux en el servidor
+-   **Comandos del Bot:**
+    -   `/termux` - Abre el panel principal
+    -   `/termux_auth [pass]` - Autenticarse con contraseña
     -   `/termuxpass [pass]` - (Solo Owner) Crear nueva contraseña
-    -   `/termuxlist` - (Solo Owner) Ver lista de contraseñas activas
-    -   `/termuxdel [id]` - (Solo Owner) Eliminar una contraseña
-    -   `/termuxhelp` - Ver ayuda de todos los comandos
--   **Características:**
-    -   Diseño ultra moderno con ASCII art de terminal
-    -   Sistema de contraseñas: El Owner genera contraseñas que cualquier persona puede usar
-    -   Panel de vendedor con botones interactivos
-    -   Callbacks configurados: termux_login, termux_info, termux_panel, termux_tools, termux_stats, termux_balance, termux_config, termux_logs, termux_logout
+    -   `/termuxlist` - (Solo Owner) Ver lista de contraseñas
+    -   `/termuxdel [id]` - (Solo Owner) Eliminar contraseña
+    -   `/termuxhelp` - Ver ayuda
+-   **Características de la Consola LIBRE:**
+    -   Ejecuta comandos reales en el servidor (ls, cd, git, python, pip, etc.)
+    -   Las instalaciones se GUARDAN en la VPS por usuario
+    -   Cada usuario tiene su propio directorio de trabajo persistente
+    -   Historial de comandos con flechas arriba/abajo
+    -   Scripts de instalación rápida (BinsGenRH, BraintreeCHK)
+    -   Seguridad: Comandos peligrosos bloqueados, timeout de 30 segundos
+    -   Logs de todos los comandos en `logs/termux_commands.log`
+-   **Comandos Permitidos:**
+    -   Navegación: ls, cd, pwd, mkdir, find
+    -   Archivos: cat, head, tail, cp, mv, touch, nano
+    -   Paquetes: apt install, pip install, npm install
+    -   Git: git clone, git pull, git status
+    -   Python: python3, pip3
+    -   Y muchos más (usa 'help' en la consola para ver todos)
+-   **URL de la consola:** `https://[tu-dominio]/web/termux/`
 
 ### Bug Fix - Botones Auth y CC Charge no respondían (12 Diciembre 2025)
 -   **Archivo:** `index.php`
