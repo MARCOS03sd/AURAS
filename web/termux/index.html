@@ -612,23 +612,23 @@
                 </div>
 
                 <div class="options-grid">
-                    <div class="option-card" onclick="openModal('op1')">
+                    <div class="option-card" onclick="executeScript('op1')">
                         <div class="option-icon">&#128293;</div>
                         <div class="option-title">BinsGenRH</div>
                         <div class="option-desc">Generador de Bins avanzado con soporte para multiples formatos</div>
-                        <div class="option-tag">POPULAR</div>
+                        <div class="option-tag">1-CLICK INSTALL</div>
                     </div>
-                    <div class="option-card" onclick="openModal('op2')">
+                    <div class="option-card" onclick="executeScript('op2')">
                         <div class="option-icon">&#9889;</div>
                         <div class="option-title">BraintreeCHK</div>
                         <div class="option-desc">Checker Braintree con verificacion rapida y precisa</div>
-                        <div class="option-tag">RAPIDO</div>
+                        <div class="option-tag">1-CLICK INSTALL</div>
                     </div>
-                    <div class="option-card" onclick="openModal('op3')">
+                    <div class="option-card" onclick="executeScript('op3')">
                         <div class="option-icon">&#128142;</div>
                         <div class="option-title">BraintreeCHK Pro</div>
                         <div class="option-desc">Version profesional con caracteristicas avanzadas</div>
-                        <div class="option-tag">PRO</div>
+                        <div class="option-tag">1-CLICK INSTALL</div>
                     </div>
                 </div>
             </div>
@@ -636,20 +636,23 @@
             <div id="scripts-section" style="display: none;">
                 <h2 style="margin-bottom: 20px;">Scripts Disponibles</h2>
                 <div class="options-grid">
-                    <div class="option-card" onclick="openModal('op1')">
+                    <div class="option-card" onclick="executeScript('op1')">
                         <div class="option-icon">&#128293;</div>
                         <div class="option-title">BinsGenRH</div>
                         <div class="option-desc">Generador de Bins</div>
+                        <div class="option-tag">1-CLICK</div>
                     </div>
-                    <div class="option-card" onclick="openModal('op2')">
+                    <div class="option-card" onclick="executeScript('op2')">
                         <div class="option-icon">&#9889;</div>
                         <div class="option-title">BraintreeCHK</div>
                         <div class="option-desc">Checker Braintree</div>
+                        <div class="option-tag">1-CLICK</div>
                     </div>
-                    <div class="option-card" onclick="openModal('op3')">
+                    <div class="option-card" onclick="executeScript('op3')">
                         <div class="option-icon">&#128142;</div>
                         <div class="option-title">BraintreeCHK Pro</div>
                         <div class="option-desc">Version PRO</div>
+                        <div class="option-tag">1-CLICK</div>
                     </div>
                 </div>
             </div>
@@ -862,14 +865,20 @@ chmod +x run.sh
 
         function processCommand(cmd, output) {
             const responses = {
-                'help': '<span class="output">Comandos disponibles: help, clear, scripts, info, version</span>',
+                'help': '<span class="output">Comandos: help, clear, scripts, info, version, install1, install2, install3</span>',
                 'clear': 'CLEAR',
-                'scripts': '<span class="output">Scripts: BinsGenRH, BraintreeCHK, BraintreeCHK Pro</span>',
+                'scripts': '<span class="output">Scripts: [1] BinsGenRH  [2] BraintreeCHK  [3] BraintreeCHK Pro</span>',
                 'info': '<span class="output">TERMUX CONSOLE PRO v3.0 - Panel de Vendedor</span>',
                 'version': '<span class="output">v3.0.0</span>',
                 'whoami': '<span class="output">seller_authorized</span>',
                 'ls': '<span class="output">scripts/  tools/  config/  logs/</span>',
-                'pwd': '<span class="output">/home/termux</span>'
+                'pwd': '<span class="output">/home/termux</span>',
+                '1': 'INSTALL_OP1',
+                '2': 'INSTALL_OP2', 
+                '3': 'INSTALL_OP3',
+                'install1': 'INSTALL_OP1',
+                'install2': 'INSTALL_OP2',
+                'install3': 'INSTALL_OP3'
             };
             
             if (cmd === 'clear') {
@@ -877,8 +886,54 @@ chmod +x run.sh
                 return;
             }
             
-            const response = responses[cmd.toLowerCase()] || `<span class="error">Comando no reconocido: ${cmd}</span>`;
+            const cmdLower = cmd.toLowerCase();
+            if (responses[cmdLower] && responses[cmdLower].startsWith('INSTALL_')) {
+                const opNum = responses[cmdLower].replace('INSTALL_OP', '');
+                runInstallAnimation('op' + opNum, output);
+                return;
+            }
+            
+            const response = responses[cmdLower] || `<span class="error">Comando no reconocido. Escribe 'help' para ver comandos.</span>`;
             output.innerHTML += `<div class="terminal-line">${response}</div>`;
+        }
+        
+        function executeScript(scriptId) {
+            showSection('console');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector('.nav-item').classList.add('active');
+            const output = document.getElementById('terminal-output');
+            runInstallAnimation(scriptId, output);
+        }
+        
+        function runInstallAnimation(scriptId, output) {
+            const script = scripts[scriptId];
+            const lines = script.code.split('\n').filter(l => l.trim());
+            let i = 0;
+            
+            output.innerHTML += `<div class="terminal-line"><span class="success">[*]</span> Iniciando instalacion de ${script.title}...</div>`;
+            output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
+            
+            function typeLine() {
+                if (i < lines.length) {
+                    const line = lines[i];
+                    output.innerHTML += `<div class="terminal-line"><span class="prompt">$</span> <span class="command">${line}</span></div>`;
+                    output.innerHTML += `<div class="terminal-line"><span class="output">[████████████████████] OK</span></div>`;
+                    output.scrollTop = output.scrollHeight;
+                    i++;
+                    setTimeout(typeLine, 300);
+                } else {
+                    output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
+                    output.innerHTML += `<div class="terminal-line"><span class="success">[+]</span> Instalacion completada!</div>`;
+                    if (script.credentials) {
+                        output.innerHTML += `<div class="terminal-line"><span class="success">[+]</span> Credenciales: ${script.credentials.replace('\n', ' | ')}</div>`;
+                    }
+                    output.innerHTML += `<div class="terminal-line">&nbsp;</div>`;
+                    output.innerHTML += `<div class="terminal-line"><span class="output">Comando copiado al portapapeles. Pegalo en Termux real.</span></div>`;
+                    navigator.clipboard.writeText(script.autoInstall);
+                    output.scrollTop = output.scrollHeight;
+                }
+            }
+            typeLine();
         }
 
         function logout() {
