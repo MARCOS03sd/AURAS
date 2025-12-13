@@ -28,10 +28,11 @@ function Bradescard ($lista){
 
     $cookie = uniqid();
 
-    // ⚠️ CONFIGURAR EN config.php
+    // Usar BrightData automáticamente
+    require_once __DIR__ . '/../config.php';
     $proxyConfig = getProxyConfig();
-    $socks5 = $proxyConfig['server'] ?? 'YOUR_PROXY_SERVER';
-    $rotate = $proxyConfig['auth'] ?? 'YOUR_PROXY_AUTH';
+    $socks5 = $proxyConfig['server'] ?? '';
+    $rotate = $proxyConfig['auth'] ?? '';
 
 
     $cookie = uniqid();

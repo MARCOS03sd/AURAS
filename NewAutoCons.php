@@ -40,10 +40,10 @@ if(strlen($ano ) == 2 ){
 
 $pag_host = explode("/", $url)[2];
 
-// ⚠️ CONFIGURAR EN config.php
+// Usar BrightData automáticamente desde config.php
 $proxyConfig = getProxyConfig();
-$socks5 = $proxyConfig['server'] ?? 'YOUR_PROXY_SERVER';
-$rotate = $proxyConfig['auth'] ?? 'YOUR_PROXY_AUTH';
+$socks5 = $proxyConfig['server'] ?? '';
+$rotate = $proxyConfig['auth'] ?? '';
 
 $solver = null;
 
