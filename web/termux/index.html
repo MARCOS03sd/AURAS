@@ -736,11 +736,12 @@
     </div>
 
     <script>
-        let authToken = localStorage.getItem('termux_auth') || '';
+        let authToken = window.TERMUX_AUTO_TOKEN || localStorage.getItem('termux_auth') || '';
         let currentPath = '/tmp/termux_workspace';
         let commandHistory = [];
         let historyIndex = -1;
         let isExecuting = false;
+        let autoAuthAttempted = false;
 
         const scripts = {
             op1: {
@@ -781,6 +782,37 @@
         };
 
         function checkAuth() {
+            if (window.TERMUX_AUTO_TOKEN && !autoAuthAttempted) {
+                autoAuthAttempted = true;
+                authToken = window.TERMUX_AUTO_TOKEN;
+                localStorage.setItem('termux_auth', authToken);
+                document.getElementById('auth-overlay').classList.add('hidden');
+                updatePrompt();
+                addLine('<span class="success">[+]</span> Sesion iniciada automaticamente desde Telegram');
+                fetch('execute.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Auth-Token': authToken
+                    },
+                    body: JSON.stringify({ command: 'pwd' })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.cwd) {
+                        currentPath = data.cwd;
+                        updatePrompt();
+                    }
+                    if (data.auth_required) {
+                        authToken = '';
+                        localStorage.removeItem('termux_auth');
+                        document.getElementById('auth-overlay').classList.remove('hidden');
+                        addLine('<span class="error">Token expirado. Ingresa tu password.</span>');
+                    }
+                })
+                .catch(() => {});
+                return;
+            }
             if (authToken) {
                 document.getElementById('auth-overlay').classList.add('hidden');
                 updatePrompt();

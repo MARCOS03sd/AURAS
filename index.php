@@ -14,9 +14,31 @@ if ($path === '/termux' || $path === '/termux/' || $path === '/termux/console') 
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-cache, no-store, must-revalidate');
     header('Access-Control-Allow-Origin: *');
+    
+    $token = isset($_GET['token']) ? $_GET['token'] : '';
+    $validToken = false;
+    
+    if (!empty($token)) {
+        $sessionFile = __DIR__ . '/data/termux_sessions.json';
+        if (file_exists($sessionFile)) {
+            $sessions = json_decode(file_get_contents($sessionFile), true) ?? [];
+            foreach ($sessions as $session) {
+                if (isset($session['token']) && $session['token'] === $token && $session['expires'] > time()) {
+                    $validToken = true;
+                    break;
+                }
+            }
+        }
+    }
+    
     $consolePath = __DIR__ . '/web/termux/index.html';
     if (file_exists($consolePath)) {
-        echo file_get_contents($consolePath);
+        $html = file_get_contents($consolePath);
+        if ($validToken) {
+            $script = "<script>window.TERMUX_AUTO_TOKEN = '" . htmlspecialchars($token, ENT_QUOTES) . "';</script>";
+            $html = str_replace('</head>', $script . '</head>', $html);
+        }
+        echo $html;
     } else {
         echo '<h1>Consola no encontrada</h1>';
     }

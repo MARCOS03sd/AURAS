@@ -21,17 +21,31 @@ if (empty($authToken) || strlen($authToken) < 4 || strlen($authToken) > 100) {
     exit;
 }
 
-$passFile = __DIR__ . '/../../data/termux_passwords.json';
 $authenticated = false;
 $userId = '';
 
-if (file_exists($passFile)) {
-    $passwords = json_decode(file_get_contents($passFile), true) ?? [];
-    foreach ($passwords as $pass) {
-        if (isset($pass['password']) && hash_equals($pass['password'], $authToken) && !empty($pass['active'])) {
+$sessionFile = __DIR__ . '/../../data/termux_sessions.json';
+if (file_exists($sessionFile)) {
+    $sessions = json_decode(file_get_contents($sessionFile), true) ?? [];
+    foreach ($sessions as $session) {
+        if (isset($session['token']) && $session['token'] === $authToken && $session['expires'] > time()) {
             $authenticated = true;
-            $userId = $pass['id'] ?? substr(md5($authToken), 0, 8);
+            $userId = $session['user_id'] ?? substr(md5($authToken), 0, 8);
             break;
+        }
+    }
+}
+
+if (!$authenticated) {
+    $passFile = __DIR__ . '/../../data/termux_passwords.json';
+    if (file_exists($passFile)) {
+        $passwords = json_decode(file_get_contents($passFile), true) ?? [];
+        foreach ($passwords as $pass) {
+            if (isset($pass['password']) && hash_equals($pass['password'], $authToken) && !empty($pass['active'])) {
+                $authenticated = true;
+                $userId = $pass['id'] ?? substr(md5($authToken), 0, 8);
+                break;
+            }
         }
     }
 }

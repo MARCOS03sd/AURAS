@@ -321,8 +321,32 @@ if($cmd == "/termux_auth" or $cmd == ".termux_auth" or $cmd == "!termux_auth"){
     }
     
     if($authenticated){
+        $sessionToken = bin2hex(random_bytes(32));
+        $sessionFile = __DIR__ . '/../data/termux_sessions.json';
+        $sessions = [];
+        if(file_exists($sessionFile)){
+            $sessions = json_decode(file_get_contents($sessionFile), true) ?? [];
+        }
+        $sessions = array_filter($sessions, function($s) {
+            return isset($s['expires']) && $s['expires'] > time();
+        });
+        $sessions[] = [
+            'token' => $sessionToken,
+            'user_id' => $userId,
+            'password' => $inputPassword,
+            'created_at' => time(),
+            'expires' => time() + 3600
+        ];
+        file_put_contents($sessionFile, json_encode($sessions, JSON_PRETTY_PRINT));
+        
+        $replitDomain = getenv('REPLIT_DOMAINS') ?: getenv('REPLIT_DEV_DOMAIN') ?: '';
         global $VPS_DOMAIN;
-        $consolaUrl = isset($VPS_DOMAIN) && !empty($VPS_DOMAIN) ? $VPS_DOMAIN . '/termux' : '';
+        $consolaUrl = '';
+        if(!empty($replitDomain)){
+            $consolaUrl = 'https://' . $replitDomain . '/termux?token=' . $sessionToken;
+        } elseif(isset($VPS_DOMAIN) && !empty($VPS_DOMAIN)){
+            $consolaUrl = $VPS_DOMAIN . '/termux?token=' . $sessionToken;
+        }
         
         $keyboard = [
             'inline_keyboard' => []
