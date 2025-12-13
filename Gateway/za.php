@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../ZenRowsSolver.php';
+
 $cmd = Command($message);
 if (strtolower($cmd['command']) == "za") {  
 $data = $cmd['data'];

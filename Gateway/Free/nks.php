@@ -288,7 +288,7 @@ $captcha = '';
 $recaptchaSiteKey = '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE';
 $recaptchaUrl = 'https://bartonfamilywines.orderport.net/';
 
-require_once __DIR__ . '/../../BrightDataCaptchaSolver.php';
+require_once __DIR__ . '/../../ZenRowsSolver.php';
 
 $colorSteps = ['🟥', '🟧', '🟨', '🟦', '🟪'];
 $stepTexts = ['INITIALIZING...', 'CONNECTING...', 'PROCESSING...', 'VALIDATING...', 'FINALIZING...'];
@@ -320,9 +320,9 @@ for ($progressStep = 0; $progressStep < 2; $progressStep++) {
     usleep(500000);
 }
 
-if (isCapsolverConfigured()) {
-    $captchaResult = solveRecaptchaV3($recaptchaSiteKey, $recaptchaUrl, 'submit', 0.9);
-    if (isset($captchaResult['success']) && isset($captchaResult['token'])) {
+if (isZenRowsConfigured()) {
+    $captchaResult = solveWithZenRows($recaptchaSiteKey, $recaptchaUrl, 'v3');
+    if (isset($captchaResult['success']) && $captchaResult['success'] && isset($captchaResult['token'])) {
         $captcha = $captchaResult['token'];
     }
 }
