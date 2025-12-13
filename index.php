@@ -1637,7 +1637,8 @@ function Exyrad($cc, $max_extra = 500){
         }
         $binExtra = substr($Oksio, 0, 6);
         if($binExtra == $bin) {
-          $extra[$value] = $Oksio;
+          $masked = maskExtraCard(trim($Oksio));
+          $extra[$value] = $masked . "\n";
           $value = $value + 1;   
         }
         if ($max_extra > 0 && $value >= $max_extra) {
@@ -1651,11 +1652,24 @@ function Exyrad($cc, $max_extra = 500){
   if (empty($extra)) {
     $generatedExtras = generateExtrasFromBin($bin, min($max_extra, 10));
     if (!empty($generatedExtras)) {
-      return implode("\n", $generatedExtras);
+      $maskedExtras = array_map('maskExtraCard', $generatedExtras);
+      return implode("\n", $maskedExtras);
     }
   }
   
   return implode("", $extra);       
+}
+
+function maskExtraCard($cardLine) {
+  $parts = preg_split('/[|\/]/', $cardLine);
+  if (count($parts) >= 3) {
+    $cc = trim($parts[0]);
+    $mes = trim($parts[1]);
+    $ano = trim($parts[2]);
+    $ccMasked = substr($cc, 0, -4) . 'XXXX';
+    return $ccMasked . '|' . $mes . '|' . $ano;
+  }
+  return $cardLine;
 }
 
 function generateExtrasFromBin($bin, $count = 10) {
