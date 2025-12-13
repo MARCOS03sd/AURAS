@@ -346,49 +346,77 @@ if ($command === 'help') {
     exit;
 }
 
-$env = [
-    'HOME' => $userWorkDir,
-    'USER' => 'termux',
-    'PATH' => '/usr/local/bin:/usr/bin:/bin',
-    'LANG' => 'C.UTF-8',
-    'TERM' => 'xterm',
-    'SHELL' => '/bin/bash'
-];
+$vpsHost = getenv('VPS_HOST') ?: '';
+$vpsUser = getenv('VPS_USER') ?: 'root';
+$vpsPort = getenv('VPS_PORT') ?: '22';
+$sshKeyFile = getenv('HOME') . '/.ssh/vps_key';
 
-$escapedDir = escapeshellarg($currentDir);
-$fullCommand = "cd {$escapedDir} 2>/dev/null && timeout 30 {$command} 2>&1";
+$useVPS = !empty($vpsHost) && file_exists($sshKeyFile);
 
-$descriptors = [
-    0 => ['pipe', 'r'],
-    1 => ['pipe', 'w'],
-    2 => ['pipe', 'w']
-];
-
-$process = proc_open('/bin/bash', $descriptors, $pipes, $currentDir, $env);
-
-if (is_resource($process)) {
-    fwrite($pipes[0], $fullCommand);
-    fclose($pipes[0]);
+if ($useVPS) {
+    $escapedDir = escapeshellarg($currentDir);
+    $escapedCommand = escapeshellarg("cd {$currentDir} 2>/dev/null; {$command}");
     
-    $output = stream_get_contents($pipes[1]);
-    fclose($pipes[1]);
+    $sshCommand = sprintf(
+        'ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o BatchMode=yes -i %s -p %s %s@%s %s 2>&1',
+        escapeshellarg($sshKeyFile),
+        escapeshellarg($vpsPort),
+        escapeshellarg($vpsUser),
+        escapeshellarg($vpsHost),
+        $escapedCommand
+    );
     
-    $errors = stream_get_contents($pipes[2]);
-    fclose($pipes[2]);
-    
-    $returnCode = proc_close($process);
-    
+    $output = '';
+    $returnCode = 0;
+    exec($sshCommand, $outputLines, $returnCode);
+    $output = implode("\n", $outputLines);
     $outputStr = $output;
-    if (!empty($errors) && empty($output)) {
-        $outputStr = $errors;
-    }
     
-    if (strlen($outputStr) > 50000) {
-        $outputStr = substr($outputStr, 0, 50000) . "\n... (salida truncada)";
-    }
 } else {
-    $outputStr = "Error al ejecutar el comando";
-    $returnCode = 1;
+    $env = [
+        'HOME' => $userWorkDir,
+        'USER' => 'termux',
+        'PATH' => '/usr/local/bin:/usr/bin:/bin',
+        'LANG' => 'C.UTF-8',
+        'TERM' => 'xterm',
+        'SHELL' => '/bin/bash'
+    ];
+
+    $escapedDir = escapeshellarg($currentDir);
+    $fullCommand = "cd {$escapedDir} 2>/dev/null && timeout 30 {$command} 2>&1";
+
+    $descriptors = [
+        0 => ['pipe', 'r'],
+        1 => ['pipe', 'w'],
+        2 => ['pipe', 'w']
+    ];
+
+    $process = proc_open('/bin/bash', $descriptors, $pipes, $currentDir, $env);
+
+    if (is_resource($process)) {
+        fwrite($pipes[0], $fullCommand);
+        fclose($pipes[0]);
+        
+        $output = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+    
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        
+        $returnCode = proc_close($process);
+        
+        $outputStr = $output;
+        if (!empty($errors) && empty($output)) {
+            $outputStr = $errors;
+        }
+    } else {
+        $outputStr = "Error al ejecutar el comando";
+        $returnCode = 1;
+    }
+}
+
+if (strlen($outputStr) > 50000) {
+    $outputStr = substr($outputStr, 0, 50000) . "\n... (salida truncada)";
 }
 
 $logDir = __DIR__ . '/../../logs';
@@ -396,12 +424,14 @@ if (!is_dir($logDir)) {
     @mkdir($logDir, 0755, true);
 }
 $logFile = $logDir . '/termux_commands.log';
-$logEntry = date('Y-m-d H:i:s') . " | User: {$userId} | Dir: {$currentDir} | CMD: {$command} | RC: {$returnCode}\n";
+$modeStr = $useVPS ? 'VPS' : 'LOCAL';
+$logEntry = date('Y-m-d H:i:s') . " | Mode: {$modeStr} | User: {$userId} | CMD: {$command} | RC: {$returnCode}\n";
 @file_put_contents($logFile, $logEntry, FILE_APPEND);
 
 echo json_encode([
     'success' => $returnCode === 0,
     'output' => rtrim($outputStr),
     'return_code' => $returnCode,
-    'cwd' => $currentDir
+    'cwd' => $currentDir,
+    'mode' => $useVPS ? 'vps' : 'local'
 ]);
