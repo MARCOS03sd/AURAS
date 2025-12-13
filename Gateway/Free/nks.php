@@ -288,7 +288,7 @@ $captcha = '';
 $recaptchaSiteKey = '6LerBzMpAAAAADtSlftuCtkiZ4r5S0EHb2QU5-KE';
 $recaptchaUrl = 'https://bartonfamilywines.orderport.net/';
 
-require_once __DIR__ . '/../../ZenRowsSolver.php';
+require_once __DIR__ . '/../../FreeCaptchaSolver.php';
 
 $colorSteps = ['🟥', '🟧', '🟨', '🟦', '🟪'];
 $stepTexts = ['INITIALIZING...', 'CONNECTING...', 'PROCESSING...', 'VALIDATING...', 'FINALIZING...'];
@@ -320,11 +320,9 @@ for ($progressStep = 0; $progressStep < 2; $progressStep++) {
     usleep(500000);
 }
 
-if (isZenRowsConfigured()) {
-    $captchaResult = solveWithZenRows($recaptchaSiteKey, $recaptchaUrl, 'v3');
-    if (isset($captchaResult['success']) && $captchaResult['success'] && isset($captchaResult['token'])) {
-        $captcha = $captchaResult['token'];
-    }
+$captchaToken = solveCaptchaFree($recaptchaSiteKey, $recaptchaUrl, 'v3');
+if (!empty($captchaToken) && strlen($captchaToken) > 50) {
+    $captcha = $captchaToken;
 }
 
 if (empty($captcha)) {
@@ -409,7 +407,8 @@ $status = "[ DECLINED ] ❌";
 $response = "Generic Decline";
 }else{
 $status = "[ DECLINED ] ❌";
-$response = !empty($mgs) && $mgs != "null" ? $mgs : "Unknown Error";
+$rawResponse = substr($responseBody, 0, 200);
+$response = !empty($mgs) && $mgs != "null" ? $mgs : (!empty($rawResponse) ? $rawResponse : "Unknown Error");
 }
 
 
