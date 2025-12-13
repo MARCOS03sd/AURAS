@@ -7,11 +7,15 @@
 
 class BrightDataCaptchaSolver {
     private $apiToken;
-    private $zoneName = 'web_unlocker2';
+    private $zoneName;
     private $apiUrl = 'https://api.brightdata.com/request';
     
-    public function __construct($apiToken = null) {
+    private static $defaultZone = 'web_unlocker2';
+    
+    public function __construct($apiToken = null, $zoneName = null) {
         $this->apiToken = $apiToken ?: (defined('BRIGHTDATA_API_TOKEN') ? BRIGHTDATA_API_TOKEN : getenv('BRIGHTDATA_API_TOKEN')) ?: '';
+        $this->zoneName = $zoneName ?: (defined('BRIGHTDATA_ZONE') ? BRIGHTDATA_ZONE : getenv('BRIGHTDATA_ZONE')) ?: self::$defaultZone;
+        $this->apiToken = trim($this->apiToken);
     }
     
     public function isConfigured() {
