@@ -10,6 +10,11 @@ set_time_limit(0);
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
 $path = parse_url($requestUri, PHP_URL_PATH);
 
+if ($path === '/termux/execute.php' || $path === '/web/termux/execute.php') {
+    require __DIR__ . '/web/termux/execute.php';
+    exit;
+}
+
 if ($path === '/termux' || $path === '/termux/' || $path === '/termux/console') {
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-cache, no-store, must-revalidate');

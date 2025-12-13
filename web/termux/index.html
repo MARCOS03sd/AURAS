@@ -789,7 +789,7 @@
                 document.getElementById('auth-overlay').classList.add('hidden');
                 updatePrompt();
                 addLine('<span class="success">[+]</span> Sesion iniciada automaticamente desde Telegram');
-                fetch('execute.php', {
+                fetch('/termux/execute.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -823,7 +823,7 @@
             const password = document.getElementById('auth-password').value;
             if (!password) return;
 
-            fetch('execute.php', {
+            fetch('/termux/execute.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -910,7 +910,7 @@
             }
 
             try {
-                const response = await fetch('execute.php', {
+                const response = await fetch('/termux/execute.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
