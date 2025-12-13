@@ -3422,146 +3422,114 @@ if ($cdata2 == "termux_open_console"){
 
 if ($cdata2 == "termux_op1"){ 
     $opcion1 = "
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
-<b>▓  🔥 OPCIÓN 1: BinsGenRH          ▓</b>
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
+<b>🔥 BinsGenRH - Generador de Bins</b>
 
 <code>╔══════════════════════════════════════════╗
-║  🖥️ EJECUTANDO SCRIPT...                ║
+║  🖥️ INSTALACION AUTOMATICA              ║
 ╠══════════════════════════════════════════╣
-║                                          ║
-║  root@termux:~# cat install.sh           ║
 ║  [████████████████████] 100%             ║
-║                                          ║
 ╚══════════════════════════════════════════╝</code>
 
-<b>📋 COMANDOS DE INSTALACIÓN:</b>
+<b>⚡ INSTALACION AUTOMATICA (1 CLICK):</b>
+<i>Copia y pega esta linea en Termux:</i>
 
-<code>pkg update && pkg upgrade 
+<code>pkg update -y && pkg upgrade -y && pkg install git python toilet -y && git clone https://github.com/RealHackRH593/BinsGenRH && cd BinsGenRH && bash requirement.sh && chmod +x * && python3 mundobins.py</code>
 
-pkg install git 
+<b>━━━━━━━━━━━━━━━━━━━━━━━━━━━</b>
 
-pkg install python
-
-pkg install toilet 
-
-git clone https://github.com/RealHackRH593/BinsGenRH 
-
-ls
-
+<b>📋 O PASO A PASO:</b>
+<code>pkg update -y && pkg upgrade -y
+pkg install git python toilet -y
+git clone https://github.com/RealHackRH593/BinsGenRH
 cd BinsGenRH
-ls 
-
-bash requirement.sh 
-
-chmod +x * 
-
+bash requirement.sh
+chmod +x *
 python3 mundobins.py</code>
 
 <b>━━━━━━━━━━━━━━━━━━━━━━━━━━━</b>
 
-<b>📝 CREDENCIALES:</b>
-<code>Txt:  nowen 
-Password: XNeEugavFGzzzTtS3zzd25jcxA==</code>
-
-<b>✅ Copia y pega estos comandos en Termux</b>";
+<b>🔑 CREDENCIALES:</b>
+<code>Usuario: nowen
+Password: XNeEugavFGzzzTtS3zzd25jcxA==</code>";
 
     bot('sendMessage', [
         'chat_id' => $cchatid2,
         'parse_mode' => 'HTML',
         'text' => $opcion1
     ]);
-    answerCallbackQuery($queryId, "🔥 Cargando BinsGenRH...", false);
+    answerCallbackQuery($queryId, "🔥 BinsGenRH listo!", false);
 }
 
 if ($cdata2 == "termux_op2"){ 
     $opcion2 = "
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
-<b>▓  ⚡ OPCIÓN 2: BraintreeCHK       ▓</b>
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
+<b>⚡ BraintreeCHK - Checker Braintree</b>
 
 <code>╔══════════════════════════════════════════╗
-║  🖥️ EJECUTANDO SCRIPT...                ║
+║  🖥️ INSTALACION AUTOMATICA              ║
 ╠══════════════════════════════════════════╣
-║                                          ║
-║  root@termux:~# cat install.sh           ║
 ║  [████████████████████] 100%             ║
-║                                          ║
 ╚══════════════════════════════════════════╝</code>
 
-<b>📋 COMANDOS DE INSTALACIÓN:</b>
+<b>⚡ INSTALACION AUTOMATICA (1 CLICK):</b>
+<i>Copia y pega esta linea en Termux:</i>
 
-<code># Termux (Android)
-termux-setup-storage
+<code>termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git -y && pip install --upgrade pip && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh</code>
 
-pkg update && pkg upgrade
+<b>━━━━━━━━━━━━━━━━━━━━━━━━━━━</b>
 
-pkg install python git nano -y
-
-# Clone the repository
-git clone https://github.com/KianSantang777/BraintreeCHK.git
-
-cd BraintreeCHK
-
+<b>📋 O PASO A PASO:</b>
+<code>termux-setup-storage
+pkg update -y && pkg upgrade -y
+pkg install python git -y
 pip install --upgrade pip
-
+git clone https://github.com/KianSantang777/BraintreeCHK.git
+cd BraintreeCHK
 chmod +x run.sh
-
-./run.sh</code>
-
-<b>✅ Copia y pega estos comandos en Termux</b>";
+./run.sh</code>";
 
     bot('sendMessage', [
         'chat_id' => $cchatid2,
         'parse_mode' => 'HTML',
         'text' => $opcion2
     ]);
-    answerCallbackQuery($queryId, "⚡ Cargando BraintreeCHK...", false);
+    answerCallbackQuery($queryId, "⚡ BraintreeCHK listo!", false);
 }
 
 if ($cdata2 == "termux_op3"){ 
     $opcion3 = "
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
-<b>▓  💎 OPCIÓN 3: BraintreeCHK Pro   ▓</b>
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
+<b>💎 BraintreeCHK Pro - Version Profesional</b>
 
 <code>╔══════════════════════════════════════════╗
-║  🖥️ EJECUTANDO SCRIPT...                ║
+║  🖥️ INSTALACION AUTOMATICA PRO          ║
 ╠══════════════════════════════════════════╣
-║                                          ║
-║  root@termux:~# cat install_pro.sh       ║
 ║  [████████████████████] 100%             ║
-║                                          ║
 ╚══════════════════════════════════════════╝</code>
 
-<b>📋 COMANDOS DE INSTALACIÓN PRO:</b>
+<b>⚡ INSTALACION AUTOMATICA (1 CLICK):</b>
+<i>Copia y pega esta linea en Termux:</i>
 
-<code># Termux (Android) - PRO VERSION
-termux-setup-storage
+<code>termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git nano -y && pip install --upgrade pip requests colorama && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh</code>
 
-pkg update && pkg upgrade
+<b>━━━━━━━━━━━━━━━━━━━━━━━━━━━</b>
 
+<b>📋 O PASO A PASO:</b>
+<code>termux-setup-storage
+pkg update -y && pkg upgrade -y
 pkg install python git nano -y
-
-# Clone the repository
+pip install --upgrade pip requests colorama
 git clone https://github.com/KianSantang777/BraintreeCHK.git
-
 cd BraintreeCHK
-
-pip install --upgrade pip
-
 chmod +x run.sh
-
 ./run.sh</code>
 
-<b>✅ Copia y pega estos comandos en Termux</b>";
+<b>💎 Version PRO con dependencias adicionales</b>";
 
     bot('sendMessage', [
         'chat_id' => $cchatid2,
         'parse_mode' => 'HTML',
         'text' => $opcion3
     ]);
-    answerCallbackQuery($queryId, "💎 Cargando BraintreeCHK Pro...", false);
+    answerCallbackQuery($queryId, "💎 BraintreeCHK Pro listo!", false);
 }
 // ============ FIN TERMUX CALLBACKS ============
 

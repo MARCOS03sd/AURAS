@@ -727,68 +727,40 @@
     <script>
         const scripts = {
             op1: {
-                title: 'BinsGenRH - Instalacion',
-                code: `pkg update && pkg upgrade 
-
-pkg install git 
-
-pkg install python
-
-pkg install toilet 
-
-git clone https://github.com/RealHackRH593/BinsGenRH 
-
-ls
-
+                title: 'BinsGenRH - Generador de Bins',
+                autoInstall: `pkg update -y && pkg upgrade -y && pkg install git python toilet -y && git clone https://github.com/RealHackRH593/BinsGenRH && cd BinsGenRH && bash requirement.sh && chmod +x * && python3 mundobins.py`,
+                code: `pkg update -y && pkg upgrade -y
+pkg install git python toilet -y
+git clone https://github.com/RealHackRH593/BinsGenRH
 cd BinsGenRH
-ls 
-
-bash requirement.sh 
-
-chmod +x * 
-
+bash requirement.sh
+chmod +x *
 python3 mundobins.py`,
-                credentials: `Txt:  nowen 
+                credentials: `Usuario: nowen
 Password: XNeEugavFGzzzTtS3zzd25jcxA==`
             },
             op2: {
-                title: 'BraintreeCHK - Instalacion',
-                code: `# Termux (Android)
-termux-setup-storage
-
-pkg update && pkg upgrade
-
-pkg install python git nano -y
-
-# Clone the repository
-git clone https://github.com/KianSantang777/BraintreeCHK.git
-
-cd BraintreeCHK
-
+                title: 'BraintreeCHK - Checker Braintree',
+                autoInstall: `termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git -y && pip install --upgrade pip && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh`,
+                code: `termux-setup-storage
+pkg update -y && pkg upgrade -y
+pkg install python git -y
 pip install --upgrade pip
-
+git clone https://github.com/KianSantang777/BraintreeCHK.git
+cd BraintreeCHK
 chmod +x run.sh
-
 ./run.sh`
             },
             op3: {
-                title: 'BraintreeCHK Pro - Instalacion',
-                code: `# Termux (Android) - PRO VERSION
-termux-setup-storage
-
-pkg update && pkg upgrade
-
+                title: 'BraintreeCHK Pro - Version Profesional',
+                autoInstall: `termux-setup-storage && pkg update -y && pkg upgrade -y && pkg install python git nano -y && pip install --upgrade pip requests colorama && git clone https://github.com/KianSantang777/BraintreeCHK.git && cd BraintreeCHK && chmod +x run.sh && ./run.sh`,
+                code: `termux-setup-storage
+pkg update -y && pkg upgrade -y
 pkg install python git nano -y
-
-# Clone the repository
+pip install --upgrade pip requests colorama
 git clone https://github.com/KianSantang777/BraintreeCHK.git
-
 cd BraintreeCHK
-
-pip install --upgrade pip
-
 chmod +x run.sh
-
 ./run.sh`
             }
         };
@@ -814,6 +786,14 @@ chmod +x run.sh
             document.getElementById('modal-title').textContent = script.title;
             
             let html = `
+                <h4 style="color: var(--accent-cyan); margin-bottom: 10px;">INSTALACION AUTOMATICA (1 CLICK):</h4>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 10px;">Copia y pega esta linea en Termux:</p>
+                <div class="code-block" style="margin-bottom: 20px;">
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    <code style="word-break: break-all;">${script.autoInstall}</code>
+                </div>
+                
+                <h4 style="color: var(--text-secondary); margin-bottom: 10px;">O PASO A PASO:</h4>
                 <div class="code-block">
                     <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
                     <code>${script.code}</code>
