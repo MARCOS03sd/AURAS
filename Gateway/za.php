@@ -197,13 +197,34 @@ $user_agents = [
   
 $ua = $user_agents[array_rand($user_agents)];
 
+$adyenKey = '10001|CA87CBC203343A4726C15A372402D98C9DA112BFEE5F20DE956C0121EDB3A6C1B610E4DA7859C4B40991189F65125BEBCD654816993B34CC2F3B2041984B7C7BB6505E0E222820B6D5E176D749D311222C3279C18650024E6C56C55E67F1629BCE6AD74E5FAAD162CE281D03D842C767E7F0A280F83F2883790B5FE3EE80FB525AD2CC4CCAC0C4AECFF7BF280F094A525BF3A7041267FA9C4B427CBA29A465E4123E7FC30256D7CB0839BE4E531419EE26D980E185A8747201F0CA47EF453411F7D19BF5502C07F70FB397116D2C4363DF4442F03E73B5688AD739014244DD9DACEBC6CD30084696D9207F97052FD5CAD8080251B81D6AE3EC0D059414DFA49D';
+$nodeScript = __DIR__ . '/../Encryptions/src/middleware/encryptions/adyen.js';
+if (!file_exists($nodeScript)) {
+    $nodeScript = dirname(__DIR__) . '/Encryptions/src/middleware/encryptions/adyen.js';
+}
+$command = "node " . escapeshellarg($nodeScript) . " " . 
+           escapeshellarg($adyenKey) . " " . 
+           escapeshellarg($cc) . " " . 
+           escapeshellarg($mes) . " " . 
+           escapeshellarg($ano) . " " . 
+           escapeshellarg($cvv) . " " . 
+           escapeshellarg('25') . " " . 
+           escapeshellarg('') . " " . 
+           escapeshellarg('');
+$encryptResult = shell_exec($command);
+$encryptData = json_decode($encryptResult, true);
 
-$url = 'https://arturo.alwaysdata.net/adyen/adyen/adyen.php?lista='.$cc.'|'.$mes.'|'.$ano.'|'.$cvv.'&key=10001|CA87CBC203343A4726C15A372402D98C9DA112BFEE5F20DE956C0121EDB3A6C1B610E4DA7859C4B40991189F65125BEBCD654816993B34CC2F3B2041984B7C7BB6505E0E222820B6D5E176D749D311222C3279C18650024E6C56C55E67F1629BCE6AD74E5FAAD162CE281D03D842C767E7F0A280F83F2883790B5FE3EE80FB525AD2CC4CCAC0C4AECFF7BF280F094A525BF3A7041267FA9C4B427CBA29A465E4123E7FC30256D7CB0839BE4E531419EE26D980E185A8747201F0CA47EF453411F7D19BF5502C07F70FB397116D2C4363DF4442F03E73B5688AD739014244DD9DACEBC6CD30084696D9207F97052FD5CAD8080251B81D6AE3EC0D059414DFA49D';
-$post = file_get_contents($url);
-$cc_en = GetStr($post,'"cc":"', '"');
-$mes_en = GetStr($post,'"mm":"', '"');
-$ano_en = GetStr($post,'"yy":"', '"');
-$cvv_en = GetStr($post,'"cvc":"', '"');
+if (isset($encryptData['encryptedData'])) {
+    $cc_en = $encryptData['encryptedData']['encryptedCardNumber'] ?? '';
+    $mes_en = $encryptData['encryptedData']['encryptedExpiryMonth'] ?? '';
+    $ano_en = $encryptData['encryptedData']['encryptedExpiryYear'] ?? '';
+    $cvv_en = $encryptData['encryptedData']['encryptedSecurityCode'] ?? '';
+} else {
+    $cc_en = '';
+    $mes_en = '';
+    $ano_en = '';
+    $cvv_en = '';
+}
 
 
 
