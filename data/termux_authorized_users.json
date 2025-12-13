@@ -1,0 +1,12 @@
+[
+    {
+        "user_id": "admin001",
+        "type": "admin",
+        "created_at": 1765612741
+    },
+    {
+        "user_id": "tg_",
+        "type": "telegram_prefix",
+        "created_at": 1765612741
+    }
+]

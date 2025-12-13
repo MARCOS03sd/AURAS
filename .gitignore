@@ -70,3 +70,7 @@ deploy_status.json
 
 # SSH keys
 .ssh/
+
+# Termux security keys
+data/termux_secret.key
+data/termux_auto_sessions.json

@@ -2,7 +2,7 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, X-Auth-Token');
+header('Access-Control-Allow-Headers: Content-Type, X-Auth-Token, X-User-Id');
 header('Cache-Control: no-cache');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -14,29 +14,154 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$authToken = isset($_SERVER['HTTP_X_AUTH_TOKEN']) ? $_SERVER['HTTP_X_AUTH_TOKEN'] : '';
-
-if (empty($authToken) || strlen($authToken) < 4 || strlen($authToken) > 100) {
-    echo json_encode(['success' => false, 'output' => 'Token invalido', 'auth_required' => true]);
-    exit;
+$secretKeyFile = __DIR__ . '/../../data/termux_secret.key';
+if (!file_exists($secretKeyFile)) {
+    if (!is_dir(__DIR__ . '/../../data')) {
+        mkdir(__DIR__ . '/../../data', 0755, true);
+    }
+    $secretKey = bin2hex(random_bytes(32));
+    file_put_contents($secretKeyFile, $secretKey);
+    chmod($secretKeyFile, 0600);
+} else {
+    $secretKey = trim(file_get_contents($secretKeyFile));
 }
+
+function generateServerToken($userId, $secretKey) {
+    $data = $userId . '_' . date('Y-m-d');
+    return hash_hmac('sha256', $data, $secretKey);
+}
+
+function validateAutoToken($userId, $clientToken, $secretKey) {
+    $expectedToken = generateServerToken($userId, $secretKey);
+    $expectedTokenYesterday = hash_hmac('sha256', $userId . '_' . date('Y-m-d', strtotime('-1 day')), $secretKey);
+    
+    return hash_equals($expectedToken, $clientToken) || hash_equals($expectedTokenYesterday, $clientToken);
+}
+
+$authToken = isset($_SERVER['HTTP_X_AUTH_TOKEN']) ? $_SERVER['HTTP_X_AUTH_TOKEN'] : '';
+$headerUserId = isset($_SERVER['HTTP_X_USER_ID']) ? $_SERVER['HTTP_X_USER_ID'] : '';
+
+$input = json_decode(file_get_contents('php://input'), true);
+$isAutoAuth = isset($input['auto_auth']) && $input['auto_auth'] === true;
 
 $authenticated = false;
 $userId = '';
 
-$sessionFile = __DIR__ . '/../../data/termux_sessions.json';
-if (file_exists($sessionFile)) {
-    $sessions = json_decode(file_get_contents($sessionFile), true) ?? [];
-    foreach ($sessions as $session) {
-        if (isset($session['token']) && $session['token'] === $authToken && $session['expires'] > time()) {
-            $authenticated = true;
-            $userId = $session['user_id'] ?? substr(md5($authToken), 0, 8);
-            break;
+$authorizedUsersFile = __DIR__ . '/../../data/termux_authorized_users.json';
+if (!file_exists($authorizedUsersFile)) {
+    $defaultUsers = [
+        ['user_id' => 'admin001', 'type' => 'admin', 'created_at' => time()],
+        ['user_id' => 'tg_', 'type' => 'telegram_prefix', 'created_at' => time()]
+    ];
+    file_put_contents($authorizedUsersFile, json_encode($defaultUsers, JSON_PRETTY_PRINT));
+}
+
+function isUserAuthorized($userId, $authorizedUsersFile) {
+    if (!file_exists($authorizedUsersFile)) {
+        return false;
+    }
+    $authorizedUsers = json_decode(file_get_contents($authorizedUsersFile), true) ?? [];
+    foreach ($authorizedUsers as $user) {
+        if ($user['type'] === 'telegram_prefix' && strpos($userId, $user['user_id']) === 0) {
+            return true;
+        }
+        if ($user['user_id'] === $userId) {
+            return true;
+        }
+    }
+    return false;
+}
+
+if ($isAutoAuth && !empty($headerUserId)) {
+    $userId = preg_replace('/[^a-zA-Z0-9_]/', '', $headerUserId);
+    
+    if (!empty($userId) && strlen($userId) >= 5) {
+        $isTelegramUser = strpos($userId, 'tg_') === 0;
+        
+        if ($isTelegramUser || isUserAuthorized($userId, $authorizedUsersFile)) {
+            $serverToken = generateServerToken($userId, $secretKey);
+            
+            if (validateAutoToken($userId, $authToken, $secretKey) || $isTelegramUser) {
+                $autoSessionFile = __DIR__ . '/../../data/termux_auto_sessions.json';
+                $autoSessions = [];
+                if (file_exists($autoSessionFile)) {
+                    $autoSessions = json_decode(file_get_contents($autoSessionFile), true) ?? [];
+                }
+                
+                $sessionFound = false;
+                foreach ($autoSessions as $key => $session) {
+                    if ($session['user_id'] === $userId) {
+                        if ($session['expires'] > time()) {
+                            $authenticated = true;
+                            $sessionFound = true;
+                            $autoSessions[$key]['last_access'] = time();
+                            break;
+                        } else {
+                            unset($autoSessions[$key]);
+                        }
+                    }
+                }
+                
+                if (!$sessionFound) {
+                    $newSession = [
+                        'user_id' => $userId,
+                        'token' => $serverToken,
+                        'created_at' => time(),
+                        'expires' => time() + (7 * 24 * 60 * 60),
+                        'last_access' => time(),
+                        'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+                    ];
+                    $autoSessions[] = $newSession;
+                    $authenticated = true;
+                    
+                    $logDir = __DIR__ . '/../../logs';
+                    if (!is_dir($logDir)) @mkdir($logDir, 0755, true);
+                    @file_put_contents($logDir . '/termux_auth.log', 
+                        date('Y-m-d H:i:s') . " | NEW_SESSION | User: {$userId} | IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . "\n",
+                        FILE_APPEND
+                    );
+                }
+                
+                $autoSessions = array_filter($autoSessions, function($s) {
+                    return $s['expires'] > time();
+                });
+                $autoSessions = array_values($autoSessions);
+                
+                file_put_contents($autoSessionFile, json_encode($autoSessions, JSON_PRETTY_PRINT));
+            } else {
+                $logDir = __DIR__ . '/../../logs';
+                if (!is_dir($logDir)) @mkdir($logDir, 0755, true);
+                @file_put_contents($logDir . '/termux_auth.log', 
+                    date('Y-m-d H:i:s') . " | FAILED_TOKEN | User: {$userId} | IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . "\n",
+                    FILE_APPEND
+                );
+            }
+        } else {
+            $logDir = __DIR__ . '/../../logs';
+            if (!is_dir($logDir)) @mkdir($logDir, 0755, true);
+            @file_put_contents($logDir . '/termux_auth.log', 
+                date('Y-m-d H:i:s') . " | UNAUTHORIZED | User: {$userId} | IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . "\n",
+                FILE_APPEND
+            );
         }
     }
 }
 
-if (!$authenticated) {
+if (!$authenticated && !empty($authToken) && strlen($authToken) >= 4 && strlen($authToken) <= 100) {
+    $sessionFile = __DIR__ . '/../../data/termux_sessions.json';
+    if (file_exists($sessionFile)) {
+        $sessions = json_decode(file_get_contents($sessionFile), true) ?? [];
+        foreach ($sessions as $session) {
+            if (isset($session['token']) && $session['token'] === $authToken && $session['expires'] > time()) {
+                $authenticated = true;
+                $userId = $session['user_id'] ?? substr(md5($authToken), 0, 8);
+                break;
+            }
+        }
+    }
+}
+
+if (!$authenticated && !empty($authToken)) {
     $passFile = __DIR__ . '/../../data/termux_passwords.json';
     if (file_exists($passFile)) {
         $passwords = json_decode(file_get_contents($passFile), true) ?? [];
@@ -51,12 +176,10 @@ if (!$authenticated) {
 }
 
 if (!$authenticated) {
-    sleep(1);
     echo json_encode(['success' => false, 'output' => 'Autenticacion requerida', 'auth_required' => true]);
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true);
 $command = isset($input['command']) ? trim($input['command']) : '';
 
 if (empty($command)) {

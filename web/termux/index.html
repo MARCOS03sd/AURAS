@@ -514,10 +514,9 @@
     <div class="auth-overlay" id="auth-overlay">
         <div class="auth-box">
             <div class="auth-title">TERMUX CONSOLE</div>
-            <div class="auth-subtitle">Ingresa tu password para acceder</div>
-            <input type="password" class="auth-input" id="auth-password" placeholder="Password..." onkeypress="if(event.key==='Enter')authenticate()">
-            <button class="auth-btn" onclick="authenticate()">ACCEDER</button>
-            <div class="auth-error" id="auth-error">Password incorrecto</div>
+            <div class="auth-subtitle" id="auth-subtitle">Conectando...</div>
+            <div class="loading-spinner" id="auth-spinner" style="margin: 20px auto;"></div>
+            <div class="auth-error" id="auth-error"></div>
         </div>
     </div>
 
@@ -736,12 +735,40 @@
     </div>
 
     <script>
-        let authToken = window.TERMUX_AUTO_TOKEN || localStorage.getItem('termux_auth') || '';
+        let authToken = '';
         let currentPath = '/tmp/termux_workspace';
         let commandHistory = [];
         let historyIndex = -1;
         let isExecuting = false;
-        let autoAuthAttempted = false;
+        let userId = '';
+
+        function generateAutoToken() {
+            let tgUser = null;
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe) {
+                tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+            }
+            
+            if (tgUser && tgUser.id) {
+                userId = 'tg_' + tgUser.id;
+                const tokenBase = 'tg_' + tgUser.id + '_' + tgUser.first_name;
+                return btoa(tokenBase).replace(/[^a-zA-Z0-9]/g, '').substring(0, 32);
+            }
+            
+            let storedSession = localStorage.getItem('termux_session');
+            if (storedSession) {
+                try {
+                    const session = JSON.parse(storedSession);
+                    if (session.userId && session.token && session.expires > Date.now()) {
+                        userId = session.userId;
+                        return session.token;
+                    }
+                } catch(e) {}
+            }
+            
+            userId = 'tg_guest_' + Date.now();
+            const tokenBase = userId + '_session';
+            return btoa(tokenBase).replace(/[^a-zA-Z0-9]/g, '').substring(0, 32);
+        }
 
         const scripts = {
             op1: {
@@ -781,73 +808,54 @@
             }
         };
 
-        function checkAuth() {
-            if (window.TERMUX_AUTO_TOKEN && !autoAuthAttempted) {
-                autoAuthAttempted = true;
-                authToken = window.TERMUX_AUTO_TOKEN;
-                localStorage.setItem('termux_auth', authToken);
-                document.getElementById('auth-overlay').classList.add('hidden');
-                updatePrompt();
-                addLine('<span class="success">[+]</span> Sesion iniciada automaticamente desde Telegram');
-                fetch('/termux/execute.php', {
+        async function checkAuth() {
+            document.getElementById('auth-subtitle').textContent = 'Conectando al servidor...';
+            
+            authToken = generateAutoToken();
+            
+            try {
+                const response = await fetch('/termux/execute.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-Auth-Token': authToken
+                        'X-Auth-Token': authToken,
+                        'X-User-Id': userId
                     },
-                    body: JSON.stringify({ command: 'pwd' })
-                })
-                .then(res => res.json())
-                .then(data => {
+                    body: JSON.stringify({ command: 'pwd', auto_auth: true })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success || !data.auth_required) {
+                    document.getElementById('auth-overlay').classList.add('hidden');
                     if (data.cwd) {
                         currentPath = data.cwd;
-                        updatePrompt();
                     }
-                    if (data.auth_required) {
-                        authToken = '';
-                        localStorage.removeItem('termux_auth');
-                        document.getElementById('auth-overlay').classList.remove('hidden');
-                        addLine('<span class="error">Token expirado. Ingresa tu password.</span>');
-                    }
-                })
-                .catch(() => {});
-                return;
-            }
-            if (authToken) {
-                document.getElementById('auth-overlay').classList.add('hidden');
-                updatePrompt();
-            }
-        }
-
-        function authenticate() {
-            const password = document.getElementById('auth-password').value;
-            if (!password) return;
-
-            fetch('/termux/execute.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Auth-Token': password
-                },
-                body: JSON.stringify({ command: 'whoami' })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.auth_required) {
-                    document.getElementById('auth-error').style.display = 'block';
-                } else {
-                    authToken = password;
-                    localStorage.setItem('termux_auth', password);
-                    document.getElementById('auth-overlay').classList.add('hidden');
-                    if (data.cwd) currentPath = data.cwd;
                     updatePrompt();
-                    addLine('<span class="success">[+]</span> Autenticacion exitosa - Consola LIBRE activada');
+                    
+                    let welcomeMsg = '<span class="success">[+]</span> Sesion iniciada automaticamente';
+                    if (userId.startsWith('tg_')) {
+                        welcomeMsg += ' desde Telegram';
+                    }
+                    addLine(welcomeMsg);
+                    addLine('<span class="success">[+]</span> Usuario: ' + userId);
+                } else {
+                    document.getElementById('auth-subtitle').textContent = 'Error de autenticacion';
+                    document.getElementById('auth-error').textContent = 'No se pudo conectar. Recarga la pagina.';
+                    document.getElementById('auth-error').style.display = 'block';
+                    document.getElementById('auth-spinner').style.display = 'none';
                 }
-            })
-            .catch(err => {
-                document.getElementById('auth-error').textContent = 'Error de conexion';
+            } catch (err) {
+                document.getElementById('auth-subtitle').textContent = 'Sin conexion al servidor';
+                document.getElementById('auth-error').textContent = 'Verifica que el servidor este activo';
                 document.getElementById('auth-error').style.display = 'block';
-            });
+                document.getElementById('auth-spinner').style.display = 'none';
+                
+                document.getElementById('status-indicator').classList.add('disconnected');
+                document.getElementById('status-dot').classList.add('disconnected');
+                document.getElementById('status-text').textContent = 'DESCONECTADO';
+                document.getElementById('status-text').style.color = 'var(--accent-red)';
+            }
         }
 
         function updatePrompt() {
