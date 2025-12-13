@@ -208,11 +208,12 @@ function isBrightDataConfigured() {
 }
 
 function isCapsolverConfigured() {
-    return isBrightDataConfigured();
+    $capsolverKey = defined('CAPSOLVER_API_KEY') ? CAPSOLVER_API_KEY : getenv('CAPSOLVER_API_KEY');
+    return !empty($capsolverKey) && strlen($capsolverKey) > 10;
 }
 
 function isCaptchaSolverConfigured() {
-    return isBrightDataConfigured();
+    return isCapsolverConfigured() || isBrightDataConfigured();
 }
 
 function solveCaptchaWithBrightData($siteKey, $pageUrl, $type = 'v2', $action = 'submit', $minScore = 0.7) {
