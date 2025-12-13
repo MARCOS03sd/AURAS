@@ -324,16 +324,17 @@ if($cmd == "/termux_auth" or $cmd == ".termux_auth" or $cmd == "!termux_auth"){
         $keyboard = [
             'inline_keyboard' => [
                 [
-                    ['text' => '📊 Panel Vendedor', 'callback_data' => 'termux_panel'],
-                    ['text' => '⚙️ Herramientas', 'callback_data' => 'termux_tools']
+                    ['text' => '🔥 OPCIÓN 1: BinsGenRH', 'callback_data' => 'termux_op1']
                 ],
                 [
-                    ['text' => '📈 Estadísticas', 'callback_data' => 'termux_stats'],
-                    ['text' => '💰 Balance', 'callback_data' => 'termux_balance']
+                    ['text' => '⚡ OPCIÓN 2: BraintreeCHK', 'callback_data' => 'termux_op2']
                 ],
                 [
-                    ['text' => '🔧 Config', 'callback_data' => 'termux_config'],
-                    ['text' => '📝 Logs', 'callback_data' => 'termux_logs']
+                    ['text' => '💎 OPCIÓN 3: BraintreeCHK Pro', 'callback_data' => 'termux_op3']
+                ],
+                [
+                    ['text' => '📊 Panel', 'callback_data' => 'termux_panel'],
+                    ['text' => '⚙️ Tools', 'callback_data' => 'termux_tools']
                 ],
                 [
                     ['text' => '❌ Cerrar Sesión', 'callback_data' => 'termux_logout']
@@ -354,17 +355,20 @@ if($cmd == "/termux_auth" or $cmd == ".termux_auth" or $cmd == "!termux_auth"){
 ║  │ root@termux:~# whoami            │    ║
 ║  │ > seller_authorized              │    ║
 ║  │                                  │    ║
-║  │ root@termux:~# ./seller_mode.sh  │    ║
+║  │ root@termux:~# ls ./scripts/     │    ║
 ║  │ [████████████████████] 100%      │    ║
 ║  │                                  │    ║
-║  │ ╔════════════════════════════╗   │    ║
-║  │ ║   🚀 PANEL ACTIVADO 🚀    ║   │    ║
-║  │ ║   Bienvenido al Sistema   ║   │    ║
-║  │ ╚════════════════════════════╝   │    ║
+║  │ 📂 ARCHIVOS DISPONIBLES:         │    ║
 ║  │                                  │    ║
-║  │ > Acceso total habilitado        │    ║
-║  │ > Todas las funciones activas    │    ║
-║  │ > Selecciona una opción          │    ║
+║  │ [1] 🔥 BinsGenRH                 │    ║
+║  │     └─ Generador de Bins         │    ║
+║  │                                  │    ║
+║  │ [2] ⚡ BraintreeCHK              │    ║
+║  │     └─ Checker Braintree         │    ║
+║  │                                  │    ║
+║  │ [3] 💎 BraintreeCHK Pro          │    ║
+║  │     └─ Checker Braintree Pro     │    ║
+║  │                                  │    ║
 ║  └──────────────────────────────────┘    ║
 ║                                          ║
 ╠══════════════════════════════════════════╣
@@ -373,7 +377,7 @@ if($cmd == "/termux_auth" or $cmd == ".termux_auth" or $cmd == "!termux_auth"){
 ║  🛡️ LEVEL: FULL ACCESS                 ║
 ╚══════════════════════════════════════════╝</code>
 
-<b>⚡ Sistema listo - Selecciona una opción:</b>";
+<b>⚡ Selecciona un archivo para ejecutar:</b>";
 
         bot('sendMessage', [
             'chat_id' => $chatId,
