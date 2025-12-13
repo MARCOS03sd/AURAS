@@ -245,6 +245,7 @@ if (!empty($userId) && !empty($message)) {
 
 //------------------------------- Comandos Extra (Premium list, etc) -------------------------------
 require __DIR__ . '/Tool/antiscript.php';
+require __DIR__ . '/Tool/termux.php';
 //------------------------------- Finish -------------------------------
 
 function obtenerTodosLosValores() {
@@ -3319,6 +3320,52 @@ $text = "Your language preference has been updated to: " . $CALL_TEXT_DATA;
 answerCallbackQuery($queryId, $text, true);
 }
 
+// ============ TERMUX CONSOLE CALLBACKS ============
+if ($cdata2 == "termux_login"){ 
+    $text = "🔐 Envía tu contraseña usando el comando:\n\n/termux_auth [tu_contraseña]\n\nEjemplo: /termux_auth MiClave123";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_info"){ 
+    $text = "🖥️ TERMUX CONSOLE v2.0\n\n• Sistema de acceso por contraseña\n• Panel de vendedor incluido\n• Comandos exclusivos\n• Acceso libre con password";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_panel"){ 
+    $text = "📊 Panel de Vendedor\n\n• Gestiona tus ventas\n• Revisa el historial\n• Administra productos";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_tools"){ 
+    $text = "⚙️ Herramientas\n\n• Generadores disponibles\n• Verificadores activos\n• Utilidades del sistema";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_stats"){ 
+    $text = "📈 Estadísticas\n\n• Datos en tiempo real\n• Métricas de rendimiento\n• Análisis de actividad";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_balance"){ 
+    $text = "💰 Balance\n\n• Consulta tu saldo\n• Historial de transacciones\n• Movimientos recientes";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_config"){ 
+    $text = "🔧 Configuración\n\n• Ajustes del panel\n• Preferencias personales\n• Opciones avanzadas";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_logs"){ 
+    $text = "📝 Logs del Sistema\n\n• Registro de actividad\n• Eventos recientes\n• Historial de acciones";
+    answerCallbackQuery($queryId, $text, true);
+}
+
+if ($cdata2 == "termux_logout"){ 
+    $text = "❌ Sesión cerrada correctamente\n\nUsa /termux para iniciar nuevamente";
+    answerCallbackQuery($queryId, $text, true);
+}
+// ============ FIN TERMUX CALLBACKS ============
 
 function Luhn($cc)
     {

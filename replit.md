@@ -95,6 +95,22 @@ The bot is built with PHP 8.2, utilizing a custom framework to interact with the
 
 ## Recent Changes (December 2025)
 
+### TERMUX Console Panel (13 Diciembre 2025)
+-   **Archivos:** `Tool/termux.php`, `index.php`, `data/termux_passwords.json`
+-   **Descripción:** Nuevo comando /termux con panel de consola moderna y sistema de contraseñas
+-   **Comandos agregados:**
+    -   `/termux` - Abre el panel principal con diseño épico de consola
+    -   `/termux_auth [pass]` - Autenticarse con contraseña para acceder al panel de vendedor
+    -   `/termuxpass [pass]` - (Solo Owner) Crear nueva contraseña
+    -   `/termuxlist` - (Solo Owner) Ver lista de contraseñas activas
+    -   `/termuxdel [id]` - (Solo Owner) Eliminar una contraseña
+    -   `/termuxhelp` - Ver ayuda de todos los comandos
+-   **Características:**
+    -   Diseño ultra moderno con ASCII art de terminal
+    -   Sistema de contraseñas: El Owner genera contraseñas que cualquier persona puede usar
+    -   Panel de vendedor con botones interactivos
+    -   Callbacks configurados: termux_login, termux_info, termux_panel, termux_tools, termux_stats, termux_balance, termux_config, termux_logs, termux_logout
+
 ### Bug Fix - Botones Auth y CC Charge no respondían (12 Diciembre 2025)
 -   **Archivo:** `index.php`
 -   **Problema:** Los botones "Auth" y "CC Charge" no cargaban cuando el mensaje no era una respuesta
