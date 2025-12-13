@@ -560,38 +560,6 @@ echo -e "${CYAN}   EJECUTANDO PRUEBAS AUTOMATICAS${NC}"
 echo "=============================================="
 
 echo ""
-echo -e "${YELLOW}[PRUEBA 0] Verificando proxy Bright Data...${NC}"
-# Bright Data Web Unlocker Zone
-BRIGHTDATA_CUSTOMER="brd-customer-hl_f5d63f0f-zone-web_unlocker"
-BRIGHTDATA_PASSWORD="vr5zl17al16d"
-BRIGHTDATA_PROXY="brd.superproxy.io:33335"
-
-PROXY_TEST=$(curl -s -i --proxy "$BRIGHTDATA_PROXY" --proxy-user "$BRIGHTDATA_CUSTOMER:$BRIGHTDATA_PASSWORD" -k "https://geo.brdtest.com/welcome.txt" 2>/dev/null | head -20)
-if echo "$PROXY_TEST" | grep -q "Welcome"; then
-    PROXY_COUNTRY=$(echo "$PROXY_TEST" | grep -o 'Welcome.*' | head -1)
-    echo -e "${GREEN}[OK] Bright Data Proxy funcionando${NC}"
-    echo -e "  Respuesta: ${CYAN}$PROXY_COUNTRY${NC}"
-    PROXY_STATUS="OK"
-else
-    echo -e "${YELLOW}[WARN] Bright Data Proxy no responde o credenciales incorrectas${NC}"
-    echo -e "  Verificar credenciales en brightdata.config"
-    PROXY_STATUS="FAIL"
-fi
-
-# Verificar proxy en VPS tambien
-echo ""
-echo -e "${YELLOW}[PRUEBA 0b] Verificando proxy Bright Data desde VPS...${NC}"
-VPS_PROXY_TEST=$(sshpass -p "$VPS_SSH_PASSWORD" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p $VPS_PUERTO $VPS_USUARIO@$VPS_IP "
-    curl -s --proxy 'brd.superproxy.io:33335' --proxy-user 'brd-customer-hl_f5d63f0f-zone-web_unlocker:vr5zl17al16d' -k 'https://geo.brdtest.com/welcome.txt' 2>/dev/null | head -1
-" 2>/dev/null)
-if echo "$VPS_PROXY_TEST" | grep -qi "Welcome"; then
-    echo -e "${GREEN}[OK] Bright Data Proxy funciona desde VPS${NC}"
-    echo -e "  Respuesta: ${CYAN}$VPS_PROXY_TEST${NC}"
-else
-    echo -e "${YELLOW}[WARN] Proxy no accesible desde VPS - Puede ser bloqueo de red${NC}"
-fi
-
-echo ""
 echo -e "${YELLOW}[PRUEBA 1] Verificando respuesta del bot...${NC}"
 sleep 2
 BOT_INFO=$(curl -s "https://api.telegram.org/bot$BOT_TOKEN/getMe")
