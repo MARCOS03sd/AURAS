@@ -1835,9 +1835,10 @@ function infouser($userId) {
 
 function CookieMx($userId) {
     global $roles;
-
-    $query = "SELECT * FROM Amx_cookie WHERE userid= $userId LIMIT 1";
-    $result = pg_query($roles, $query);
+    
+    $userId = pg_escape_string($roles, $userId);
+    $query = "SELECT * FROM Amx_cookie WHERE userid='$userId' LIMIT 1";
+    $result = @pg_query($roles, $query);
 
     if ($result && pg_num_rows($result) > 0) {
         return pg_fetch_assoc($result);
