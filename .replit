@@ -7,12 +7,35 @@ channel = "stable-25_05"
 packages = ["sshpass", "rsync", "openssh", "zip", "unzip", "sc"]
 
 [workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Telegram Bot"
+
+[[workflows.workflow]]
+name = "Telegram Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "php -S 0.0.0.0:5000"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [userenv]
 
 [userenv.shared]
 TELEGRAM_OWNER_ID = "5466915332"
 TELEGRAM_BOT_TOKEN = "8392121956:AAFFsk9XBKWnNHduR2kv9uJtzxfK1XTqNik"
+BRIGHTDATA_ZONE = "web_unlocker2"
 
 [[ports]]
 localPort = 5000
