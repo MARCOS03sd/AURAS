@@ -1,8 +1,35 @@
 <?php
 $message = $message ?? '';
+$roles = $roles ?? null;
+$gId = $gId ?? '';
+$chatId = $chatId ?? '';
+$message_id = $message_id ?? '';
+$userId = $userId ?? '';
+
 list($cmd) = explode(" ", $message);
 if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
-    $cookie = (substr($message, 4));
+    $cookie = trim(substr($message, 4));
+    
+    if (empty($cookie)) {
+        bot('sendMessage', [
+            'chat_id' => $chatId,
+            'reply_to_message_id' => $message_id,
+            'parse_mode' => 'HTML',
+            'text' => "<b>⚠️ Uso: /mxc [cookie]</b>\n\nEjemplo:\n<code>/mxc tu_cookie_aqui</code>"
+        ]);
+        die();
+    }
+    
+    if (!$roles) {
+        bot('sendMessage', [
+            'chat_id' => $chatId,
+            'reply_to_message_id' => $message_id,
+            'parse_mode' => 'HTML',
+            'text' => "<b>❌ Error de conexión a la base de datos</b>"
+        ]);
+        die();
+    }
+    
     $cookie = pg_escape_string($roles, $cookie);
     $gId_escaped = pg_escape_string($roles, $gId);
 
@@ -16,10 +43,15 @@ if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
                 'chat_id' => $chatId,
                 'reply_to_message_id' => $message_id,
                 'parse_mode' => 'HTML',
-                'text' => "<b>IT WAS SUCCESSFULLY UPDATED</b>"
+                'text' => "<b>✅ COOKIE ACTUALIZADA EXITOSAMENTE</b>"
             ]);
         } else {
-            echo 'no se actualizó';
+            bot('sendMessage', [
+                'chat_id' => $chatId,
+                'reply_to_message_id' => $message_id,
+                'parse_mode' => 'HTML',
+                'text' => "<b>❌ Error al actualizar la cookie</b>"
+            ]);
         }
     } else {
         $sql = "INSERT INTO Amx_cookie(userid, cookie) VALUES ('$gId_escaped', '$cookie')";
@@ -29,7 +61,14 @@ if ($cmd == "/mxc" || $cmd == ".mxc" || $cmd == "!mxc") {
                 'chat_id' => $chatId,
                 'reply_to_message_id' => $message_id,
                 'parse_mode' => 'HTML',
-                'text' => "<b>COMPLETE COOKIE REGISTRATION</b>"
+                'text' => "<b>✅ COOKIE REGISTRADA EXITOSAMENTE</b>"
+            ]);
+        } else {
+            bot('sendMessage', [
+                'chat_id' => $chatId,
+                'reply_to_message_id' => $message_id,
+                'parse_mode' => 'HTML',
+                'text' => "<b>❌ Error al registrar la cookie</b>"
             ]);
         }
     }
