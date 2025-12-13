@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TERMUX CONSOLE PRO</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f2e;
+            --accent-cyan: #00f5ff;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-orange: #f97316;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border-color: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            letter-spacing: 3px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+
+        .nav-section {
+            margin-bottom: 25px;
+        }
+
+        .nav-title {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            padding-left: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 6px;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 245, 255, 0.05);
+            border-color: rgba(0, 245, 255, 0.2);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            background: var(--bg-primary);
+        }
+
+        .terminal-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: linear-gradient(90deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27ca3f; }
+
+        .terminal-title {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .terminal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .terminal-body::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .terminal-line {
+            margin-bottom: 4px;
+        }
+
+        .prompt {
+            color: var(--accent-green);
+        }
+
+        .command {
+            color: var(--accent-cyan);
+        }
+
+        .output {
+            color: var(--text-secondary);
+        }
+
+        .success {
+            color: var(--accent-green);
+        }
+
+        .error {
+            color: var(--accent-red);
+        }
+
+        .terminal-input-container {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .terminal-input-prompt {
+            color: var(--accent-green);
+            margin-right: 10px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .option-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.1);
+        }
+
+        .option-card:hover::before {
+            opacity: 1;
+        }
+
+        .option-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .option-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .option-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .option-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--accent-cyan);
+            margin-top: 12px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .code-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block code {
+            color: var(--accent-cyan);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .mobile-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px;
+                background: var(--bg-secondary);
+                border-bottom: 1px solid var(--border-color);
+                margin: -15px -15px 20px -15px;
+            }
+
+            .menu-toggle {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                color: var(--text-primary);
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-header {
+                display: none;
+            }
+        }
+
+        .loading-animation {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">TERMUX</div>
+                <div class="logo-sub">CONSOLE PRO v3.0</div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span style="font-size: 12px; color: var(--accent-green);">ONLINE</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">Principal</div>
+                <div class="nav-item active" onclick="showSection('console')">
+                    <span class="nav-icon">&#128187;</span>
+                    <span class="nav-text">Consola</span>
+                </div>
+                <div class="nav-item" onclick="showSection('scripts')">
+                    <span class="nav-icon">&#128293;</span>
+                    <span class="nav-text">Scripts</span>
+                </div>
+                <div class="nav-item" onclick="showSection('tools')">
+                    <span class="nav-icon">&#9881;</span>
+                    <span class="nav-text">Herramientas</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">Panel</div>
+                <div class="nav-item" onclick="showSection('stats')">
+                    <span class="nav-icon">&#128200;</span>
+                    <span class="nav-text">Estadisticas</span>
+                </div>
+                <div class="nav-item" onclick="showSection('config')">
+                    <span class="nav-icon">&#128736;</span>
+                    <span class="nav-text">Configuracion</span>
+                </div>
+                <div class="nav-item" onclick="showSection('logs')">
+                    <span class="nav-icon">&#128221;</span>
+                    <span class="nav-text">Logs</span>
+                </div>
+            </div>
+
+            <div class="nav-section" style="margin-top: auto;">
+                <div class="nav-item" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3);" onclick="logout()">
+                    <span class="nav-icon">&#128682;</span>
+                    <span class="nav-text" style="color: var(--accent-red);">Cerrar Sesion</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="mobile-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+                <div class="logo" style="font-size: 20px;">TERMUX PRO</div>
+                <div style="width: 44px;"></div>
+            </div>
+
+            <div id="console-section">
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">
+                            <span>&#128187;</span>
+                            root@termux:~
+                        </div>
+                        <div></div>
+                    </div>
+                    <div class="terminal-body" id="terminal-output">
+                        <div class="terminal-line">
+                            <span class="success">[*]</span> Inicializando TERMUX CONSOLE PRO v3.0...
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">[+]</span> Kernel cargado correctamente
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">[+]</span> Servicios iniciados
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">[+]</span> Red conectada
+                        </div>
+                        <div class="terminal-line">
+                            <span class="success">[+]</span> Protocolos de seguridad activos
+                        </div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line">
+                            <span class="prompt">root@termux:~#</span> <span class="command">whoami</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="output">seller_authorized</span>
+                        </div>
+                        <div class="terminal-line">&nbsp;</div>
+                        <div class="terminal-line">
+                            <span class="prompt">root@termux:~#</span> <span class="command typing-effect">_</span>
+                        </div>
+                    </div>
+                    <div class="terminal-input-container">
+                        <span class="terminal-input-prompt">root@termux:~#</span>
+                        <input type="text" class="terminal-input" id="terminal-input" placeholder="Escribe un comando..." onkeypress="handleCommand(event)">
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <div class="option-card" onclick="openModal('op1')">
+                        <div class="option-icon">&#128293;</div>
+                        <div class="option-title">BinsGenRH</div>
+                        <div class="option-desc">Generador de Bins avanzado con soporte para multiples formatos</div>
+                        <div class="option-tag">POPULAR</div>
+                    </div>
+                    <div class="option-card" onclick="openModal('op2')">
+                        <div class="option-icon">&#9889;</div>
+                        <div class="option-title">BraintreeCHK</div>
+                        <div class="option-desc">Checker Braintree con verificacion rapida y precisa</div>
+                        <div class="option-tag">RAPIDO</div>
+                    </div>
+                    <div class="option-card" onclick="openModal('op3')">
+                        <div class="option-icon">&#128142;</div>
+                        <div class="option-title">BraintreeCHK Pro</div>
+                        <div class="option-desc">Version profesional con caracteristicas avanzadas</div>
+                        <div class="option-tag">PRO</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scripts-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Scripts Disponibles</h2>
+                <div class="options-grid">
+                    <div class="option-card" onclick="openModal('op1')">
+                        <div class="option-icon">&#128293;</div>
+                        <div class="option-title">BinsGenRH</div>
+                        <div class="option-desc">Generador de Bins</div>
+                    </div>
+                    <div class="option-card" onclick="openModal('op2')">
+                        <div class="option-icon">&#9889;</div>
+                        <div class="option-title">BraintreeCHK</div>
+                        <div class="option-desc">Checker Braintree</div>
+                    </div>
+                    <div class="option-card" onclick="openModal('op3')">
+                        <div class="option-icon">&#128142;</div>
+                        <div class="option-title">BraintreeCHK Pro</div>
+                        <div class="option-desc">Version PRO</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tools-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Herramientas</h2>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <div class="option-icon">&#128269;</div>
+                        <div class="option-title">Generadores</div>
+                        <div class="option-desc">Herramientas de generacion</div>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-icon">&#9989;</div>
+                        <div class="option-title">Verificadores</div>
+                        <div class="option-desc">Herramientas de verificacion</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stats-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Estadisticas</h2>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <div class="option-icon">&#128200;</div>
+                        <div class="option-title">Uso del Sistema</div>
+                        <div class="option-desc">Metricas en tiempo real</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="config-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Configuracion</h2>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <div class="option-icon">&#128736;</div>
+                        <div class="option-title">Ajustes</div>
+                        <div class="option-desc">Configuracion del panel</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="logs-section" style="display: none;">
+                <h2 style="margin-bottom: 20px;">Logs del Sistema</h2>
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">system.log</div>
+                        <div></div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line"><span class="output">[2025-01-01 00:00:00] Sistema iniciado</span></div>
+                        <div class="terminal-line"><span class="success">[2025-01-01 00:00:01] Conexion establecida</span></div>
+                        <div class="terminal-line"><span class="success">[2025-01-01 00:00:02] Usuario autenticado</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">Script</div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const scripts = {
+            op1: {
+                title: 'BinsGenRH - Instalacion',
+                code: `pkg update && pkg upgrade 
+
+pkg install git 
+
+pkg install python
+
+pkg install toilet 
+
+git clone https://github.com/RealHackRH593/BinsGenRH 
+
+ls
+
+cd BinsGenRH
+ls 
+
+bash requirement.sh 
+
+chmod +x * 
+
+python3 mundobins.py`,
+                credentials: `Txt:  nowen 
+Password: XNeEugavFGzzzTtS3zzd25jcxA==`
+            },
+            op2: {
+                title: 'BraintreeCHK - Instalacion',
+                code: `# Termux (Android)
+termux-setup-storage
+
+pkg update && pkg upgrade
+
+pkg install python git nano -y
+
+# Clone the repository
+git clone https://github.com/KianSantang777/BraintreeCHK.git
+
+cd BraintreeCHK
+
+pip install --upgrade pip
+
+chmod +x run.sh
+
+./run.sh`
+            },
+            op3: {
+                title: 'BraintreeCHK Pro - Instalacion',
+                code: `# Termux (Android) - PRO VERSION
+termux-setup-storage
+
+pkg update && pkg upgrade
+
+pkg install python git nano -y
+
+# Clone the repository
+git clone https://github.com/KianSantang777/BraintreeCHK.git
+
+cd BraintreeCHK
+
+pip install --upgrade pip
+
+chmod +x run.sh
+
+./run.sh`
+            }
+        };
+
+        function showSection(section) {
+            document.querySelectorAll('[id$="-section"]').forEach(el => el.style.display = 'none');
+            document.getElementById(section + '-section').style.display = 'block';
+            
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function openModal(scriptId) {
+            const script = scripts[scriptId];
+            document.getElementById('modal-title').textContent = script.title;
+            
+            let html = `
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    <code>${script.code}</code>
+                </div>
+            `;
+            
+            if (script.credentials) {
+                html += `
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 10px;">Credenciales:</h4>
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            <code>${script.credentials}</code>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += `<p style="margin-top: 20px; color: var(--accent-green);">Copia y pega estos comandos en Termux</p>`;
+            
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'Copiado!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+
+        function handleCommand(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('terminal-input');
+                const output = document.getElementById('terminal-output');
+                const cmd = input.value.trim();
+                
+                if (cmd) {
+                    const lastLine = output.querySelector('.typing-effect');
+                    if (lastLine) lastLine.classList.remove('typing-effect');
+                    
+                    output.innerHTML += `
+                        <div class="terminal-line">
+                            <span class="prompt">root@termux:~#</span> <span class="command">${cmd}</span>
+                        </div>
+                    `;
+                    
+                    processCommand(cmd, output);
+                    
+                    output.innerHTML += `
+                        <div class="terminal-line">
+                            <span class="prompt">root@termux:~#</span> <span class="command typing-effect">_</span>
+                        </div>
+                    `;
+                    
+                    input.value = '';
+                    output.scrollTop = output.scrollHeight;
+                }
+            }
+        }
+
+        function processCommand(cmd, output) {
+            const responses = {
+                'help': '<span class="output">Comandos disponibles: help, clear, scripts, info, version</span>',
+                'clear': 'CLEAR',
+                'scripts': '<span class="output">Scripts: BinsGenRH, BraintreeCHK, BraintreeCHK Pro</span>',
+                'info': '<span class="output">TERMUX CONSOLE PRO v3.0 - Panel de Vendedor</span>',
+                'version': '<span class="output">v3.0.0</span>',
+                'whoami': '<span class="output">seller_authorized</span>',
+                'ls': '<span class="output">scripts/  tools/  config/  logs/</span>',
+                'pwd': '<span class="output">/home/termux</span>'
+            };
+            
+            if (cmd === 'clear') {
+                output.innerHTML = '';
+                return;
+            }
+            
+            const response = responses[cmd.toLowerCase()] || `<span class="error">Comando no reconocido: ${cmd}</span>`;
+            output.innerHTML += `<div class="terminal-line">${response}</div>`;
+        }
+
+        function logout() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.close();
+            } else {
+                alert('Sesion cerrada');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+    </script>
+</body>
+</html>

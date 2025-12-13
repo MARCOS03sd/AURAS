@@ -6,6 +6,23 @@ ini_set("error_log", "./error_log.txt");
 ignore_user_abort(true);
 set_time_limit(0);
 
+// Router para la consola web de Termux
+$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+$path = parse_url($requestUri, PHP_URL_PATH);
+
+if ($path === '/termux' || $path === '/termux/' || $path === '/termux/console') {
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-cache, no-store, must-revalidate');
+    header('Access-Control-Allow-Origin: *');
+    $consolePath = __DIR__ . '/web/termux/index.html';
+    if (file_exists($consolePath)) {
+        echo file_get_contents($consolePath);
+    } else {
+        echo '<h1>Consola no encontrada</h1>';
+    }
+    exit;
+}
+
 // Auto-configuración del webhook y base de datos al iniciar
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auto_setup.php';
@@ -3322,48 +3339,85 @@ answerCallbackQuery($queryId, $text, true);
 
 // ============ TERMUX CONSOLE CALLBACKS ============
 if ($cdata2 == "termux_login"){ 
-    $text = "🔐 Envía tu contraseña usando el comando:\n\n/termux_auth [tu_contraseña]\n\nEjemplo: /termux_auth MiClave123";
-    answerCallbackQuery($queryId, $text, true);
+    $loginMsg = "
+<b>🔐 AUTENTICACION REQUERIDA</b>
+
+<code>╔══════════════════════════════════════╗
+║  Envia tu password para acceder      ║
+║  al panel de vendedor                ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  Comando: /termux_auth [password]    ║
+║                                      ║
+║  Ejemplo:                            ║
+║  /termux_auth MiClave123             ║
+║                                      ║
+╚══════════════════════════════════════╝</code>";
+    
+    bot('sendMessage', [
+        'chat_id' => $cchatid2,
+        'parse_mode' => 'HTML',
+        'text' => $loginMsg
+    ]);
+    answerCallbackQuery($queryId, "Ingresa tu password", false);
 }
 
 if ($cdata2 == "termux_info"){ 
-    $text = "🖥️ TERMUX CONSOLE v2.0\n\n• Sistema de acceso por contraseña\n• Panel de vendedor incluido\n• Comandos exclusivos\n• Acceso libre con password";
-    answerCallbackQuery($queryId, $text, true);
+    $infoMsg = "
+<b>🖥️ TERMUX CONSOLE PRO v3.0</b>
+
+<code>╔══════════════════════════════════════╗
+║  INFORMACION DEL SISTEMA             ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  • Version: 3.0 PRO                  ║
+║  • Sistema de acceso por password    ║
+║  • Panel de vendedor incluido        ║
+║  • Comandos exclusivos               ║
+║  • Consola web interactiva           ║
+║  • Scripts de instalacion            ║
+║                                      ║
+╠══════════════════════════════════════╣
+║  STATUS: ONLINE                      ║
+║  SECURITY: MAXIMUM                   ║
+╚══════════════════════════════════════╝</code>";
+    
+    bot('sendMessage', [
+        'chat_id' => $cchatid2,
+        'parse_mode' => 'HTML',
+        'text' => $infoMsg
+    ]);
+    answerCallbackQuery($queryId, "Info del sistema", false);
 }
 
-if ($cdata2 == "termux_panel"){ 
-    $text = "📊 Panel de Vendedor\n\n• Gestiona tus ventas\n• Revisa el historial\n• Administra productos";
-    answerCallbackQuery($queryId, $text, true);
-}
-
-if ($cdata2 == "termux_tools"){ 
-    $text = "⚙️ Herramientas\n\n• Generadores disponibles\n• Verificadores activos\n• Utilidades del sistema";
-    answerCallbackQuery($queryId, $text, true);
-}
-
-if ($cdata2 == "termux_stats"){ 
-    $text = "📈 Estadísticas\n\n• Datos en tiempo real\n• Métricas de rendimiento\n• Análisis de actividad";
-    answerCallbackQuery($queryId, $text, true);
-}
-
-if ($cdata2 == "termux_balance"){ 
-    $text = "💰 Balance\n\n• Consulta tu saldo\n• Historial de transacciones\n• Movimientos recientes";
-    answerCallbackQuery($queryId, $text, true);
-}
-
-if ($cdata2 == "termux_config"){ 
-    $text = "🔧 Configuración\n\n• Ajustes del panel\n• Preferencias personales\n• Opciones avanzadas";
-    answerCallbackQuery($queryId, $text, true);
-}
-
-if ($cdata2 == "termux_logs"){ 
-    $text = "📝 Logs del Sistema\n\n• Registro de actividad\n• Eventos recientes\n• Historial de acciones";
+if ($cdata2 == "termux_panel" || $cdata2 == "termux_tools" || $cdata2 == "termux_stats" || $cdata2 == "termux_balance" || $cdata2 == "termux_config" || $cdata2 == "termux_logs"){ 
+    $text = "Autenticate primero con /termux_auth [password]";
     answerCallbackQuery($queryId, $text, true);
 }
 
 if ($cdata2 == "termux_logout"){ 
-    $text = "❌ Sesión cerrada correctamente\n\nUsa /termux para iniciar nuevamente";
-    answerCallbackQuery($queryId, $text, true);
+    $logoutMsg = "
+<code>╔══════════════════════════════════════╗
+║  ❌ SESION CERRADA                   ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  Hasta pronto!                       ║
+║                                      ║
+║  Usa /termux para iniciar            ║
+║  nuevamente                          ║
+║                                      ║
+╚══════════════════════════════════════╝</code>";
+    
+    bot('sendMessage', [
+        'chat_id' => $cchatid2,
+        'parse_mode' => 'HTML',
+        'text' => $logoutMsg
+    ]);
+    answerCallbackQuery($queryId, "Sesion cerrada", false);
+}
+
+if ($cdata2 == "termux_open_console"){
+    answerCallbackQuery($queryId, "Abriendo consola web...", false);
 }
 
 if ($cdata2 == "termux_op1"){ 

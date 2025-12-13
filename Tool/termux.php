@@ -321,63 +321,61 @@ if($cmd == "/termux_auth" or $cmd == ".termux_auth" or $cmd == "!termux_auth"){
     }
     
     if($authenticated){
+        global $VPS_DOMAIN;
+        $consolaUrl = isset($VPS_DOMAIN) && !empty($VPS_DOMAIN) ? $VPS_DOMAIN . '/termux' : '';
+        
         $keyboard = [
-            'inline_keyboard' => [
-                [
-                    ['text' => '🔥 OPCIÓN 1: BinsGenRH', 'callback_data' => 'termux_op1']
-                ],
-                [
-                    ['text' => '⚡ OPCIÓN 2: BraintreeCHK', 'callback_data' => 'termux_op2']
-                ],
-                [
-                    ['text' => '💎 OPCIÓN 3: BraintreeCHK Pro', 'callback_data' => 'termux_op3']
-                ],
-                [
-                    ['text' => '📊 Panel', 'callback_data' => 'termux_panel'],
-                    ['text' => '⚙️ Tools', 'callback_data' => 'termux_tools']
-                ],
-                [
-                    ['text' => '❌ Cerrar Sesión', 'callback_data' => 'termux_logout']
-                ]
-            ]
+            'inline_keyboard' => []
+        ];
+        
+        if(!empty($consolaUrl)){
+            $keyboard['inline_keyboard'][] = [
+                ['text' => '🖥️ ABRIR CONSOLA WEB PRO', 'web_app' => ['url' => $consolaUrl]]
+            ];
+        }
+        
+        $keyboard['inline_keyboard'][] = [
+            ['text' => '🔥 BinsGenRH', 'callback_data' => 'termux_op1'],
+            ['text' => '⚡ BraintreeCHK', 'callback_data' => 'termux_op2']
+        ];
+        $keyboard['inline_keyboard'][] = [
+            ['text' => '💎 BraintreeCHK Pro', 'callback_data' => 'termux_op3']
+        ];
+        $keyboard['inline_keyboard'][] = [
+            ['text' => '📊 Panel', 'callback_data' => 'termux_panel'],
+            ['text' => '⚙️ Tools', 'callback_data' => 'termux_tools']
+        ];
+        $keyboard['inline_keyboard'][] = [
+            ['text' => '❌ Cerrar Sesion', 'callback_data' => 'termux_logout']
         ];
         
         $consolePanel = "
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
-<b>▓  ✅ ACCESO CONCEDIDO             ▓</b>
-<b>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</b>
+<b>✅ ACCESO CONCEDIDO</b>
 
 <code>╔══════════════════════════════════════════╗
-║  🖥️ TERMUX SELLER PANEL v3.0            ║
+║  🖥️ TERMUX CONSOLE PRO v3.0             ║
 ╠══════════════════════════════════════════╣
 ║                                          ║
-║  ┌──────────────────────────────────┐    ║
-║  │ root@termux:~# whoami            │    ║
-║  │ > seller_authorized              │    ║
-║  │                                  │    ║
-║  │ root@termux:~# ls ./scripts/     │    ║
-║  │ [████████████████████] 100%      │    ║
-║  │                                  │    ║
-║  │ 📂 ARCHIVOS DISPONIBLES:         │    ║
-║  │                                  │    ║
-║  │ [1] 🔥 BinsGenRH                 │    ║
-║  │     └─ Generador de Bins         │    ║
-║  │                                  │    ║
-║  │ [2] ⚡ BraintreeCHK              │    ║
-║  │     └─ Checker Braintree         │    ║
-║  │                                  │    ║
-║  │ [3] 💎 BraintreeCHK Pro          │    ║
-║  │     └─ Checker Braintree Pro     │    ║
-║  │                                  │    ║
-║  └──────────────────────────────────┘    ║
+║  root@termux:~# whoami                   ║
+║  > seller_authorized                     ║
+║                                          ║
+║  root@termux:~# ls ./scripts/            ║
+║  [████████████████████] 100%             ║
+║                                          ║
+║  📂 SCRIPTS DISPONIBLES:                 ║
+║                                          ║
+║  [1] 🔥 BinsGenRH                        ║
+║  [2] ⚡ BraintreeCHK                     ║
+║  [3] 💎 BraintreeCHK Pro                 ║
 ║                                          ║
 ╠══════════════════════════════════════════╣
-║  ⚡ STATUS: AUTHENTICATED               ║
-║  👤 USER: SELLER                        ║
-║  🛡️ LEVEL: FULL ACCESS                 ║
+║  ⚡ STATUS: AUTHENTICATED                ║
+║  👤 USER: SELLER                         ║
+║  🛡️ LEVEL: FULL ACCESS                  ║
 ╚══════════════════════════════════════════╝</code>
 
-<b>⚡ Selecciona un archivo para ejecutar:</b>";
+<b>🖥️ Abre la CONSOLA WEB para una experiencia completa
+o selecciona un script directamente:</b>";
 
         bot('sendMessage', [
             'chat_id' => $chatId,
